@@ -1,0 +1,283 @@
+{
+  "sources": [
+    {
+      "id": "tokyo",
+      "name": "东京都岛屿农林水产综合中心《マアジ》",
+      "url": "https://www.ifarc.metro.tokyo.lg.jp/archive/27,1085,55,227.html",
+      "locator": "標準和名、学名、分布、調理法",
+      "verified": "2026-12-01"
+    },
+    {
+      "id": "sushi",
+      "name": "日本全国寿司行业联合会《すし・すしダネの知識》",
+      "url": "https://sushi-all-japan.com/index_b2_2.html",
+      "locator": "03. 光もののタネ",
+      "verified": "2026-12-01"
+    },
+    {
+      "id": "maff",
+      "name": "日本农林水产省《なめろう》",
+      "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/namerou_chiba.html",
+      "locator": "主な使用食材、飲食方法、主な伝承地域",
+      "verified": "2026-12-01"
+    },
+    {
+      "id": "jto",
+      "name": "晏然等《基于地统计学南海北部近海竹荚鱼空间分布特征》",
+      "url": "https://www.jto.ac.cn/CN/10.11978/2018012",
+      "locator": "摘要（2018 年）",
+      "verified": "2026-11-29"
+    },
+    {
+      "id": "saga",
+      "name": "佐贺县《マアジ（佐賀のさかな／玄海版）》",
+      "url": "https://www.pref.saga.lg.jp/kiji00320215/index.html",
+      "locator": "食味与食用信息",
+      "verified": "2026-11-29"
+    }
+  ],
+  "entries": [
+    {
+      "id": "maaji",
+      "category": "fish",
+      "name": "真鲹",
+      "japanese": "マアジ",
+      "aliases": [
+        "竹荚鱼",
+        "真鯵",
+        "真鰺",
+        "鯵",
+        "あじ",
+        "アジ",
+        "鲹"
+      ],
+      "summary": "一种可用作握寿司、刺身和盐烤的鱼。在菜单上看到「肥嫩」时，可问店家是生握还是醋渍。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "学名为 Trachurus japonicus。日本的食用方式包括刺身、寿司和盐烤。",
+          "region": "日本",
+          "sources": [
+            "tokyo"
+          ]
+        },
+        {
+          "kind": "fact",
+          "text": "中国大陆一项南海渔业研究使用「竹荚鱼」指同一学名。",
+          "region": "中国大陆科研语境",
+          "sources": [
+            "jto"
+          ]
+        },
+        {
+          "kind": "fact",
+          "text": "佐贺县资料描述其食味较清淡、有鲜味。",
+          "region": "日本佐贺县",
+          "sources": [
+            "saga"
+          ]
+        },
+        {
+          "kind": "inference",
+          "text": "菜单上对口感的修饰词可作为店家的描述，产地和具体处理方式可另向店家核对。",
+          "region": "菜单阅读提示",
+          "sources": [
+            "tokyo",
+            "sushi"
+          ]
+        }
+      ],
+      "related": [
+        "hikarimono",
+        "sujime",
+        "namerou",
+        "izu"
+      ]
+    },
+    {
+      "id": "meaji",
+      "category": "fish",
+      "name": "大眼鲹",
+      "japanese": "メアジ",
+      "aliases": [
+        "鲹",
+        "メアジ"
+      ],
+      "summary": "日本图鉴记载的一种鲹类，学名为 Selar crumenophthalmus。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "东京都图鉴记录伊豆至小笠原海域的メアジ，有时和マアジ一同被捕获。",
+          "region": "日本东京海域",
+          "sources": [
+            "tokyo"
+          ]
+        }
+      ],
+      "related": [
+        "maaji",
+        "izu"
+      ]
+    },
+    {
+      "id": "leek",
+      "category": "ingredient",
+      "name": "长葱",
+      "japanese": "長ねぎ",
+      "aliases": [
+        "长ねぎ",
+        "长葱",
+        "ねぎ",
+        "ネギ"
+      ],
+      "summary": "在千叶县的なめろう资料里，长葱是和鲜鱼一同使用的香味食材。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "农林水产省将长葱列为该地方料理常见食材。",
+          "region": "日本千叶县",
+          "sources": [
+            "maff"
+          ]
+        }
+      ],
+      "related": [
+        "namerou",
+        "ginger"
+      ]
+    },
+    {
+      "id": "ginger",
+      "category": "ingredient",
+      "name": "生姜",
+      "japanese": "しょうが",
+      "aliases": [
+        "生姜",
+        "姜",
+        "ショウガ"
+      ],
+      "summary": "在千叶县的なめろう中，常作为拌入鲜鱼的香味食材。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "农林水产省给出的千叶地方料理说明列有生姜。",
+          "region": "日本千叶县",
+          "sources": [
+            "maff"
+          ]
+        }
+      ],
+      "related": [
+        "namerou",
+        "leek"
+      ]
+    },
+    {
+      "id": "sujime",
+      "category": "technique",
+      "name": "醋渍",
+      "japanese": "酢締め",
+      "aliases": [
+        "醋腌",
+        "酢じめ",
+        "酢で締める",
+        "しめ鯖",
+        "締め鯖"
+      ],
+      "summary": "用醋处理鱼料的一类做法。寿司行业资料中，许多「光もの」会这样处理。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "日本寿司行业资料记载，光もの常经醋渍，也有店家把鲹等鱼直接做成生握。",
+          "region": "日本寿司行业语境",
+          "sources": [
+            "sushi"
+          ]
+        }
+      ],
+      "related": [
+        "hikarimono",
+        "maaji"
+      ]
+    },
+    {
+      "id": "namerou",
+      "category": "dish",
+      "name": "房总拌切鱼",
+      "japanese": "なめろう",
+      "aliases": [
+        "なめろう",
+        "ナメロウ"
+      ],
+      "summary": "千叶县房总半岛沿岸的地方料理，常把鲹类、味噌和香味食材一起切拌。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "农林水产省介绍的主要传承地域为房总半岛沿岸，常见材料包括鲹、长葱、生姜和紫苏。",
+          "region": "日本千叶县",
+          "sources": [
+            "maff"
+          ]
+        }
+      ],
+      "related": [
+        "maaji",
+        "leek",
+        "ginger"
+      ]
+    },
+    {
+      "id": "hikarimono",
+      "category": "term",
+      "name": "光物",
+      "japanese": "光もの",
+      "aliases": [
+        "光もの",
+        "光り物",
+        "光物",
+        "银皮鱼寿司"
+      ],
+      "summary": "日本握寿司中对部分背部带亮泽的小型鱼料的称呼，鲹和小鳍属于资料列举的例子。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "日本寿司行业资料按惯例列有光もの一类，并以アジ、コハダ等为例。",
+          "region": "日本寿司行业语境",
+          "sources": [
+            "sushi"
+          ]
+        }
+      ],
+      "related": [
+        "maaji",
+        "sujime"
+      ]
+    },
+    {
+      "id": "izu",
+      "category": "origin",
+      "name": "伊豆诸岛的真鲹",
+      "japanese": "伊豆諸島のマアジ",
+      "aliases": [
+        "伊豆诸岛",
+        "伊豆諸島",
+        "伊豆群岛"
+      ],
+      "summary": "东京都地方图鉴所记录的真鲹捕捞地点之一。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "东京都图鉴称，在东京海域真鲹主要在伊豆诸岛北部捕获。",
+          "region": "日本东京海域",
+          "sources": [
+            "tokyo"
+          ]
+        }
+      ],
+      "related": [
+        "maaji",
+        "meaji"
+      ]
+    }
+  ]
+}
