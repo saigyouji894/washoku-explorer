@@ -123,3 +123,34 @@ PaddleOCR 与 Tesseract 仍是待选方案。本节末尾登记 Tesseract.js 的
 - 关系按来源中出现的食材、做法、地点与行业分类整理。跨食谱的比较用推断标识。同一食谱中的搭配仅说明该例。中国大陆科研命名有单独语境标识。
 - 来源字段含机构、URL、段落定位、核实日与使用状态。引用采用自写中文摘要，不公开用户提供的书籍原件、扫描、私人海报或报告证据。首页食物图为本项目生成的示意，保留原创资产权利说明。
 - 本轮沿用之前的 OCR 对照资料。桌面浏览器运行、仿手写样例、真人手写与实际手机分别记账。
+
+## 2026-12-03 MVP 后技术与资料预研
+
+当前发布数据有 48 个词条、102 条关系、19 个来源。既有 OCR 比较为 15 张自制图片、310 个标注字符，包含印刷与仿手写，只用于记录早期基线。本机查询到 NVIDIA GeForce RTX 5070 Laptop GPU，显存约 12 GB。CUDA 训练运行、导出和手机部署仍需实测。
+
+### 模型路线候选
+
+- 冻结并按商家、版式、笔迹来源分组切分独立测评集。覆盖中文、日文、双语、手写、截图、斜拍、竖排和促销海报。保留原文、行框、菜名、价格、币种、计价单位、日期与归属关系的标注。
+- 同批比较当前 PP-OCRv5 mobile、PP-OCRv6 候选及离线版面解析参考。漏检文字可单独改检测与方向，读错字可微调识别，菜名价格串行可单独改空间配对。以通用预训练权重为起点，用覆盖少见汉字、假名与误读组合的合成样本，加上权利明确的真实菜单，按失败类型增加数据。不同字号或增强版本的同一素材随源一起分组。
+- 记录字符错误率、菜名完整率、菜名和价格配对正确率、金额与计价单位错误率，并按图片类型汇报。排序和校对用单独的指标，包括正确建议率、合法品牌名误改、真正词条是否在前几项以及回答出处正确率。
+- 校对的输入为 OCR 文本、图像局部、可信候选与上下文。先使用词典、误读对和易混淆词，再用经过确认的纠错对训练候选排序，保留原文与低置信度候选。金额、单位和日期由原图或人工确认支持。
+- 百科将学名、菜名、技法与类似词条连接起来。先扩大检索覆盖，积累查询、相关项与干扰项，然后比较词法、语义及关系排序。展示源于知识记录的依据。训练与资料采集可独立运行，发布模型经浏览器体积、首次等待、错误率和证据检查。
+
+PaddleOCR 官方资料 [PP-OCRv6](https://www.paddleocr.ai/latest/en/version3.x/algorithm/PP-OCRv6/PP-OCRv6.html)、[自定义识别训练](https://www.paddleocr.ai/main/en/version3.x/module_usage/text_recognition.html)、[版面分析](https://www.paddleocr.ai/main/en/version3.x/module_usage/layout_analysis.html) 与 [浏览器 SDK](https://github.com/PaddlePaddle/PaddleOCR/blob/main/paddleocr-js/packages/core/README.md)。
+
+### 扩充资料与许可核查
+
+| 来源 | 可提取内容与口径 |
+| --- | --- |
+| [日本食品标准成分表（八订）增补 2023](https://www.mext.go.jp/a_menu/syokuhinseibun/mext_00001.html) | 官方 Excel，使用食品编号、分类与原名；公表资料列 2,538 项，先合并生熟和加工变体，保留有菜单辨别意义的差异。发布时按[文部科学省引用指引](https://www.mext.go.jp/a_menu/syokuhinseibun/index.htm)署名。 |
+| [日本农林水产省《うちの郷土料理》](https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/) | 目录当前列 1,365 项。可归纳料理、地域、食材与技法，按具体食谱限定关系语境。 |
+| [日本农林水产省《にっぽん伝統食図鑑》](https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/index.html) 与[基本技法](https://www.maff.go.jp/j/yusyutu_kokusai/washoku-world-challenge/learning_04.html) | 补充加工食品、调味品、发酵制品与基本技法。各条检查权利标记和[农林水产省使用条件](https://www.maff.go.jp/j/use/link.html)。 |
+| [日本消费者厅鱼介命名指南](https://www.caa.go.jp/policies/policy/food_labeling/food_labeling_act/assets/food_labeling_cms202_250618_0201.pdf) 与[中国生物物种名录](https://sdr.cas.cn/swjs/gzdt/202605/t20260527_5111036.html) | 用学名对齐鱼种、标准和名与中文名。市场名和餐厅写法另记出处及语境。地方渔业记录可提供产地与捕捞时段，例如[北海道水产鱼名索引](https://www.pref.hokkaido.lg.jp/sr/gid/oz01fis_index.html)。 |
+
+以来源清单、原始数据、待核对候选、公开数据为入库环节。保留版本、食品编号或页码、URL、许可条件、核实日期和地域。发布采用可追溯的结构化事实与自写摘要。尚未核准的原图、书籍、商家文案和训练样本留在本地工作目录外。
+
+建议第一批用 100 个常见词条和 300 条出处明确的关系验证导入、去重、检索与 OCR 纠错流程。随后以 300 种上下的食材与海鲜为目标，逐步添加常见菜式、烹饪技法、餐饮术语和地区关联。这些是预研建议与规模估计，未入库或训练。
+
+## 2026-12-03 知识批量提取结果
+
+首批完整目录核对 47 个都道府县、1,365 个料理页面链接，1,362 个成功解析。候选数据保存料理标题、地域、食材原名和方法标签，发布使用审核过的展示名、独立中文摘要和结构化关系。保留各料理 URL、段落定位、核查日与适用地区，收集过程中的网页、图片和私人样例不随静态站点发布。 [农林水产省料理检索](https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/) · [利用条件](https://www.maff.go.jp/j/use/link.html)

@@ -15,8 +15,11 @@ export const sourceById = new Map(catalog.sources.map(source => [source.id, sour
 export const titleForCategory = (id: string) => categories.find(([key]) => key === id)?.[1] ?? id;
 const normalize = (text: string) => text.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
 const names = new Map<string, string[]>();
+const entryForms = new Map<string, string[]>();
 for (const entry of entries) {
-  for (const name of new Set([entry.name, entry.japanese, ...entry.aliases].map(normalize))) {
+  const forms = [...new Set([entry.name, entry.japanese, ...entry.aliases].map(normalize).filter(Boolean))];
+  entryForms.set(entry.id, forms);
+  for (const name of forms) {
     const ids = names.get(name) ?? [];
     names.set(name, [...ids, entry.id]);
   }
@@ -45,10 +48,13 @@ export function findConcepts(text: string): Concept[] {
 
 export function searchEntries(query: string, category: string) {
   const keyword = normalize(query);
+  const filtered = category ? entries.filter(entry => entry.category === category) : entries;
+  if (!keyword) return filtered;
+
   const ids = new Set(findConcepts(query).flatMap(concept => concept.candidateIds));
-  return entries.filter(entry => (
-    (!category || entry.category === category) &&
-    (!keyword || ids.has(entry.id) || [entry.name, entry.japanese, ...entry.aliases]
-      .some(form => normalize(form).includes(keyword)))
-  ));
+  return filtered.flatMap(entry => {
+    const forms = entryForms.get(entry.id) ?? [];
+    const score = forms.includes(keyword) ? 3 : ids.has(entry.id) ? 2 : forms.some(form => form.includes(keyword)) ? 1 : 0;
+    return score ? [{ entry, score }] : [];
+  }).sort((left, right) => right.score - left.score).map(result => result.entry);
 }

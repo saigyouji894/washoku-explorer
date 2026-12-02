@@ -65,6 +65,8 @@ function Compare({ first, second }: { first: Entry; second: Entry }) {
 export function Catalog({ selected, onSelect, initialQuery }: Props & { initialQuery: string }) {
   const [query, setQuery] = useState(initialQuery);
   const [category, setCategory] = useState('');
+  const pageSize = 24;
+  const [visibleCount, setVisibleCount] = useState(pageSize);
   const [pinned, setPinned] = useState('');
   const [compared, setCompared] = useState('');
   const [trail, setTrail] = useState<{ id: string; query: string }[]>([]);
@@ -85,6 +87,7 @@ export function Catalog({ selected, onSelect, initialQuery }: Props & { initialQ
   function go(id: string) {
     if (id !== center || query) setTrail(items => [...items, { id: center, query }]);
     setQuery('');
+    setVisibleCount(pageSize);
     setCompared('');
     onSelect(id);
   }
@@ -94,6 +97,7 @@ export function Catalog({ selected, onSelect, initialQuery }: Props & { initialQ
     if (!previous) return;
     setTrail(trail.slice(0, -1));
     setQuery(previous.query);
+    setVisibleCount(pageSize);
     setCompared('');
     onSelect(previous.id);
   }
@@ -104,21 +108,26 @@ export function Catalog({ selected, onSelect, initialQuery }: Props & { initialQ
       <section className="catalog-list panel" aria-label="百科列表">
         <label className="field-label" htmlFor="knowledge-search">查找词条</label>
         <input id="knowledge-search" type="search" value={query} placeholder="真鲹怎么做、真鲹＋醋渍"
-          onChange={event => { setQuery(event.target.value); setCompared(''); }} />
+          onChange={event => { setQuery(event.target.value); setVisibleCount(pageSize); setCompared(''); }} />
         {pinnedEntry && <button type="button" className="chip pinned" onClick={() => setPinned('')}>已固定 {pinnedEntry.name} · 取消</button>}
         <div className="categories" aria-label="词条分类">
-          <button type="button" className={category ? 'chip' : 'chip active'} aria-pressed={!category} onClick={() => setCategory('')}>全部</button>
+          <button type="button" className={category ? 'chip' : 'chip active'} aria-pressed={!category} onClick={() => { setCategory(''); setVisibleCount(pageSize); }}>全部</button>
           {categories.map(([id,label]) => <button type="button" key={id} className={category === id ? 'chip active' : 'chip'}
-            aria-pressed={category === id} onClick={() => setCategory(id)}>{label}</button>)}
+            aria-pressed={category === id} onClick={() => { setCategory(id); setVisibleCount(pageSize); }}>{label}</button>)}
         </div>
         {ambiguous.map(concept => <p className="status small" key={concept.term}>
           「{concept.term}」有多个候选。请打开词条核对名称和鱼种。
         </p>)}
-        {list.length ? <div className="entry-list">{list.map(item => <button type="button" className="entry-button"
+        {list.length ? <>
+          <p className="small muted catalog-count" aria-live="polite">{list.length} 个词条</p>
+          <div className="entry-list">{list.slice(0, visibleCount).map(item => <button type="button" className="entry-button"
           aria-pressed={showDetails && center === item.id} key={item.id} onClick={() => go(item.id)}>
           <span>{item.name}<small lang="ja">{item.japanese}</small></span>
           <span className="entry-kind">{titleForCategory(item.category)}</span>
-        </button>)}</div> : <p className="empty">没有找到词条。可以试试日文原名或别名。</p>}
+        </button>)}</div>
+          {list.length > visibleCount && <div className="related"><button type="button" className="chip"
+            onClick={() => setVisibleCount(count => count + pageSize)}>再看 {Math.min(pageSize, list.length - visibleCount)} 个</button></div>}
+        </> : <p className="empty">没有找到词条。可以试试日文原名或别名。</p>}
       </section>
       {entry && showDetails && <article className="panel detail" aria-label="词条详情">
         <div className="detail-actions">
