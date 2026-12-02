@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
-import { categories, entryById, searchEntries, sourceById, titleForCategory, type Entry } from './catalog';
+import { entryById, titleForCategory } from './catalog';
+import { Catalog } from './CatalogPage';
+import { applySuggestion, suggestProofreading } from './proofreading';
 import { parseMenu, type MenuAnalysis, type MenuDraft, type MenuRecord, type MenuRow, type Price } from './menus';
 import { listRecords, removeRecord, saveRecord } from './storage';
 
@@ -7,65 +9,14 @@ type View = 'menu' | 'catalog' | 'history';
 const tabs: [View,string][] = [['menu','读菜单'],['catalog','日料百科'],['history','本机记录']];
 const number = new Intl.NumberFormat('zh-CN',{maximumFractionDigits:2});
 const date = new Intl.DateTimeFormat('zh-CN',{dateStyle:'medium',timeStyle:'short'});
-type PickEntry = (id: string) => void;
+type PickEntry = (id: string, query?: string) => void;
 
 function makeRecordId() {
   return [...crypto.getRandomValues(new Uint32Array(4))].map(value => value.toString(16).padStart(8, '0')).join('');
 }
 
-function SourceLinks({ entry }: {entry: Entry}) {
-  const ids = new Set(entry.statements.flatMap(statement => statement.sources));
-  return <ul className="sources">{[...ids].map(id => {
-    const source = sourceById.get(id);
-    return source && <li key={id}>
-      <a href={source.url} target="_blank" rel="noreferrer">{source.name}</a>
-      <span>{source.locator} · 核实于 {source.verified}</span>
-    </li>;
-  })}</ul>;
-}
-
-function Catalog({ selected, onSelect }: {selected: string; onSelect: PickEntry}) {
-  const [query,setQuery] = useState('');
-  const [category,setCategory] = useState('');
-  const found = searchEntries(query,category);
-  const entry = entryById.get(selected);
-  return <>
-    <div className="page-heading"><h1>日料百科</h1><p>按中日文菜名、食材和做法查词条。</p></div>
-    <div className="catalog-layout">
-      <section className="catalog-list panel" aria-label="百科列表">
-        <label className="field-label" htmlFor="knowledge-search">查找词条</label>
-        <input id="knowledge-search" type="search" value={query} placeholder="如 真鲹、マアジ、醋渍"
-          onChange={event => setQuery(event.target.value)} />
-        <div className="categories" aria-label="词条分类">
-          <button type="button" className={category ? 'chip' : 'chip active'} aria-pressed={!category} onClick={() => setCategory('')}>全部</button>
-          {categories.map(([id,label]) => <button type="button" key={id} className={category === id ? 'chip active' : 'chip'}
-            aria-pressed={category === id} onClick={() => setCategory(id)}>{label}</button>)}
-        </div>
-        {found.length ? <div className="entry-list">{found.map(item => <button type="button" className="entry-button"
-          aria-pressed={selected === item.id} key={item.id} onClick={() => onSelect(item.id)}>
-          <span>{item.name}<small lang="ja">{item.japanese}</small></span>
-          <span className="entry-kind">{titleForCategory(item.category)}</span>
-        </button>)}</div> : <p className="empty">没有找到词条。可以试试日文原名或别名。</p>}
-      </section>
-      {entry && <article className="panel detail" aria-label="词条详情">
-        <span className="eyebrow">{titleForCategory(entry.category)}</span>
-        <h2>{entry.name} <span lang="ja">{entry.japanese}</span></h2>
-        <p className="lead">{entry.summary}</p>
-        <ul className="claim-list">{entry.statements.map(claim => <li key={claim.text}>
-          <span className="claim-tag">{claim.kind === 'fact' ? '资料事实' : '阅读提示'} · {claim.region}</span>
-          <span>{claim.text}</span>
-        </li>)}</ul>
-        <h3>出处</h3>
-        <SourceLinks entry={entry} />
-        <div className="related">{entry.related.map(id => <button className="chip" type="button" key={id}
-          onClick={() => onSelect(id)}>{entryById.get(id)?.name}</button>)}</div>
-      </article>}
-    </div>
-  </>;
-}
-
 function PriceNote({ price, budget }: {price: Price; budget: number | null}) {
-  const unitPrice = price.unit && price.count && price.currency
+  const unitPrice = !price.set && price.unit && price.count && price.currency
     ? number.format(price.amount/price.count) + ' ' + price.currency + '/' + price.unit : null;
   const budgetText = price.currency === '元' && budget !== null
     ? (price.amount <= budget ? '这一份在你的预算内。' : '这一份超出你的预算。') : '';
@@ -80,15 +31,29 @@ function PriceNote({ price, budget }: {price: Price; budget: number | null}) {
 
 function Results({ rows, budget, onEntry }: {rows: MenuRow[]; budget: number|null; onEntry: PickEntry}) {
   return <ol className="results-list">{rows.map((row,index) => {
-    const matched = row.entryIds.flatMap(id => entryById.get(id) ?? []);
-    const item = matched.length === 1 ? matched[0] : null;
+    const concepts = row.concepts ?? [{ term: row.raw, candidateIds: row.entryIds }];
+    const supported = concepts.filter(concept => concept.candidateIds.length > 0);
+    const confirmed = supported.flatMap(concept => concept.candidateIds.length === 1
+      ? entryById.get(concept.candidateIds[0]) ?? [] : []);
     return <li key={index}>
       <h3>{row.raw}</h3>
-      {item && <><p>{item.summary}</p><button type="button" className="text-button" onClick={() => onEntry(item.id)}>查看{item.name}与出处</button></>}
-      {matched.length > 1 && <div><p>有多个候选，请结合菜单核对。</p><div className="related">
-        {matched.map(entry => <button className="chip" type="button" key={entry.id} onClick={() => onEntry(entry.id)}>{entry.name}</button>)}
-      </div></div>}
-      {!matched.length && <p className="muted">百科暂未找到这个菜名。保留原文供核对。</p>}
+      {supported.map((concept, conceptIndex) => {
+        const matches = concept.candidateIds.flatMap(id => entryById.get(id) ?? []);
+        return <div className="menu-concept" key={conceptIndex}>
+          {matches.length > 1 && <p className="muted small">「{concept.term}」的候选鱼种或词条</p>}
+          {matches.map(item => <div key={item.id}>
+            <button type="button" className="text-button" onClick={() => onEntry(item.id)}>
+              {item.name} · {titleForCategory(item.category)}
+            </button>
+            <p>{item.summary}</p>
+          </div>)}
+        </div>;
+      })}
+      {confirmed.length > 1 && <button type="button" className="chip" onClick={() => onEntry(
+        confirmed[0].id, confirmed.map(item => item.name).join('＋'),
+      )}>查看这些食材与做法的关系</button>}
+      {!supported.length && <p className="muted">百科暂未找到这个菜名。保留原文供核对。</p>}
+      {row.reviewDate && <p className="muted small">本行有日期或时段，请对照原文核对适用时间。</p>}
       {row.price ? <PriceNote price={row.price} budget={budget} /> : <p className="muted small">本行未见可确认的标价。</p>}
     </li>;
   })}</ol>;
@@ -99,6 +64,8 @@ function Menu({ onEntry }: {onEntry: PickEntry}) {
   const [photo,setPhoto] = useState('');
   const [photoUrl,setPhotoUrl] = useState('');
   const [before,setBefore] = useState('');
+  const [ignored,setIgnored] = useState<Set<number>>(new Set());
+  const suggestions = suggestProofreading(text).filter(item => !ignored.has(item.start));
   const [reading,setReading] = useState(false);
   const [poster,setPoster] = useState(false);
   const [checked,setChecked] = useState(false);
@@ -116,6 +83,7 @@ function Menu({ onEntry }: {onEntry: PickEntry}) {
 
   function editDraft(value: string) {
     setText(value);
+    setIgnored(new Set());
     setDraftError('');
     setChecked(false);
     setRecord(null);
@@ -124,6 +92,7 @@ function Menu({ onEntry }: {onEntry: PickEntry}) {
 
   async function selectPhoto(file: File) {
     setSavedDraft(null);
+    setIgnored(new Set());
     setDraftError('');
     setRecord(null);
     setSaved(false);
@@ -228,13 +197,22 @@ function Menu({ onEntry }: {onEntry: PickEntry}) {
           <a href={photoUrl} target="_blank" rel="noreferrer" aria-label="放大查看原图"><img src={photoUrl} alt="所选菜单原图" /></a>
         </details>}
         <label className="field-label" htmlFor="menu-text">{poster ? '待核对草稿' : photo ? '识别草稿' : '粘贴或输入菜单文字'}</label>
-        <textarea id="menu-text" value={text} placeholder="每行一道菜，例如 真鲹握寿司 16 元／贯" disabled={reading || savingDraft}
+        <textarea id="menu-text" value={text} placeholder="每行一道菜，例如 醋渍真鲹握寿司 15 元／贯" disabled={reading || savingDraft}
           onChange={event => editDraft(event.target.value)} />
+        {suggestions.length > 0 && !reading && <section className="proofreading" aria-label="文字校对建议">
+          <h3>校对建议</h3>
+          {suggestions.map(item => <div key={item.start} className="proof-item">
+            <div><strong>{item.before} → {item.after}</strong><p className="small muted">{item.reason}</p></div>
+            <button className="chip" type="button" onClick={() => editDraft(applySuggestion(text,item))}>采纳</button>
+            <button className="text-button" type="button" onClick={() => setIgnored(new Set([...ignored, item.start]))}>跳过</button>
+          </div>)}
+        </section>}
         {photo && !reading && <div className="draft-actions">
           <button type="button" className="button secondary" onClick={() => void saveDraft()}
             disabled={!text.trim() || savingDraft || draftIsCurrent}>{savingDraft ? '保存中…' : draftIsCurrent ? '已保存草稿' : '保存草稿'}</button>
           <span className="muted small" aria-live="polite">{draftError || (draftIsCurrent ? '可在本机记录查看。' : '保存草稿文字。')}</span>
         </div>}
+        {before && !reading && before !== text && <details><summary>查看识别原文</summary><pre>{before}</pre></details>}
         {photo && !poster && <label className="check-label"><input type="checkbox" checked={checked} disabled={reading || !text.trim()}
           onChange={event => { setChecked(event.target.checked); if (!event.target.checked) setRecord(null); }} /> 我已对照原图</label>}
         {poster ? <p className="muted small">请按原图核对菜名、价格和日期。此草稿按识别顺序保留文字。</p> : <>
@@ -251,11 +229,13 @@ function Menu({ onEntry }: {onEntry: PickEntry}) {
         {photoUrl ? <section className="panel original"><h2>菜单原图</h2>
           <a href={photoUrl} target="_blank" rel="noreferrer" aria-label="放大查看原图"><img src={photoUrl} alt="所选菜单原图" /></a>
           <p className="muted small">点图片查看大图。</p></section> : <section className="feature" aria-labelledby="feature-title">
-          <span className="eyebrow">鱼类海鲜</span>
-          <p lang="ja" className="japanese-display">マアジ</p>
-          <h2 id="feature-title">真鲹</h2>
-          <p>从寿司配料到伊豆诸岛的产地记录，查一条好奇已久的鱼。</p>
-          <button type="button" className="button quiet" onClick={() => onEntry('maaji')}>打开词条</button>
+          <img className="feature-photo" src={import.meta.env.BASE_URL + 'media/maaji-nigiri.webp'}
+            alt="两贯银皮真鲹握寿司的示意照片" width="1100" height="733" />
+          <div className="feature-copy">
+            <div><span className="eyebrow">鱼类海鲜</span><h2 id="feature-title">真鲹 <span lang="ja">マアジ</span></h2>
+              <p>常用于握寿司，也可盐烤或切拌。</p></div>
+            <button type="button" className="button quiet" onClick={() => onEntry('maaji')}>打开词条 →</button>
+          </div>
         </section>}
       </aside>
     </div>
@@ -329,9 +309,12 @@ function History({ active, onEntry }: {active:boolean; onEntry:PickEntry}) {
 export function App() {
   const [view,setView] = useState<View>('menu');
   const [selected,setSelected] = useState('maaji');
-  function viewEntry(id: string) {
+  const [catalogStart, setCatalogStart] = useState({ query: '', version: 0 });
+  function viewEntry(id: string, query = '') {
     setSelected(id);
+    setCatalogStart(start => ({ query, version: start.version + 1 }));
     setView('catalog');
+    document.querySelector('main')?.scrollIntoView({ block: 'start' });
   }
   return <>
     <header className="header"><div className="shell top-bar">
@@ -343,7 +326,7 @@ export function App() {
     </div></header>
     <main className="shell content">
       <div hidden={view !== 'menu'}><Menu onEntry={viewEntry} /></div>
-      {view === 'catalog' && <Catalog selected={selected} onSelect={viewEntry} />}
+      {view === 'catalog' && <Catalog key={catalogStart.version} initialQuery={catalogStart.query} selected={selected} onSelect={setSelected} />}
       <div hidden={view !== 'history'}><History active={view === 'history'} onEntry={viewEntry} /></div>
     </main>
     <footer className="shell footer"><span>Washoku Explorer</span><span>菜单处理与记录保存在本机浏览器</span></footer>

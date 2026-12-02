@@ -5,35 +5,171 @@
       "name": "东京都岛屿农林水产综合中心《マアジ》",
       "url": "https://www.ifarc.metro.tokyo.lg.jp/archive/27,1085,55,227.html",
       "locator": "標準和名、学名、分布、調理法",
-      "verified": "2026-12-01"
+      "verified": "2026-12-01",
+      "region": "日本东京海域",
+      "reuse": "链接、自有摘要与结构化事实"
     },
     {
       "id": "sushi",
       "name": "日本全国寿司行业联合会《すし・すしダネの知識》",
       "url": "https://sushi-all-japan.com/index_b2_2.html",
-      "locator": "03. 光もののタネ",
-      "verified": "2026-12-01"
+      "locator": "行业用语、寿司料分类及各鱼料小节",
+      "verified": "2026-12-01",
+      "region": "日本寿司行业",
+      "reuse": "链接、自有摘要与结构化事实"
     },
     {
       "id": "maff",
       "name": "日本农林水产省《なめろう》",
       "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/namerou_chiba.html",
       "locator": "主な使用食材、飲食方法、主な伝承地域",
-      "verified": "2026-12-01"
+      "verified": "2026-12-01",
+      "region": "日本千叶县",
+      "reuse": "链接、自有摘要与结构化事实"
     },
     {
       "id": "jto",
       "name": "晏然等《基于地统计学南海北部近海竹荚鱼空间分布特征》",
       "url": "https://www.jto.ac.cn/CN/10.11978/2018012",
       "locator": "摘要（2018 年）",
-      "verified": "2026-11-29"
+      "verified": "2026-11-29",
+      "region": "中国大陆科研语境",
+      "reuse": "链接、自有摘要与结构化事实"
     },
     {
       "id": "saga",
       "name": "佐贺县《マアジ（佐賀のさかな／玄海版）》",
       "url": "https://www.pref.saga.lg.jp/kiji00320215/index.html",
       "locator": "食味与食用信息",
-      "verified": "2026-11-29"
+      "verified": "2026-11-29",
+      "region": "日本佐贺县",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "nigiri",
+      "name": "农林水产省《にぎりずし》",
+      "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/34_2_tokyo.html",
+      "locator": "材料与做法",
+      "verified": "2026-12-03",
+      "region": "日本东京都",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "roll",
+      "name": "农林水产省《恵方巻き／巻きずし》",
+      "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/39_13_osaka.html",
+      "locator": "历史及材料与做法",
+      "verified": "2026-12-03",
+      "region": "日本大阪府",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "bara",
+      "name": "农林水产省《ばらずし》",
+      "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/39_3_osaka.html",
+      "locator": "材料与做法",
+      "verified": "2026-12-03",
+      "region": "日本大阪府",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "ramen",
+      "name": "农林水产省《ラーメン》",
+      "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/ramen_hokkaido.html",
+      "locator": "历史、传承地区与饮食方法",
+      "verified": "2026-12-03",
+      "region": "日本北海道",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "tako",
+      "name": "农林水产省《たこ焼き》",
+      "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/39_15_osaka.html",
+      "locator": "地方饮食与做法",
+      "verified": "2026-12-03",
+      "region": "日本大阪府",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "bo",
+      "name": "农林水产省《さばずし》",
+      "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/sabazushi_kyoto.html",
+      "locator": "材料与做法",
+      "verified": "2026-12-03",
+      "region": "日本京都府",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "osushi",
+      "name": "农林水产省《大阪寿司》",
+      "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/39_14_osaka.html",
+      "locator": "材料与做法",
+      "verified": "2026-12-03",
+      "region": "日本大阪府",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "dashi",
+      "name": "农林水产省《出汁のとり方》",
+      "url": "https://www.maff.go.jp/j/yusyutu_kokusai/kokuchi/middle_east/japan-cuisine/ja/japan/11/index.html",
+      "locator": "昆布鲣节出汁",
+      "verified": "2026-12-03",
+      "region": "日本和食语境",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "miso",
+      "name": "农林水产省《たちの味噌汁》",
+      "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/tachinomisoshiru_hokkaido.html",
+      "locator": "材料与做法",
+      "verified": "2026-12-03",
+      "region": "日本北海道",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "oita",
+      "name": "大分县《関あじ・関さば》",
+      "url": "https://www.pref.oita.jp/soshiki/10400/tokusanhin-sekiajisekisaba.html",
+      "locator": "品牌使用条件",
+      "verified": "2026-12-03",
+      "region": "日本大分县",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "season",
+      "name": "大分县 edit Oita《関あじ・関さば》",
+      "url": "https://edit.pref.oita.jp/news-columns/2291/",
+      "locator": "当季与产地",
+      "verified": "2026-12-03",
+      "region": "日本大分县",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "words",
+      "name": "日本寿司行业联合会《すし雑学と符丁》",
+      "url": "https://sushi-all-japan.com/index_b2_5.html",
+      "locator": "シャリ・鉄火・ナミダ",
+      "verified": "2026-12-03",
+      "region": "日本寿司行业",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "broil",
+      "name": "农林水产省《17年5月号》",
+      "url": "https://www.maff.go.jp/j/pr/aff/1705/characterinformation.html",
+      "locator": "炙りのどぐろ棒寿し",
+      "verified": "2026-12-03",
+      "region": "日本和食语境",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "takonegi",
+      "name": "农林水产省《19年2月号》",
+      "url": "https://www.maff.go.jp/j/pr/aff/1902/characterinformation.html",
+      "locator": "大阪府 たこ焼き",
+      "verified": "2026-12-03",
+      "region": "日本大阪府",
+      "reuse": "链接、自有摘要与结构化事实"
     }
   ],
   "entries": [
@@ -86,12 +222,6 @@
             "sushi"
           ]
         }
-      ],
-      "related": [
-        "hikarimono",
-        "sujime",
-        "namerou",
-        "izu"
       ]
     },
     {
@@ -113,10 +243,6 @@
             "tokyo"
           ]
         }
-      ],
-      "related": [
-        "maaji",
-        "izu"
       ]
     },
     {
@@ -140,10 +266,6 @@
             "maff"
           ]
         }
-      ],
-      "related": [
-        "namerou",
-        "ginger"
       ]
     },
     {
@@ -166,10 +288,6 @@
             "maff"
           ]
         }
-      ],
-      "related": [
-        "namerou",
-        "leek"
       ]
     },
     {
@@ -180,9 +298,7 @@
       "aliases": [
         "醋腌",
         "酢じめ",
-        "酢で締める",
-        "しめ鯖",
-        "締め鯖"
+        "酢で締める"
       ],
       "summary": "用醋处理鱼料的一类做法。寿司行业资料中，许多「光もの」会这样处理。",
       "statements": [
@@ -194,10 +310,6 @@
             "sushi"
           ]
         }
-      ],
-      "related": [
-        "hikarimono",
-        "maaji"
       ]
     },
     {
@@ -219,11 +331,6 @@
             "maff"
           ]
         }
-      ],
-      "related": [
-        "maaji",
-        "leek",
-        "ginger"
       ]
     },
     {
@@ -247,10 +354,6 @@
             "sushi"
           ]
         }
-      ],
-      "related": [
-        "maaji",
-        "sujime"
       ]
     },
     {
@@ -273,11 +376,2104 @@
             "tokyo"
           ]
         }
-      ],
-      "related": [
-        "maaji",
-        "meaji"
       ]
+    },
+    {
+      "id": "miso",
+      "category": "ingredient",
+      "name": "味噌",
+      "japanese": "味噌",
+      "aliases": [
+        "みそ",
+        "ミソ"
+      ],
+      "summary": "房总拌切鱼会把味噌和鱼肉、香味食材切在一起。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "房总拌切鱼会把味噌和鱼肉、香味食材切在一起。",
+          "region": "日本千叶县",
+          "sources": [
+            "maff"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kombu",
+      "category": "ingredient",
+      "name": "昆布",
+      "japanese": "昆布",
+      "aliases": [
+        "こんぶ",
+        "コンブ"
+      ],
+      "summary": "昆布与鲣节可合取和风出汁，昆布常在沸前取出。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "昆布与鲣节可合取和风出汁，昆布常在沸前取出。",
+          "region": "日本和食语境",
+          "sources": [
+            "dashi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "katsuobushi",
+      "category": "ingredient",
+      "name": "鲣节",
+      "japanese": "かつお節",
+      "aliases": [
+        "鰹節",
+        "木鱼花",
+        "柴鱼片"
+      ],
+      "summary": "鲣节可以加入昆布汁进一步提鲜，之后滤掉。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "鲣节可以加入昆布汁进一步提鲜，之后滤掉。",
+          "region": "日本和食语境",
+          "sources": [
+            "dashi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nori",
+      "category": "ingredient",
+      "name": "海苔",
+      "japanese": "海苔",
+      "aliases": [
+        "のり",
+        "焼きのり"
+      ],
+      "summary": "大阪卷寿司示例用烤海苔包裹醋饭和馅料。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "大阪卷寿司示例用烤海苔包裹醋饭和馅料。",
+          "region": "日本大阪府",
+          "sources": [
+            "roll"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shiso",
+      "category": "ingredient",
+      "name": "紫苏",
+      "japanese": "しそ",
+      "aliases": [
+        "大葉",
+        "大叶",
+        "シソ"
+      ],
+      "summary": "紫苏是房总拌切鱼的一种香味食材。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "紫苏是房总拌切鱼的一种香味食材。",
+          "region": "日本千叶县",
+          "sources": [
+            "maff"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wasabi",
+      "category": "ingredient",
+      "name": "山葵",
+      "japanese": "わさび",
+      "aliases": [
+        "ワサビ",
+        "山葵泥"
+      ],
+      "summary": "东京握寿司食谱在鱼料与饭之间加入少量山葵。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "东京握寿司食谱在鱼料与饭之间加入少量山葵。",
+          "region": "日本东京都",
+          "sources": [
+            "nigiri"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shiitake",
+      "category": "ingredient",
+      "name": "香菇",
+      "japanese": "しいたけ",
+      "aliases": [
+        "椎茸",
+        "干香菇",
+        "シイタケ"
+      ],
+      "summary": "大阪散寿司示例将泡软的干香菇与其他馅料一起煮。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "大阪散寿司示例将泡软的干香菇与其他馅料一起煮。",
+          "region": "日本大阪府",
+          "sources": [
+            "bara"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maguro",
+      "category": "fish",
+      "name": "金枪鱼",
+      "japanese": "マグロ",
+      "aliases": [
+        "鮪",
+        "まぐろ",
+        "吞拿鱼"
+      ],
+      "summary": "寿司店里的金枪鱼可以涉及多个鱼种，常按赤身、中腹和大腹区分。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "寿司店里的金枪鱼可以涉及多个鱼种，常按赤身、中腹和大腹区分。",
+          "region": "日本寿司行业",
+          "sources": [
+            "sushi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kohada",
+      "category": "fish",
+      "name": "小鳍",
+      "japanese": "コハダ",
+      "aliases": [
+        "小鰭",
+        "こはだ"
+      ],
+      "summary": "一种常见的光物。日本行业资料按鱼长解释这个名称。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "一种常见的光物。日本行业资料按鱼长解释这个名称。",
+          "region": "日本寿司行业",
+          "sources": [
+            "sushi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saba",
+      "category": "fish",
+      "name": "鲭鱼",
+      "japanese": "サバ",
+      "aliases": [
+        "鯖",
+        "青花鱼",
+        "さば"
+      ],
+      "summary": "京都鲭鱼寿司使用盐鲭鱼，并经醋处理。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "京都鲭鱼寿司使用盐鲭鱼，并经醋处理。",
+          "region": "日本京都府",
+          "sources": [
+            "bo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ebi",
+      "category": "fish",
+      "name": "虾",
+      "japanese": "エビ",
+      "aliases": [
+        "海老",
+        "えび",
+        "車海老",
+        "车虾"
+      ],
+      "summary": "不同寿司会使用不同虾类。行业资料中的「踊」使用车虾。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "不同寿司会使用不同虾类。行业资料中的「踊」使用车虾。",
+          "region": "日本寿司行业",
+          "sources": [
+            "sushi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tako",
+      "category": "fish",
+      "name": "章鱼",
+      "japanese": "タコ",
+      "aliases": [
+        "たこ",
+        "蛸",
+        "八爪鱼"
+      ],
+      "summary": "大阪章鱼烧将切块的章鱼包在球形面糊中。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "大阪章鱼烧将切块的章鱼包在球形面糊中。",
+          "region": "日本大阪府",
+          "sources": [
+            "tako"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hotate",
+      "category": "fish",
+      "name": "扇贝",
+      "japanese": "ホタテ",
+      "aliases": [
+        "帆立",
+        "帆立貝",
+        "ホタテ貝"
+      ],
+      "summary": "帆立是寿司行业资料所列的标准贝类鱼料之一。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "帆立是寿司行业资料所列的标准贝类鱼料之一。",
+          "region": "日本寿司行业",
+          "sources": [
+            "sushi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "akagai",
+      "category": "fish",
+      "name": "赤贝",
+      "japanese": "赤貝",
+      "aliases": [
+        "アカガイ",
+        "あかがい"
+      ],
+      "summary": "赤贝是寿司行业资料所列的贝类寿司料。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "赤贝是寿司行业资料所列的贝类寿司料。",
+          "region": "日本寿司行业",
+          "sources": [
+            "sushi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ika",
+      "category": "fish",
+      "name": "鱿鱼",
+      "japanese": "イカ",
+      "aliases": [
+        "いか",
+        "烏賊"
+      ],
+      "summary": "行业资料中的印笼寿司把调过味的寿司饭塞入煮过的鱿鱼筒。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "行业资料中的印笼寿司把调过味的寿司饭塞入煮过的鱿鱼筒。",
+          "region": "日本寿司行业",
+          "sources": [
+            "sushi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shioyaki",
+      "category": "technique",
+      "name": "盐烤",
+      "japanese": "塩焼き",
+      "aliases": [
+        "鹽烤",
+        "盐烧",
+        "塩焼"
+      ],
+      "summary": "加盐后烤制。东京水产图鉴把盐烤列为真鲹用法之一。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "加盐后烤制。东京水产图鉴把盐烤列为真鲹用法之一。",
+          "region": "日本东京海域",
+          "sources": [
+            "tokyo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aburi",
+      "category": "technique",
+      "name": "炙烧",
+      "japanese": "炙り",
+      "aliases": [
+        "炙烤",
+        "あぶり",
+        "炙"
+      ],
+      "summary": "菜单上的「炙り」表示经过炙烤处理，例如石川的炙烤赤鯥棒寿司。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "菜单上的「炙り」表示经过炙烤处理，例如石川的炙烤赤鯥棒寿司。",
+          "region": "日本和食语境",
+          "sources": [
+            "broil"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "simmer",
+      "category": "technique",
+      "name": "煮制",
+      "japanese": "煮る",
+      "aliases": [
+        "煮熟",
+        "煮付け",
+        "煮つけ"
+      ],
+      "summary": "行业资料有「煮もの」一类经加热处理的握寿司料。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "行业资料有「煮もの」一类经加热处理的握寿司料。",
+          "region": "日本寿司行业",
+          "sources": [
+            "sushi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tataki",
+      "category": "technique",
+      "name": "切拌",
+      "japanese": "たたく",
+      "aliases": [
+        "叩く",
+        "剁拌"
+      ],
+      "summary": "房总拌切鱼把鱼和部分调味配料切拌到一起。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "房总拌切鱼把鱼和部分调味配料切拌到一起。",
+          "region": "日本千叶县",
+          "sources": [
+            "maff"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oshikata",
+      "category": "technique",
+      "name": "压制",
+      "japanese": "押す",
+      "aliases": [
+        "押し型",
+        "押制"
+      ],
+      "summary": "大阪箱寿司用盖板把模具里的饭配料压成形。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "大阪箱寿司用盖板把模具里的饭配料压成形。",
+          "region": "日本大阪府",
+          "sources": [
+            "osushi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roll-tech",
+      "category": "technique",
+      "name": "卷制",
+      "japanese": "巻く",
+      "aliases": [
+        "巻きす",
+        "卷帘"
+      ],
+      "summary": "用竹帘把海苔、饭与条形馅料卷起来。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "用竹帘把海苔、饭与条形馅料卷起来。",
+          "region": "日本大阪府",
+          "sources": [
+            "roll"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nigiri",
+      "category": "dish",
+      "name": "握寿司",
+      "japanese": "握り寿司",
+      "aliases": [
+        "握りずし",
+        "にぎりずし",
+        "握り",
+        "手握寿司"
+      ],
+      "summary": "将一口大小的醋饭与鱼或其他配料用手合在一起。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "将一口大小的醋饭与鱼或其他配料用手合在一起。",
+          "region": "日本东京都",
+          "sources": [
+            "nigiri"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maki",
+      "category": "dish",
+      "name": "卷寿司",
+      "japanese": "巻きずし",
+      "aliases": [
+        "巻き寿司",
+        "のり巻き",
+        "寿司卷"
+      ],
+      "summary": "用海苔等包裹醋饭与馅料。大阪节分习俗有恵方巻。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "用海苔等包裹醋饭与馅料。大阪节分习俗有恵方巻。",
+          "region": "日本大阪府",
+          "sources": [
+            "roll"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chirashi",
+      "category": "dish",
+      "name": "散寿司",
+      "japanese": "ちらしずし",
+      "aliases": [
+        "ちらし寿司",
+        "ちらし",
+        "ばらずし",
+        "散らし寿司"
+      ],
+      "summary": "把配料拌入或铺在醋饭上，大阪的ばらずし是一个地方例子。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "把配料拌入或铺在醋饭上，大阪的ばらずし是一个地方例子。",
+          "region": "日本大阪府",
+          "sources": [
+            "bara"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ramen",
+      "category": "dish",
+      "name": "拉面",
+      "japanese": "ラーメン",
+      "aliases": [
+        "日式拉面",
+        "拉麵",
+        "らーめん"
+      ],
+      "summary": "碗里有面、汤底和配料。北海道资料介绍了札幌味噌、函馆盐味、旭川酱油等风格。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "碗里有面、汤底和配料。北海道资料介绍了札幌味噌、函馆盐味、旭川酱油等风格。",
+          "region": "日本北海道",
+          "sources": [
+            "ramen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tekka",
+      "category": "dish",
+      "name": "铁火卷",
+      "japanese": "鉄火巻き",
+      "aliases": [
+        "铁火巻",
+        "鉄火巻"
+      ],
+      "summary": "以金枪鱼作馅的海苔卷。行业资料还介绍了几种有关其名称的说法。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "以金枪鱼作馅的海苔卷。行业资料还介绍了几种有关其名称的说法。",
+          "region": "日本寿司行业",
+          "sources": [
+            "words"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sabazushi",
+      "category": "dish",
+      "name": "鲭鱼寿司",
+      "japanese": "さばずし",
+      "aliases": [
+        "鯖寿司",
+        "鲭鱼棒寿司",
+        "鯖の棒ずし"
+      ],
+      "summary": "京都食谱把醋渍鲭鱼与饭组合成棒状，再用卷帘整理。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "京都食谱把醋渍鲭鱼与饭组合成棒状，再用卷帘整理。",
+          "region": "日本京都府",
+          "sources": [
+            "bo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "takoyaki",
+      "category": "dish",
+      "name": "章鱼烧",
+      "japanese": "たこ焼き",
+      "aliases": [
+        "章鱼小丸子",
+        "タコ焼き"
+      ],
+      "summary": "大阪地方料理，把面糊和章鱼块在铁板凹槽内翻成球形。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "大阪地方料理，把面糊和章鱼块在铁板凹槽内翻成球形。",
+          "region": "日本大阪府",
+          "sources": [
+            "tako"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oshizushi",
+      "category": "dish",
+      "name": "押寿司",
+      "japanese": "押しずし",
+      "aliases": [
+        "押し寿司",
+        "箱寿司",
+        "箱ずし"
+      ],
+      "summary": "以模具压制寿司饭和配料。大阪示例使用虾和蛋。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "以模具压制寿司饭和配料。大阪示例使用虾和蛋。",
+          "region": "日本大阪府",
+          "sources": [
+            "osushi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "akami",
+      "category": "term",
+      "name": "赤身",
+      "japanese": "赤身",
+      "aliases": [
+        "あかみ",
+        "マグロ赤身"
+      ],
+      "summary": "菜单上的「金枪鱼赤身」可指部位，行业还用「赤身料」称呼范围更大的类别。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "菜单上的「金枪鱼赤身」可指部位，行业还用「赤身料」称呼范围更大的类别。",
+          "region": "日本寿司行业",
+          "sources": [
+            "sushi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chutoro",
+      "category": "term",
+      "name": "中腹",
+      "japanese": "中トロ",
+      "aliases": [
+        "中拖罗",
+        "中脂",
+        "ちゅうトロ"
+      ],
+      "summary": "金枪鱼的寿司料称呼，和赤身、大腹分列。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "金枪鱼的寿司料称呼，和赤身、大腹分列。",
+          "region": "日本寿司行业",
+          "sources": [
+            "sushi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "otoro",
+      "category": "term",
+      "name": "大腹",
+      "japanese": "大トロ",
+      "aliases": [
+        "大拖罗",
+        "大脂",
+        "おおとろ"
+      ],
+      "summary": "金枪鱼寿司的部位用语，菜单可另外标出产地或鱼种。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "金枪鱼寿司的部位用语，菜单可另外标出产地或鱼种。",
+          "region": "日本寿司行业",
+          "sources": [
+            "sushi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shari",
+      "category": "term",
+      "name": "舍利",
+      "japanese": "シャリ",
+      "aliases": [
+        "寿司饭",
+        "醋饭",
+        "すし飯",
+        "酢飯"
+      ],
+      "summary": "寿司店的行话，指寿司使用的饭。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "寿司店的行话，指寿司使用的饭。",
+          "region": "日本寿司行业",
+          "sources": [
+            "words"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sushidane",
+      "category": "term",
+      "name": "寿司料",
+      "japanese": "すしダネ",
+      "aliases": [
+        "ネタ",
+        "寿司配料",
+        "すし種"
+      ],
+      "summary": "指与寿司饭组合的配料，行业也使用「ネタ」。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "指与寿司饭组合的配料，行业也使用「ネタ」。",
+          "region": "日本寿司行业",
+          "sources": [
+            "sushi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dashi",
+      "category": "term",
+      "name": "出汁",
+      "japanese": "だし",
+      "aliases": [
+        "出し汁",
+        "高汤"
+      ],
+      "summary": "和食用以提鲜的汤底，例如昆布与鲣节混合取得的清汤。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "和食用以提鲜的汤底，例如昆布与鲣节混合取得的清汤。",
+          "region": "日本和食语境",
+          "sources": [
+            "dashi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kaidane",
+      "category": "term",
+      "name": "贝类寿司料",
+      "japanese": "貝類のタネ",
+      "aliases": [
+        "贝类鱼料",
+        "貝類"
+      ],
+      "summary": "握寿司的一类配料，例子有赤贝、帆立和鲍鱼。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "握寿司的一类配料，例子有赤贝、帆立和鲍鱼。",
+          "region": "日本寿司行业",
+          "sources": [
+            "sushi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boso",
+      "category": "origin",
+      "name": "房总半岛沿岸",
+      "japanese": "房総半島沿岸",
+      "aliases": [
+        "房总半岛",
+        "房総半島",
+        "千叶房总"
+      ],
+      "summary": "千叶县房总半岛沿岸是なめろう的主要传承地区。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "千叶县房总半岛沿岸是なめろう的主要传承地区。",
+          "region": "日本千叶县",
+          "sources": [
+            "maff"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seki",
+      "category": "origin",
+      "name": "大分关鲹",
+      "japanese": "関あじ",
+      "aliases": [
+        "关鲹",
+        "関アジ",
+        "佐贺关"
+      ],
+      "summary": "大分县资料用关鲹称呼符合当地捕捞与卸货条件的真鲹。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "大分县资料用关鲹称呼符合当地捕捞与卸货条件的真鲹。",
+          "region": "日本大分县",
+          "sources": [
+            "oita"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seki-season",
+      "category": "origin",
+      "name": "关鲹的旬",
+      "japanese": "関あじの旬",
+      "aliases": [
+        "关鲹当季",
+        "関あじの食べごろ"
+      ],
+      "summary": "大分县信息网站把关鲹的旬列为 7 至 9 月，适用于该品牌鱼。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "大分县信息网站把关鲹的旬列为 7 至 9 月，适用于该品牌鱼。",
+          "region": "日本大分县",
+          "sources": [
+            "season"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hokkaido",
+      "category": "origin",
+      "name": "北海道拉面",
+      "japanese": "北海道のラーメン",
+      "aliases": [
+        "北海道ラーメン",
+        "北海道日式拉面"
+      ],
+      "summary": "北海道拉面包含札幌、函馆、旭川等多种有地方特点的风格。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "北海道拉面包含札幌、函馆、旭川等多种有地方特点的风格。",
+          "region": "日本北海道",
+          "sources": [
+            "ramen"
+          ]
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": "maaji",
+      "to": "hikarimono",
+      "type": "group",
+      "basis": "寿司业界列鲹为光物一例。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "maaji",
+      "to": "nigiri",
+      "type": "dish",
+      "basis": "东京水产图鉴记有将「真鲹」用于「握寿司」的做法。",
+      "sources": [
+        "tokyo"
+      ],
+      "region": "日本东京海域",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "maaji",
+      "to": "shioyaki",
+      "type": "technique",
+      "basis": "东京水产图鉴有「真鲹」使用盐烤的实例。",
+      "sources": [
+        "tokyo"
+      ],
+      "region": "日本东京海域",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "maaji",
+      "to": "izu",
+      "type": "origin",
+      "basis": "东京水产图鉴把「真鲹」和「伊豆诸岛的真鲹」的水域或传承地关联起来。",
+      "sources": [
+        "tokyo"
+      ],
+      "region": "日本东京海域",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "meaji",
+      "to": "izu",
+      "type": "origin",
+      "basis": "东京图鉴记录伊豆至小笠原海域的大眼鲹。",
+      "sources": [
+        "tokyo"
+      ],
+      "region": "日本东京海域",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "maaji",
+      "to": "meaji",
+      "type": "confused",
+      "basis": "东京图鉴分别列出两类鱼，有时一起被捕获。",
+      "sources": [
+        "tokyo"
+      ],
+      "region": "日本东京海域",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "seki",
+      "to": "maaji",
+      "type": "group",
+      "basis": "关鲹受当地渔场、渔法和卸货条件约束，鱼种为真鲹。",
+      "sources": [
+        "oita"
+      ],
+      "region": "日本大分县",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "seki",
+      "to": "seki-season",
+      "type": "season",
+      "basis": "大分县专题把关鲹的旬列为 7 至 9 月。",
+      "sources": [
+        "season"
+      ],
+      "region": "日本大分县",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "hikarimono",
+      "to": "sujime",
+      "type": "technique",
+      "basis": "光物常用醋处理。鱼种和店家的做法可以不同。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "hikarimono",
+      "to": "sushidane",
+      "type": "group",
+      "basis": "日本寿司业界资料把「光物」放在「寿司料」的语境里介绍。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "kohada",
+      "to": "hikarimono",
+      "type": "group",
+      "basis": "日本寿司业界资料把「小鳍」放在「光物」的语境里介绍。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "kohada",
+      "to": "sujime",
+      "type": "technique",
+      "basis": "日本寿司业界资料有「小鳍」使用醋渍的实例。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "kohada",
+      "to": "nigiri",
+      "type": "dish",
+      "basis": "日本寿司业界资料记有将「小鳍」用于「握寿司」的做法。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "maaji",
+      "to": "kohada",
+      "type": "confused",
+      "basis": "两者同属于光物，寿司分类资料分别列出。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "namerou",
+      "to": "maaji",
+      "type": "ingredient",
+      "basis": "鲹类是该地方料理的可选鱼料，食谱也可用其他鱼。",
+      "sources": [
+        "maff"
+      ],
+      "region": "日本千叶县",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "namerou",
+      "to": "leek",
+      "type": "ingredient",
+      "basis": "房总拌切鱼的地方食谱将「长葱」列为「房总拌切鱼」的用料。",
+      "sources": [
+        "maff"
+      ],
+      "region": "日本千叶县",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "namerou",
+      "to": "ginger",
+      "type": "ingredient",
+      "basis": "房总拌切鱼的地方食谱将「生姜」列为「房总拌切鱼」的用料。",
+      "sources": [
+        "maff"
+      ],
+      "region": "日本千叶县",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "namerou",
+      "to": "miso",
+      "type": "ingredient",
+      "basis": "房总拌切鱼的地方食谱将「味噌」列为「房总拌切鱼」的用料。",
+      "sources": [
+        "maff"
+      ],
+      "region": "日本千叶县",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "namerou",
+      "to": "shiso",
+      "type": "ingredient",
+      "basis": "房总拌切鱼的地方食谱将「紫苏」列为「房总拌切鱼」的用料。",
+      "sources": [
+        "maff"
+      ],
+      "region": "日本千叶县",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "namerou",
+      "to": "tataki",
+      "type": "technique",
+      "basis": "房总拌切鱼的地方食谱有「房总拌切鱼」使用切拌的实例。",
+      "sources": [
+        "maff"
+      ],
+      "region": "日本千叶县",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "namerou",
+      "to": "boso",
+      "type": "origin",
+      "basis": "房总拌切鱼的地方食谱把「房总拌切鱼」和「房总半岛沿岸」的水域或传承地关联起来。",
+      "sources": [
+        "maff"
+      ],
+      "region": "日本千叶县",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "leek",
+      "to": "ginger",
+      "type": "pairing",
+      "basis": "「长葱」与「生姜」共同出现在房总拌切鱼的地方食谱中。",
+      "sources": [
+        "maff"
+      ],
+      "region": "日本千叶县",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "leek",
+      "to": "shiso",
+      "type": "pairing",
+      "basis": "「长葱」与「紫苏」共同出现在房总拌切鱼的地方食谱中。",
+      "sources": [
+        "maff"
+      ],
+      "region": "日本千叶县",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "ginger",
+      "to": "miso",
+      "type": "pairing",
+      "basis": "「生姜」与「味噌」共同出现在房总拌切鱼的地方食谱中。",
+      "sources": [
+        "maff"
+      ],
+      "region": "日本千叶县",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "maguro",
+      "to": "nigiri",
+      "type": "dish",
+      "basis": "东京地方握寿司的食谱记有将「金枪鱼」用于「握寿司」的做法。",
+      "sources": [
+        "nigiri"
+      ],
+      "region": "日本东京都",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "maguro",
+      "to": "tekka",
+      "type": "dish",
+      "basis": "寿司业界的术语资料记有将「金枪鱼」用于「铁火卷」的做法。",
+      "sources": [
+        "words"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "akami",
+      "to": "maguro",
+      "type": "group",
+      "basis": "日本寿司业界资料把「赤身」放在「金枪鱼」的语境里介绍。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "chutoro",
+      "to": "maguro",
+      "type": "group",
+      "basis": "日本寿司业界资料把「中腹」放在「金枪鱼」的语境里介绍。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "otoro",
+      "to": "maguro",
+      "type": "group",
+      "basis": "日本寿司业界资料把「大腹」放在「金枪鱼」的语境里介绍。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "akami",
+      "to": "chutoro",
+      "type": "confused",
+      "basis": "日本寿司业界资料分别列出「赤身」和「中腹」，查阅原文可区分。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "akami",
+      "to": "otoro",
+      "type": "confused",
+      "basis": "日本寿司业界资料分别列出「赤身」和「大腹」，查阅原文可区分。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "chutoro",
+      "to": "otoro",
+      "type": "confused",
+      "basis": "日本寿司业界资料分别列出「中腹」和「大腹」，查阅原文可区分。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "akami",
+      "to": "nigiri",
+      "type": "dish",
+      "basis": "日本寿司业界资料记有将「赤身」用于「握寿司」的做法。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "chutoro",
+      "to": "nigiri",
+      "type": "dish",
+      "basis": "日本寿司业界资料记有将「中腹」用于「握寿司」的做法。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "otoro",
+      "to": "nigiri",
+      "type": "dish",
+      "basis": "日本寿司业界资料记有将「大腹」用于「握寿司」的做法。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "ebi",
+      "to": "nigiri",
+      "type": "dish",
+      "basis": "日本寿司业界资料记有将「虾」用于「握寿司」的做法。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "hotate",
+      "to": "nigiri",
+      "type": "dish",
+      "basis": "日本寿司业界资料记有将「扇贝」用于「握寿司」的做法。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "akagai",
+      "to": "nigiri",
+      "type": "dish",
+      "basis": "日本寿司业界资料记有将「赤贝」用于「握寿司」的做法。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "hotate",
+      "to": "kaidane",
+      "type": "group",
+      "basis": "日本寿司业界资料把「扇贝」放在「贝类寿司料」的语境里介绍。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "akagai",
+      "to": "kaidane",
+      "type": "group",
+      "basis": "日本寿司业界资料把「赤贝」放在「贝类寿司料」的语境里介绍。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "kaidane",
+      "to": "sushidane",
+      "type": "group",
+      "basis": "日本寿司业界资料把「贝类寿司料」放在「寿司料」的语境里介绍。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "tako",
+      "to": "takoyaki",
+      "type": "dish",
+      "basis": "大阪章鱼烧的食谱记有将「章鱼」用于「章鱼烧」的做法。",
+      "sources": [
+        "tako"
+      ],
+      "region": "日本大阪府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "tako",
+      "to": "simmer",
+      "type": "technique",
+      "basis": "日本寿司业界资料有「章鱼」使用煮制的实例。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "tako",
+      "to": "nigiri",
+      "type": "dish",
+      "basis": "日本寿司业界资料记有将「章鱼」用于「握寿司」的做法。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "ika",
+      "to": "simmer",
+      "type": "technique",
+      "basis": "日本寿司业界资料有「鱿鱼」使用煮制的实例。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "ika",
+      "to": "shari",
+      "type": "pairing",
+      "basis": "「鱿鱼」与「舍利」共同出现在日本寿司业界资料中。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "ika",
+      "to": "nori",
+      "type": "pairing",
+      "basis": "「鱿鱼」与「海苔」共同出现在日本寿司业界资料中。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "akagai",
+      "to": "hotate",
+      "type": "confused",
+      "basis": "日本寿司业界资料分别列出「赤贝」和「扇贝」，查阅原文可区分。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "nigiri",
+      "to": "shari",
+      "type": "ingredient",
+      "basis": "东京地方握寿司的食谱将「舍利」列为「握寿司」的用料。",
+      "sources": [
+        "nigiri"
+      ],
+      "region": "日本东京都",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "nigiri",
+      "to": "wasabi",
+      "type": "ingredient",
+      "basis": "东京地方握寿司的食谱将「山葵」列为「握寿司」的用料。",
+      "sources": [
+        "nigiri"
+      ],
+      "region": "日本东京都",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "nigiri",
+      "to": "kombu",
+      "type": "ingredient",
+      "basis": "东京食谱将昆布与米共煮，之后取出。",
+      "sources": [
+        "nigiri"
+      ],
+      "region": "日本东京都",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "nigiri",
+      "to": "maguro",
+      "type": "ingredient",
+      "basis": "东京地方握寿司的食谱将「金枪鱼」列为「握寿司」的用料。",
+      "sources": [
+        "nigiri"
+      ],
+      "region": "日本东京都",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "nigiri",
+      "to": "sujime",
+      "type": "technique",
+      "basis": "东京地方握寿司的食谱有「握寿司」使用醋渍的实例。",
+      "sources": [
+        "nigiri"
+      ],
+      "region": "日本东京都",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "nigiri",
+      "to": "simmer",
+      "type": "technique",
+      "basis": "东京地方握寿司的食谱有「握寿司」使用煮制的实例。",
+      "sources": [
+        "nigiri"
+      ],
+      "region": "日本东京都",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "nigiri",
+      "to": "sushidane",
+      "type": "ingredient",
+      "basis": "日本寿司业界资料将「寿司料」列为「握寿司」的用料。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "shari",
+      "to": "wasabi",
+      "type": "pairing",
+      "basis": "「舍利」与「山葵」共同出现在东京地方握寿司的食谱中。",
+      "sources": [
+        "nigiri"
+      ],
+      "region": "日本东京都",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "maki",
+      "to": "shari",
+      "type": "ingredient",
+      "basis": "大阪地方卷寿司的食谱将「舍利」列为「卷寿司」的用料。",
+      "sources": [
+        "roll"
+      ],
+      "region": "日本大阪府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "maki",
+      "to": "nori",
+      "type": "ingredient",
+      "basis": "大阪地方卷寿司的食谱将「海苔」列为「卷寿司」的用料。",
+      "sources": [
+        "roll"
+      ],
+      "region": "日本大阪府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "maki",
+      "to": "shiitake",
+      "type": "ingredient",
+      "basis": "大阪地方卷寿司的食谱将「香菇」列为「卷寿司」的用料。",
+      "sources": [
+        "roll"
+      ],
+      "region": "日本大阪府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "maki",
+      "to": "roll-tech",
+      "type": "technique",
+      "basis": "大阪地方卷寿司的食谱有「卷寿司」使用卷制的实例。",
+      "sources": [
+        "roll"
+      ],
+      "region": "日本大阪府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "maki",
+      "to": "simmer",
+      "type": "technique",
+      "basis": "大阪地方卷寿司的食谱有「卷寿司」使用煮制的实例。",
+      "sources": [
+        "roll"
+      ],
+      "region": "日本大阪府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "tekka",
+      "to": "maki",
+      "type": "group",
+      "basis": "寿司业界的术语资料把「铁火卷」放在「卷寿司」的语境里介绍。",
+      "sources": [
+        "words"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "tekka",
+      "to": "nori",
+      "type": "ingredient",
+      "basis": "寿司业界的术语资料将「海苔」列为「铁火卷」的用料。",
+      "sources": [
+        "words"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "tekka",
+      "to": "roll-tech",
+      "type": "technique",
+      "basis": "寿司业界的术语资料有「铁火卷」使用卷制的实例。",
+      "sources": [
+        "words"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "chirashi",
+      "to": "shari",
+      "type": "ingredient",
+      "basis": "大阪地方ばらずし的食谱将「舍利」列为「散寿司」的用料。",
+      "sources": [
+        "bara"
+      ],
+      "region": "日本大阪府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "chirashi",
+      "to": "ebi",
+      "type": "ingredient",
+      "basis": "大阪地方ばらずし的食谱将「虾」列为「散寿司」的用料。",
+      "sources": [
+        "bara"
+      ],
+      "region": "日本大阪府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "chirashi",
+      "to": "shiitake",
+      "type": "ingredient",
+      "basis": "大阪地方ばらずし的食谱将「香菇」列为「散寿司」的用料。",
+      "sources": [
+        "bara"
+      ],
+      "region": "日本大阪府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "chirashi",
+      "to": "nori",
+      "type": "ingredient",
+      "basis": "大阪地方ばらずし的食谱将「海苔」列为「散寿司」的用料。",
+      "sources": [
+        "bara"
+      ],
+      "region": "日本大阪府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "chirashi",
+      "to": "kombu",
+      "type": "ingredient",
+      "basis": "大阪食谱用昆布出汁为干香菇等馅料调味。",
+      "sources": [
+        "bara"
+      ],
+      "region": "日本大阪府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "chirashi",
+      "to": "dashi",
+      "type": "ingredient",
+      "basis": "大阪地方ばらずし的食谱将「出汁」列为「散寿司」的用料。",
+      "sources": [
+        "bara"
+      ],
+      "region": "日本大阪府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "chirashi",
+      "to": "simmer",
+      "type": "technique",
+      "basis": "大阪地方ばらずし的食谱有「散寿司」使用煮制的实例。",
+      "sources": [
+        "bara"
+      ],
+      "region": "日本大阪府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "oshizushi",
+      "to": "shari",
+      "type": "ingredient",
+      "basis": "大阪箱寿司的食谱将「舍利」列为「押寿司」的用料。",
+      "sources": [
+        "osushi"
+      ],
+      "region": "日本大阪府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "oshizushi",
+      "to": "ebi",
+      "type": "ingredient",
+      "basis": "大阪箱寿司的食谱将「虾」列为「押寿司」的用料。",
+      "sources": [
+        "osushi"
+      ],
+      "region": "日本大阪府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "oshizushi",
+      "to": "shiitake",
+      "type": "ingredient",
+      "basis": "大阪箱寿司的食谱将「香菇」列为「押寿司」的用料。",
+      "sources": [
+        "osushi"
+      ],
+      "region": "日本大阪府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "oshizushi",
+      "to": "oshikata",
+      "type": "technique",
+      "basis": "大阪箱寿司的食谱有「押寿司」使用压制的实例。",
+      "sources": [
+        "osushi"
+      ],
+      "region": "日本大阪府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "oshizushi",
+      "to": "simmer",
+      "type": "technique",
+      "basis": "大阪箱寿司的食谱有「押寿司」使用煮制的实例。",
+      "sources": [
+        "osushi"
+      ],
+      "region": "日本大阪府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "sabazushi",
+      "to": "saba",
+      "type": "ingredient",
+      "basis": "京都鲭鱼寿司的食谱将「鲭鱼」列为「鲭鱼寿司」的用料。",
+      "sources": [
+        "bo"
+      ],
+      "region": "日本京都府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "sabazushi",
+      "to": "shari",
+      "type": "ingredient",
+      "basis": "京都鲭鱼寿司的食谱将「舍利」列为「鲭鱼寿司」的用料。",
+      "sources": [
+        "bo"
+      ],
+      "region": "日本京都府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "sabazushi",
+      "to": "sujime",
+      "type": "technique",
+      "basis": "京都鲭鱼寿司的食谱有「鲭鱼寿司」使用醋渍的实例。",
+      "sources": [
+        "bo"
+      ],
+      "region": "日本京都府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "sabazushi",
+      "to": "oshikata",
+      "type": "technique",
+      "basis": "京都鲭鱼寿司的食谱有「鲭鱼寿司」使用压制的实例。",
+      "sources": [
+        "bo"
+      ],
+      "region": "日本京都府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "saba",
+      "to": "sujime",
+      "type": "technique",
+      "basis": "京都鲭鱼寿司的食谱有「鲭鱼」使用醋渍的实例。",
+      "sources": [
+        "bo"
+      ],
+      "region": "日本京都府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "saba",
+      "to": "shari",
+      "type": "pairing",
+      "basis": "「鲭鱼」与「舍利」共同出现在京都鲭鱼寿司的食谱中。",
+      "sources": [
+        "bo"
+      ],
+      "region": "日本京都府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "nori",
+      "to": "shari",
+      "type": "pairing",
+      "basis": "「海苔」与「舍利」共同出现在大阪地方卷寿司的食谱中。",
+      "sources": [
+        "roll"
+      ],
+      "region": "日本大阪府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "nigiri",
+      "to": "maki",
+      "type": "confused",
+      "basis": "两种示例分别用手合成形和用帘包卷。",
+      "sources": [
+        "nigiri",
+        "roll"
+      ],
+      "region": "日本地方食谱对照",
+      "verified": "2026-12-03",
+      "kind": "inference"
+    },
+    {
+      "from": "nigiri",
+      "to": "chirashi",
+      "type": "confused",
+      "basis": "两种地方示例分别将饭与料握合，或拌入、铺在饭上。",
+      "sources": [
+        "nigiri",
+        "bara"
+      ],
+      "region": "日本地方食谱对照",
+      "verified": "2026-12-03",
+      "kind": "inference"
+    },
+    {
+      "from": "maki",
+      "to": "chirashi",
+      "type": "confused",
+      "basis": "两种大阪寿司食谱同用醋饭，装配方式分别是卷起与拌铺。",
+      "sources": [
+        "roll",
+        "bara"
+      ],
+      "region": "日本地方食谱对照",
+      "verified": "2026-12-03",
+      "kind": "inference"
+    },
+    {
+      "from": "oshizushi",
+      "to": "nigiri",
+      "type": "confused",
+      "basis": "箱寿司以模具压制，东京握寿司以手握成形。",
+      "sources": [
+        "osushi",
+        "nigiri"
+      ],
+      "region": "日本地方食谱对照",
+      "verified": "2026-12-03",
+      "kind": "inference"
+    },
+    {
+      "from": "ramen",
+      "to": "miso",
+      "type": "ingredient",
+      "basis": "札幌味噌拉面是文中介绍的地方风格。",
+      "sources": [
+        "ramen"
+      ],
+      "region": "日本北海道",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "ramen",
+      "to": "leek",
+      "type": "ingredient",
+      "basis": "北海道地方拉面的介绍将「长葱」列为「拉面」的用料。",
+      "sources": [
+        "ramen"
+      ],
+      "region": "日本北海道",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "ramen",
+      "to": "kombu",
+      "type": "ingredient",
+      "basis": "资料举出了利尻岛的昆布拉面。",
+      "sources": [
+        "ramen"
+      ],
+      "region": "日本北海道",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "ramen",
+      "to": "dashi",
+      "type": "ingredient",
+      "basis": "北海道资料介绍了不同汤底，具体成分随口味和店家变化。",
+      "sources": [
+        "ramen"
+      ],
+      "region": "日本北海道",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "ramen",
+      "to": "hokkaido",
+      "type": "origin",
+      "basis": "北海道地方拉面的介绍把「拉面」和「北海道拉面」的水域或传承地关联起来。",
+      "sources": [
+        "ramen"
+      ],
+      "region": "日本北海道",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "dashi",
+      "to": "kombu",
+      "type": "ingredient",
+      "basis": "昆布鲣节出汁的食谱将「昆布」列为「出汁」的用料。",
+      "sources": [
+        "dashi"
+      ],
+      "region": "日本和食语境",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "dashi",
+      "to": "katsuobushi",
+      "type": "ingredient",
+      "basis": "昆布鲣节出汁的食谱将「鲣节」列为「出汁」的用料。",
+      "sources": [
+        "dashi"
+      ],
+      "region": "日本和食语境",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "kombu",
+      "to": "katsuobushi",
+      "type": "pairing",
+      "basis": "「昆布」与「鲣节」共同出现在昆布鲣节出汁的食谱中。",
+      "sources": [
+        "dashi"
+      ],
+      "region": "日本和食语境",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "dashi",
+      "to": "miso",
+      "type": "pairing",
+      "basis": "「出汁」与「味噌」共同出现在北海道白子味噌汤的食谱中。",
+      "sources": [
+        "miso"
+      ],
+      "region": "日本北海道",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "dashi",
+      "to": "leek",
+      "type": "pairing",
+      "basis": "「出汁」与「长葱」共同出现在北海道白子味噌汤的食谱中。",
+      "sources": [
+        "miso"
+      ],
+      "region": "日本北海道",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "miso",
+      "to": "leek",
+      "type": "pairing",
+      "basis": "「味噌」与「长葱」共同出现在北海道白子味噌汤的食谱中。",
+      "sources": [
+        "miso"
+      ],
+      "region": "日本北海道",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "takoyaki",
+      "to": "dashi",
+      "type": "ingredient",
+      "basis": "大阪章鱼烧的食谱将「出汁」列为「章鱼烧」的用料。",
+      "sources": [
+        "tako"
+      ],
+      "region": "日本大阪府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "takoyaki",
+      "to": "leek",
+      "type": "ingredient",
+      "basis": "大阪章鱼烧的报道将「长葱」列为「章鱼烧」的用料。",
+      "sources": [
+        "takonegi"
+      ],
+      "region": "日本大阪府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "ginger",
+      "to": "tako",
+      "type": "pairing",
+      "basis": "大阪章鱼烧示例在章鱼面糊中加入红生姜。",
+      "sources": [
+        "tako"
+      ],
+      "region": "日本大阪府",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "maaji",
+      "to": "sujime",
+      "type": "technique",
+      "basis": "行业资料介绍光物经常醋渍，真鲹也可生握。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-03",
+      "kind": "fact"
     }
   ]
 }

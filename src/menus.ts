@@ -1,4 +1,4 @@
-import { matchMenuLine } from './catalog';
+import { findConcepts, type Concept } from './catalog';
 
 const amountPattern = /(?<![\d.])(\d{1,7}(?:\.\d{1,2})?)\s*(人民币|CNY|元|円|JPY)(?![A-Z])/i;
 const unknownCurrencyPattern = /(?:[¥￥]\s*(\d{1,7}(?:\.\d{1,2})?)|(\d{1,7}(?:\.\d{1,2})?)\s*(?=(?:\/|每)?\s*(?:[一二两三四五六七八九十\d]+\s*)?(?:贯|貫|份|枚|件)|\s*$))/u;
@@ -6,7 +6,7 @@ const unitsPattern = /^\s*(?:(\/|每)\s*)?([一二两三四五六七八九十]|[
 const counts: Record<string, number> = { 一:1, 二:2, 两:2, 三:3, 四:4, 五:5, 六:6, 七:7, 八:8, 九:9, 十:10 };
 
 export type Price = { amount: number; currency: '元' | '円' | null; unit: string | null; count: number | null; set: boolean; canOrderOne: boolean | null };
-export type MenuRow = { raw: string; entryIds: string[]; price: Price | null };
+export type MenuRow = { raw: string; entryIds: string[]; price: Price | null; concepts?: Concept[]; reviewDate?: boolean };
 type SavedText = { id: string; time: number; before: string; text: string };
 export type MenuAnalysis = SavedText & { kind?: 'analysis'; rows: MenuRow[]; budget: number | null };
 export type MenuDraft = SavedText & { kind: 'draft' };
@@ -35,7 +35,15 @@ function readPrice(line: string): Price | null {
 }
 
 export function parseMenu(text: string): MenuRow[] {
-  return text.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(raw => ({
-    raw, entryIds: matchMenuLine(raw).map(entry => entry.id), price: readPrice(raw),
-  }));
+  return text.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(raw => {
+    const concepts = findConcepts(raw);
+    const line = raw.normalize('NFKC');
+    const datePattern = /\d{1,4}[年/-]\d{1,2}(?:[月/-]\d{1,2})?日?|\d{1,2}月\d{1,2}日|\d{1,2}:\d{2}/gu;
+    const reviewDate = [...line.matchAll(datePattern)].length > 0;
+    const pricedText = reviewDate ? line.replace(datePattern, ' ') : line;
+    return {
+      raw, concepts, entryIds: [...new Set(concepts.flatMap(concept => concept.candidateIds))],
+      price: readPrice(pricedText), reviewDate,
+    };
+  });
 }

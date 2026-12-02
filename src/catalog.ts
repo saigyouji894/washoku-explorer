@@ -6,27 +6,49 @@ export const categories = [
 ] as const;
 
 export type Entry = typeof catalog.entries[number];
+export type Relation = typeof catalog.relations[number];
+export type Concept = { term: string; candidateIds: string[] };
 export const entries = catalog.entries;
+export const relations = catalog.relations;
 export const entryById = new Map(entries.map(entry => [entry.id, entry]));
 export const sourceById = new Map(catalog.sources.map(source => [source.id, source]));
 export const titleForCategory = (id: string) => categories.find(([key]) => key === id)?.[1] ?? id;
-export const normalize = (text: string) => text.normalize('NFKC').toLocaleLowerCase().replace(/\s+/g, '');
-const searchable = (entry: Entry) => [entry.name, entry.japanese, ...entry.aliases].map(normalize);
+const normalize = (text: string) => text.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
+const names = new Map<string, string[]>();
+for (const entry of entries) {
+  for (const name of new Set([entry.name, entry.japanese, ...entry.aliases].map(normalize))) {
+    const ids = names.get(name) ?? [];
+    names.set(name, [...ids, entry.id]);
+  }
+}
+const vocabulary = [...names].sort(([left], [right]) => right.length - left.length);
+const ambiguous = new Set(['鲹', '鯵', 'アジ', 'あじ']);
+for (const alias of ambiguous) names.set(alias, ['maaji', 'meaji']);
+
+export function findConcepts(text: string): Concept[] {
+  const normalized = normalize(text);
+  const occupied = new Uint8Array(normalized.length);
+  const matches: (Concept & { start: number })[] = [];
+  for (const [term, ids] of vocabulary) {
+    if (term.length < 2 && normalized !== term && !ambiguous.has(term) && term !== '炙') continue;
+    for (let start = normalized.indexOf(term); start !== -1; start = normalized.indexOf(term, start + term.length)) {
+      if (occupied.subarray(start, start + term.length).some(Boolean)) continue;
+      if (ambiguous.has(term) && matches.some(match =>
+        match.candidateIds.some(id => (names.get(term) ?? []).includes(id)))) continue;
+      occupied.fill(1, start, start + term.length);
+      matches.push({ start, term, candidateIds: names.get(term) ?? ids });
+    }
+  }
+  return matches.sort((left, right) => left.start - right.start)
+    .map(({ term, candidateIds }) => ({ term, candidateIds }));
+}
 
 export function searchEntries(query: string, category: string) {
   const keyword = normalize(query);
+  const ids = new Set(findConcepts(query).flatMap(concept => concept.candidateIds));
   return entries.filter(entry => (
     (!category || entry.category === category) &&
-    (!keyword || searchable(entry).some(form => form.includes(keyword)))
+    (!keyword || ids.has(entry.id) || [entry.name, entry.japanese, ...entry.aliases]
+      .some(form => normalize(form).includes(keyword)))
   ));
-}
-
-export function matchMenuLine(line: string) {
-  const name = normalize(line);
-  const scored = entries.map(entry => ({
-    entry,
-    score: Math.max(0, ...searchable(entry).filter(form => name.includes(form)).map(form => form.length)),
-  }));
-  const best = Math.max(0, ...scored.map(candidate => candidate.score));
-  return best ? scored.filter(candidate => candidate.score === best).map(candidate => candidate.entry) : [];
 }
