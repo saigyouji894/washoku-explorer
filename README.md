@@ -2,7 +2,7 @@
 
 面向中国大陆用户的日本料理知识与菜单解析静态网页。首版优先服务用手机查看菜单或浏览商家菜品的人。用户可把中日文菜单校正后与仓库词条对照，查看当次菜单的标价提示，也可独立查阅食材、鱼类海鲜、技法、料理、术语、旬与产地。
 
-当前阶段、验收与版本记录见 [DEV_LOG.md](DEV_LOG.md)。本站拟用 GitHub Pages 发布，访问链接待发布后填写。核心版使用 React + TypeScript、Vite 和本机 OCR，解析记录以 IndexedDB 保存在浏览器。普通菜单可选图自动生成草稿，复杂海报保留待核对草稿。
+当前阶段、验收与版本记录见 [DEV_LOG.md](DEV_LOG.md)。浏览 [GitHub Pages 课程版](https://saigyouji894.github.io/washoku-explorer/)。核心版使用 React + TypeScript、Vite 和本机 OCR，解析记录以 IndexedDB 保存在浏览器。普通菜单可选图自动生成草稿，复杂海报保留待核对草稿。
 
 ## 文档入口
 
@@ -21,10 +21,9 @@
 | 目录 | 用途 |
 | --- | --- |
 | [data/knowledge/](data/knowledge/) | 审核通过的结构化知识。两本用户上传的日料 PDF 和其他未获准公开的材料保留在工作区之外。 |
-| [samples/menus/](samples/menus/) | 可复用且已脱敏的菜单样例及预期结果。 |
-| [evidence/screenshots/](evidence/screenshots/) | 可公开的开发、验收及报告截图。 |
+| 本机 evidence/、output/ | 构图、截图、测试证据和报告，保留在本机。 |
 
-知识目录已有六类首批词条。真实菜单图与书籍原件留在工作区之外。
+知识库覆盖六类 48 词条、102 条有出处的关系。可试「真鲹怎么做」「真鲹＋醋渍」或「鲹」。粘贴「海鲜啦面 24 元」可查看本地校对建议。真实菜单图与书籍原件留在工作区之外。
 
 ## 本机运行
 
@@ -33,7 +32,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-构建静态站点使用 `npm.cmd run build`，产物在 `dist/`。GitHub Pages 只发布静态产物，识别模型和运行资源随站点提供。本机已验证项目子路径，公开链接在发布验收后填入。识别资源的许可与来源见 [第三方声明](public/licenses/NOTICE.md)。
+构建静态站点使用 `npm.cmd run build`，产物在 `dist/`。GitHub Pages 只发布静态产物，识别模型和运行资源随站点提供。GitHub Actions 发布项目子路径。识别资源的许可与来源见 [第三方声明](public/licenses/NOTICE.md)。
 
 ## Phase 1 的启动记录
 
@@ -47,4 +46,4 @@ npm.cmd run dev
 - 提交 PDF 报告，文件名采用 `Firstname Lastname_Washoku Explorer.pdf`，将 `Firstname Lastname` 替换为自己的姓名拼写。
 - 报告写清项目背景与动机（含用户及核心功能）、开发历史（含版本与截图）、主要功能新增或修改（含想法来源）、遇到的问题和解决过程、收集的反馈及作出决定的讨论和理由。
 
-报告材料来自 [DEV_LOG.md](DEV_LOG.md)、[DECISIONS.md](DECISIONS.md)、[ERROR_LOG.md](ERROR_LOG.md) 及已核准的截图。学生发布并检查访问链接、打开最终 PDF 核对后提交。
+报告材料来自 [DEV_LOG.md](DEV_LOG.md)、[DECISIONS.md](DECISIONS.md)、[ERROR_LOG.md](ERROR_LOG.md) 及已核准的截图。学生用手机打开发布页试用，并打开最终 PDF 核对后自行提交。

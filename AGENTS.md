@@ -4,7 +4,7 @@
 
 1. 检查工作区和现有改动，保留用户已有工作。依次读 [PROJECT_SCOPE.md](PROJECT_SCOPE.md)、[PLAN.md](PLAN.md)、[DECISIONS.md](DECISIONS.md) 和 [DEV_LOG.md](DEV_LOG.md)。遇到资料、技术验证或故障时，分别查阅 [RESEARCH.md](RESEARCH.md) 和 [ERROR_LOG.md](ERROR_LOG.md)。
 2. 用 DEV_LOG 中的证据和学生确认记录定位当前 Phase。从第一个未通过的 Phase 继续。计划、AI 自测通过、对话里已有的项目决策，都不能代替学生对课程阶段的实际验收。
-3. 一轮只执行当前 Phase 的一个工作包，先核对验收标准，再实施并自测。说明改动范围、复现方式、证据和需要学生亲手完成的动作。完成当前工作包的交接后等待明确的阶段决定。BUILD 子包也按 [PLAN.md](PLAN.md) 的顺序验收。
+3. 学生已经授权连续处理课程版扩充、发布实测和报告。按 [PLAN.md](PLAN.md) 完成实施、复现检查与留证，并集中交接最终真机试用、报告确认和发送。阶段通过仍须保留实际人工证据。
 4. 把完成事项、问题、测试证据和下一步写入 DEV_LOG。重要范围或技术取舍写入 DECISIONS。记录实际发生且有学习价值的错误到 ERROR_LOG。学生通过阶段验收后保留稳定版本或 Git checkpoint，大修改前确认有可回退版本。
 
 ## 项目边界
