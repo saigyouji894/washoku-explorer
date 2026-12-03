@@ -49,6 +49,15 @@ function bill(items: {price:MenuPrice|null; qty:number}[]) {
   return {incomplete, formatted:[...values].map(([currency,cents]) => formatAmount(cents/100,currency)).join(' ＋ ')};
 }
 
+function PackagePrice({section, cover = false}: {section:Section; cover?:boolean}) {
+  const primary = section.offerPrice ?? section.price;
+  if (!primary) return null;
+  return <p className={cover ? 'cover-price' : 'dish-price'}>
+    {section.offerPrice && <span className="price-context">截图团购价 </span>}{formatPrice(primary)}
+    {section.offerPrice && section.price && <span className="price-context listed-price">菜单列价 {formatPrice(section.price)}</span>}
+  </p>;
+}
+
 function BillValue({ title,total }: {title:string; total:ReturnType<typeof bill>}) {
   return <p className="bill-value"><span>{total.incomplete ? '已计价小计' : title}</span>
     <strong>{total.formatted || (total.incomplete ? '—' : '0')}</strong></p>;
@@ -80,7 +89,7 @@ export function MenuPage({menu,onKnowledge,onPhoto,onEdit,onFavorite,onConfirm}:
   const itemBill = bill(lines);
   const total = bill([...lines,{price:selectedPackage?.price ?? null,qty:selectedPackage ? packageCount : 0}]);
   const courseIndex=visible.flatMap(section=>groupDishes(section.dishes)).filter(group=>group.name);
-  const titlePrice = packages.length === 1 && packages[0].title === menu.title ? packages[0].price : null;
+  const coverPackage = packages.length === 1 && packages[0].title === menu.title ? packages[0] : null;
 
   function renderDish(dish: Dish, section: Section) {
     const isExpanded = !!expanded[dish.id];
@@ -93,6 +102,7 @@ export function MenuPage({menu,onKnowledge,onPhoto,onEdit,onFavorite,onConfirm}:
           aria-controls={'details-'+dish.id} onClick={() => setExpanded(previous => ({...previous,[dish.id]:!isExpanded}))}>
           <span>{dish.name}</span><span className="dish-chevron" aria-hidden="true">{isExpanded ? '⌄' : '›'}</span>
         </button>
+        {dish.portion && <span className="dish-portion">{dish.portion}</span>}
         {section.kind !== 'set' && dish.price && <span className="dish-price">{formatPrice(dish.price)}</span>}
         {menu.image && dish.region && <button type="button" className="dish-photo icon-button" aria-label={'查看'+dish.name+'的原图位置'} onClick={() => onPhoto(dish.region)}><span className="photo-glyph" aria-hidden="true"/></button>}
       </div>
@@ -117,7 +127,7 @@ export function MenuPage({menu,onKnowledge,onPhoto,onEdit,onFavorite,onConfirm}:
     <aside className="menu-cover">
       <h1>{menu.title}</h1>
       {menu.restaurant && <p className="restaurant-line">{menu.restaurant}{menu.branch ? ' · '+menu.branch : ''}</p>}
-      {titlePrice && (!mixed || tab === 'set') && <p className="cover-price">{formatPrice(titlePrice)}</p>}
+      {coverPackage && (!mixed || tab === 'set') && <PackagePrice section={coverPackage} cover />}
       {menu.period && <p className="menu-period">{menu.period}</p>}
       {!menu.period && menu.menuDate && <p className="menu-period">{menu.menuDate}</p>}
       <div className="menu-actions">
@@ -162,9 +172,8 @@ export function MenuPage({menu,onKnowledge,onPhoto,onEdit,onFavorite,onConfirm}:
       </div>}
       {visible.map(section => <section className="course-section" key={section.id}>
         {((section.kind === 'set' && section.title !== menu.title) || (visible.length > 1 && section.kind !== 'set')) &&
-          <header className="course-heading"><h2>{section.title}</h2>{section.price && <span className="dish-price">{formatPrice(section.price)}</span>}</header>}
-        {section.kind === 'set' && section.title === menu.title && !titlePrice && section.price &&
-          <p className="dish-price">{formatPrice(section.price)}</p>}
+          <header className="course-heading"><h2>{section.title}</h2><PackagePrice section={section} /></header>}
+        {section.kind === 'set' && section.title === menu.title && !coverPackage && <PackagePrice section={section} />}
         {groupDishes(section.dishes).map((group,index) => <div className="course-group" key={group.dishes[0].id}>
           {group.name && <h3 tabIndex={-1} id={'group-'+group.dishes[0].id}>{group.name}</h3>}
           <ul className="dish-list" aria-labelledby={group.name ? 'group-'+group.dishes[0].id : undefined} data-course={index+1}>

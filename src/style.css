@@ -182,6 +182,9 @@ button {border-radius: 0}
 .course-group h3 {font-family:var(--serif);font-size: .94rem;font-weight: 500;color:var(--accent);margin:0;overflow-wrap:anywhere}
 .dish-list {list-style: none; padding: 0; min-width: 0}
 .dish + .dish {margin-top: 6px}
+.price-context, .dish-portion {color:var(--muted); font-family:"Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size:.82rem; font-weight:400}
+.listed-price {display:block; margin-top:.28em}
+.dish-portion {flex:none; white-space:nowrap}
 .dish-line {display: flex; align-items: baseline; gap: 10px; min-width: 0}
 .dish-open {
   border: 0; background: none; text-align: left; font: 400 clamp(1.04rem,1.7vw,1.43rem)/1.4 var(--serif);

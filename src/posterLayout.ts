@@ -2,7 +2,7 @@ import { findConcepts } from './catalog';
 import { findPeriods, mergeRegions, readDishLine, sourceNoise, stripPeriods, type Region, type SourceLine } from './menuDocument';
 import { findPrice, parseAmount } from './money';
 
-export type TextBlock = {text: string; region: Region; confidence?: number};
+export type TextBlock = {text: string; region: Region; confidence?: number; corners?: [number, number][]};
 
 const xCenter = (box: Region) => box.x + box.width / 2;
 const yCenter = (box: Region) => box.y + box.height / 2;

@@ -226,9 +226,9 @@ export function App() {
       const bitmap=await createImageBitmap(image);bitmap.close();readable=true;
       if(!latest())return;
       const {recognizePhoto}=await import('./ocr');
-      const result=await recognizePhoto(image,latest,kind=>{if(latest())setStatus(kind==='table'?'正在细读菜名及右侧标价…':'正在细读海报的小字和版面…');});
+      const result=await recognizePhoto(image,latest,kind=>{if(latest())setStatus(kind==='table'?'正在细读菜名及右侧标价…':kind==='vertical'?'正在校正倾斜并读取竖排菜名…':'正在细读海报的小字和版面…');});
       if(!latest())return;
-      const document=parseDocument(result.lines,{image,sourceText:result.text,handwritten:!result.poster});
+      const document=parseDocument(result.lines,{image,sourceText:result.text,handwritten:result.kind==='photo'});
       select(document);
       setStatus('');
     }catch{

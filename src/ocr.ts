@@ -1,8 +1,10 @@
 import type { PaddleOCR } from '@paddleocr/paddleocr-js';
-import { sourceNoise, type Region } from './menuDocument';
+import { dealMenuLines } from './dealLayout';
+import { sourceNoise, type Region, type SourceLine } from './menuDocument';
 import { findPrice } from './money';
 import { joinRows,looksLikePoster,posterLines,type TextBlock } from './posterLayout';
 import { findPriceColumn,layoutPriceColumn,type PriceColumn } from './tableLayout';
+import { findVerticalFrame,verticalMenuLines,type VerticalFrame } from './verticalLayout';
 
 type BrowserOcr = Awaited<ReturnType<typeof PaddleOCR.create>>;
 const engines: Partial<Record<'standard'|'detail',Promise<BrowserOcr>>> = {};
@@ -24,7 +26,7 @@ function loadEngine(profile:'standard'|'detail'='standard'): Promise<BrowserOcr>
   return engines[profile];
 }
 
-async function measure(file: Blob) {
+async function measure(file: Blob | HTMLCanvasElement) {
   const bitmap = await createImageBitmap(file);
   try { return {width:bitmap.width,height:bitmap.height}; }
   finally { bitmap.close(); }
@@ -57,7 +59,7 @@ export async function cropPhoto(file:Blob,region:Region,mode:CropMode='original'
   }
 }
 
-async function predict(model: BrowserOcr, file: File, max: number, source: Region = {x:0,y:0,width:1,height:1}): Promise<TextBlock[]> {
+async function predict(model: BrowserOcr, file: File | HTMLCanvasElement, max: number, source: Region = {x:0,y:0,width:1,height:1}): Promise<TextBlock[]> {
   const {width,height} = await measure(file);
   const [result] = await model.predict(file,{textDetLimitSideLen:max,textDetLimitType:'max',textDetMaxSideLimit:max});
   return (result?.items ?? []).flatMap(item => {
@@ -68,7 +70,8 @@ async function predict(model: BrowserOcr, file: File, max: number, source: Regio
     const right = Math.max(0,Math.min(width,Math.max(...xs)));
     const bottom = Math.max(0,Math.min(height,Math.max(...ys)));
     if (!item.text.trim() || !(right > left && bottom > top)) return [];
-    return [{text:item.text,confidence:item.score,region:{
+    const corners:[number,number][] = item.poly.map(([x,y])=>[source.x+source.width*x/width,source.y+source.height*y/height]);
+    return [{text:item.text,confidence:item.score,corners,region:{
       x:source.x+source.width*left/width, y:source.y+source.height*top/height,
       width:source.width*(right-left)/width,height:source.height*(bottom-top)/height,
     }}];
@@ -107,10 +110,45 @@ async function readDenseTable(file:File,column:PriceColumn,initial:TextBlock[],s
   return priced >= column.matches*.9 ? lines : [];
 }
 
-export const recognizePhoto = (file: File, shouldContinue: () => boolean = () => true, onDetail?: (kind:'table'|'poster') => void) => serialize(async () => {
-  if (!shouldContinue()) return {lines:[],poster:false,text:''};
+async function readVertical(model:BrowserOcr, file:File, frame:VerticalFrame, shouldContinue:()=>boolean) {
+  const bitmap = await createImageBitmap(file);
+  try {
+    const canvas = document.createElement('canvas');
+    const scale = Math.min(1,1500/Math.max(frame.width,frame.height));
+    canvas.width=Math.round(frame.width*scale);
+    canvas.height=Math.round(frame.height*scale);
+    const context = canvas.getContext('2d');
+    if (!context) return {blocks:[], alternate:[]};
+    context.fillStyle='white';
+    context.fillRect(0,0,canvas.width,canvas.height);
+    context.setTransform(scale,-scale*frame.horizontal,-scale*frame.vertical,scale,-scale*frame.left,-scale*frame.top);
+    context.drawImage(bitmap,0,0);
+    const blocks = await predict(model,canvas,1400);
+    if (!shouldContinue()) return {blocks,alternate:[]};
+    const alternate = await predict(model,file,1600).catch(()=>[]);
+    return {blocks,alternate};
+  } finally {
+    bitmap.close();
+  }
+}
+
+const photoResult = (lines:SourceLine[], kind:'photo'|'poster'|'deal'|'vertical') =>
+  ({lines,kind,text:lines.map(line=>line.text).join('\n')});
+
+export const recognizePhoto = (file: File, shouldContinue: () => boolean = () => true, onDetail?: (kind:'table'|'poster'|'vertical') => void) => serialize(async () => {
+  if (!shouldContinue()) return photoResult([], 'photo');
   const model = await loadEngine();
   const first = await predict(model,file,960);
+  const deal = dealMenuLines(first);
+  if (deal) return photoResult(deal, 'deal');
+  const size = await measure(file);
+  const frame = findVerticalFrame(first,size);
+  if (frame && shouldContinue()) {
+    onDetail?.('vertical');
+    const rectified = await readVertical(model,file,frame,shouldContinue).catch(()=>({blocks:[],alternate:[]}));
+    const lines = verticalMenuLines(rectified.blocks,frame,size,first,rectified.alternate);
+    if (lines) return photoResult(lines, 'vertical');
+  }
   const column=findPriceColumn(first);
   const poster = (column?.matches ?? 0)<10 && looksLikePoster(first);
   if(column && !poster && shouldContinue()){
@@ -121,7 +159,7 @@ export const recognizePhoto = (file: File, shouldContinue: () => boolean = () =>
       const detailed=await readDenseTable(file,column,first,shouldContinue).catch(()=>[]);
       if(detailed.length)lines=detailed;
     }
-    return {lines,poster:false,text:lines.map(line=>line.text).join('\n')};
+    return photoResult(lines, 'photo');
   }
   let blocks = first;
   if (poster && shouldContinue()) {
@@ -134,7 +172,7 @@ export const recognizePhoto = (file: File, shouldContinue: () => boolean = () =>
     blocks = [...detail,...first];
   }
   const lines = poster ? posterLines(blocks) : joinRows(blocks);
-  return {lines,poster,text:lines.map(line => line.text).join('\n')};
+  return photoResult(lines, poster ? 'poster' : 'photo');
 });
 
 export const recognizeRegion = (original: Blob, region: Region) => serialize(async () => {

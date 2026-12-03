@@ -4,9 +4,9 @@ import type { MenuRecord } from './menus';
 import { applySuggestion, suggestProofreading } from './proofreading';
 
 export type Region = { x: number; y: number; width: number; height: number };
-export type SourceLine = { text: string; region?: Region };
-export type Dish = { id: string; name: string; group: string; price: MenuPrice | null; period?: string; condition?: string; region?: Region };
-export type Section = { id: string; kind: 'set' | 'items' | 'extras'; title: string; price: MenuPrice | null; dishes: Dish[] };
+export type SourceLine = { text: string; region?: Region; portion?: string; offerPrice?: MenuPrice };
+export type Dish = { id: string; name: string; group: string; price: MenuPrice | null; period?: string; condition?: string; region?: Region; portion?: string };
+export type Section = { id: string; kind: 'set' | 'items' | 'extras'; title: string; price: MenuPrice | null; offerPrice?: MenuPrice | null; dishes: Dish[] };
 export type MenuDocument = {
   kind: 'document'; id: string; title: string; restaurant: string; branch: string; menuDate: string; notes: string;
   time: number; updatedAt: number; viewedAt: number | null; favoriteAt: number | null;
@@ -27,7 +27,7 @@ export function findPeriods(text: string) {
   return [...text.matchAll(localDates), ...text.matchAll(isoDates)].map(match => match[0].replace(/\s+/g,''));
 }
 export const stripPeriods = (text: string) => text.replace(localDates,' ').replace(isoDates,' ');
-const headers = /^(先付け?|先附|前菜|冷菜|冷盘|八寸|椀物|吸物|お造り|造り|刺身|生鱼片|握寿司|寿司|にぎり|焼き物|烤物|焼物|煮物|揚げ物|炸物|食事|主食|汁物|甜品|甜点|水菓子|饮品|飲品|饮料|飲料|小菜|热菜)$/u;
+const headers = /^(先付け?|先附|前菜|冷菜|冷盘|酒肴|温物|鮨|向付|强肴|強肴|合肴|烧物|酢物|箸休め?|菓子|八寸|椀物|吸物|お造り|造り|刺身|生鱼片|握寿司|寿司|にぎり|焼き物|烤物|焼物|煮物|揚げ物|炸物|食事|主食|汁物|甜品|甜点|水菓子|饮品|飲品|饮料|飲料|小菜|热菜)$/u;
 export function menuGroup(text:string,fromImage=false) {
   const label=fromImage ? text.replace(/\s+/g,'').replace(/^(饮品|飲品|刺身)(?:O?MAKASE)$/iu,'$1') : text;
   return headers.test(label) ? label.replace(/^飲/u,'饮') : '';
@@ -36,7 +36,7 @@ const extrasTitle = /^(?:付费\s*)?(?:另行?\s*)?(?:可\s*)?(?:加点|追加|�
 const setTitle = /套餐|omakase|おまかせ|お任せ|コース|(?:午间|午市|晚间|晚市|ランチ|ディナー)(?:\s*$|\s*\()/iu;
 const globalDate = /活动(?:日期|期间|时间|有效期)|販売期間|キャンペーン期間|有效期/u;
 const trimName = (s: string) => s.replace(/^[\s・･•\-★☆●◆「【:：]+|[\s・･•\-★☆●◆」】·:：、]+$/gu,'');
-export const sourceNoise = /惠之选|宣传(?:口号|标题)|数量有限|售完即止|敬请期待|图片仅供|以门店|以实物|参与活动|活动门店|详情请|提供外卖|自提服务|新品上市|更多惊喜|最终解释权|本店保留|促销活动|扫码|关注公众号|(?:收藏\s*[+＋&和并]?\s*打卡|打卡\s*[享送赠])|仅限门店|冬日脂香|肥.{0,3}常诱人|^sushiro$|^fresh$/iu;
+export const sourceNoise = /^(?:活动介绍|活动说明|商家介绍|品牌介绍|品牌故事|旗下餐饮品牌)|惠之选|宣传(?:口号|标题)|数量有限|售完即止|敬请期待|图片仅供|以门店|以实物|参与活动|活动门店|详情请|提供外卖|自提服务|新品上市|更多惊喜|最终解释权|本店保留|促销活动|扫码|关注公众号|(?:收藏\s*[+＋&和并]?\s*打卡|打卡\s*[享送赠])|仅限门店|冬日脂香|肥.{0,3}常诱人|^sushiro$|^fresh$/iu;
 
 export function newMenu(options: Partial<Pick<MenuDocument, 'image' | 'sourceText' | 'handwritten'>> = {}): MenuDocument {
   const now = Date.now();
@@ -75,7 +75,7 @@ export function parseDocument(lines: SourceLine[], options: Parameters<typeof ne
   const menu = newMenu(options);
   let section: Section | undefined;
   let group = '';
-  for (const {text:original,region} of lines) {
+  for (const {text:original,region,portion,offerPrice} of lines) {
     const text = original.normalize('NFKC').trim();
     if (!text) continue;
     const named = /^(店名|餐厅|店舗|分店|菜单名|菜单名称|菜单日期|日付)\s*:\s*(.+)$/u.exec(text);
@@ -113,6 +113,7 @@ export function parseDocument(lines: SourceLine[], options: Parameters<typeof ne
     const packageLabel = setTitle.test(withoutPrice) || /^(?:午间|午市|晚间|晚市|ランチ|ディナー|主厨菜单|厨师发办)$/u.test(withoutPrice);
     if (packageLabel && (!findConcepts(withoutPrice).length || /^(?:午间|晚间|主厨|おまかせ|omakase)/iu.test(withoutPrice))) {
       section = makeSection('set', withoutPrice || '套餐', quotedPrice?.price ?? null);
+      if (offerPrice) section.offerPrice = offerPrice;
       menu.sections.push(section);
       if (menu.title === '菜单') menu.title = '主厨菜单';
       group = '';
@@ -133,7 +134,7 @@ export function parseDocument(lines: SourceLine[], options: Parameters<typeof ne
       section = makeSection('items','单点');
       menu.sections.push(section);
     }
-    section.dishes.push(dish);
+    section.dishes.push(portion ? {...dish, portion} : dish);
   }
   menu.sections = menu.sections.filter(section => section.dishes.length || section.kind === 'set');
   if (!menu.sections.length) menu.sections.push(makeSection('items','菜单'));

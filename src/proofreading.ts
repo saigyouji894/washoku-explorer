@@ -27,6 +27,10 @@ export function applySuggestion(text: string, suggestion: Suggestion) {
   return text.slice(0, start) + after + text.slice(end);
 }
 
+export function repairMenuOcr(text: string) {
+  return text.replace(/^[枪抢]就鱼$/u, '枪鱿鱼').replace(/^鼯[鱼魚](?=$|\s|[（(])/u, '鯃鱼');
+}
+
 export function repairBilingualOcr(text:string) {
   return text
     .replace(/(甜[虾蝦].{0,5}甘)工(?=ビ|ヒ|$)/gu,'$1エ')

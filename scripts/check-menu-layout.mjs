@@ -7,6 +7,8 @@ const vite = await createServer({ server: { middlewareMode: true }, appType: 'cu
 try {
   const { joinRows, posterLines } = await vite.ssrLoadModule('/src/posterLayout.ts');
   const { findPriceColumn, layoutPriceColumn } = await vite.ssrLoadModule('/src/tableLayout.ts');
+  const { dealMenuLines } = await vite.ssrLoadModule('/src/dealLayout.ts');
+  const { findVerticalFrame, verticalMenuLines } = await vite.ssrLoadModule('/src/verticalLayout.ts');
   const { formatPrice } = await vite.ssrLoadModule('/src/money.ts');
   const { parseDocument, textLines } = await vite.ssrLoadModule('/src/menuDocument.ts');
   const { entries, entryById, findConcepts, relations, searchEntries, sourceById } = await vite.ssrLoadModule('/src/catalog.ts');
@@ -104,6 +106,69 @@ try {
     assert.equal(extras.dishes[0].price.amount,24);
     assert.equal(extras.dishes[1].price.count,2);
     assert.equal(extras.dishes[2].price.currency,null);
+  });
+
+
+  await test('deal screenshots separate checkout amounts and text from the selected set', () => {
+    const screenshot = [
+      box('单人餐',.12,.13,.10,.026),box('¥299',.13,.18,.06,.023),box('¥189',.63,.18,.06,.023),
+      box('山岛',.08,.22,.06,.024),box('Omakase 御献立>',.10,.26,.28,.024),
+      box('(1份)',.76,.26,.055,.024),box('¥399',.90,.26,.065,.024),
+      box('先付',.06,.31,.08,.025),box('柚子豆腐 >',.10,.36,.20,.025),
+      box('酒肴',.06,.41,.08,.025),box('味噌茄子',.10,.46,.19,.025),
+      box('鮨',.06,.51,.05,.025),box('比目鱼〉推荐菜 TOP.2',.10,.56,.48,.025),
+      box('时令鱼',.10,.61,.19,.025),box('时令鱼',.10,.66,.19,.025),box('8',.93,.66,.023,.016),
+      box('加入购物车',.43,.89,.18,.030),box('立即团购',.76,.89,.20,.027),box('折后 ¥299',.76,.925,.20,.027),
+      ...[.36,.46,.56,.61,.66].map(y=>box('（1贯）',.76,y,.07,.025)),
+      ...[.36,.46,.56,.61].map(y=>box('¥0',.92,y,.04,.025)),
+    ];
+    assert.equal(dealMenuLines(screenshot.filter(block=>block.text!=='立即团购')),null);
+    const lines = dealMenuLines(screenshot);
+    assert(lines);
+    const menu = parseDocument(lines);
+    const [set] = menu.sections;
+    assert.equal(menu.sections.length,1);
+    assert.equal(menu.restaurant,'山岛');
+    assert.equal(set.title,'Omakase 御献立');
+    assert.equal(set.price.amount,399);
+    assert.equal(set.offerPrice.amount,299);
+    assert.deepEqual(set.dishes.map(({name,group,portion,price})=>[name,group,portion,price?.amount]),[
+      ['柚子豆腐','先付','1贯',0],['味噌茄子','酒肴','1贯',0],
+      ['比目鱼','鮨','1贯',0],['时令鱼','鮨','1贯',0],['时令鱼','鮨','1贯',undefined],
+    ]);
+  });
+
+  await test('vertical menu layout follows the heading row and attaches the wine price to extras', () => {
+    const headings = ['先付','椀物','向付','菓子'];
+    const slanted = headings.map((text,index)=>{
+      const x = .80-index*.17, y = .44+index*.038;
+      return {...box(text,x,y,.047,.08),corners:[[x,y+.01],[x+.032,y],[x+.047,y+.07],[x+.015,y+.08]]};
+    });
+    assert.equal(findVerticalFrame(slanted.slice(0,3),{width:1000,height:1000}),null);
+    const frame = findVerticalFrame(slanted,{width:1000,height:1000});
+    assert(frame && frame.horizontal < 0 && frame.vertical > 0);
+    const upright = {...frame, horizontal:0, vertical:0, top:0, left:0, width:1000, height:500, heading:40, headingHeight:42};
+    const boxes = [
+      box('品牌故事',.31,.02,.23,.055),
+      ...headings.map((text,index)=>box(text,.84-index*.18,.04,.026,.080)),
+      box('昆布豆腐',.84,.17,.028,.15),box('海苔清汤',.66,.17,.028,.15),
+      box('赤贝',.48,.17,.028,.10),box('比目鱼',.39,.17,.028,.13),
+      box('抹茶冰糕',.30,.17,.028,.14),
+      box('如需佐餐酒',.28,.81,.16,.06),box('另加 ¥98／位（三杯）',.48,.81,.30,.06),
+      box('起泡酒',.43,.89,.08,.04),box('清酒',.55,.89,.08,.04),box('梅酒',.67,.89,.08,.04),
+      box('关注公众号',.18,.90,.18,.04),
+    ];
+    const menu = parseDocument(verticalMenuLines(boxes,upright,{width:1000,height:1000},[]));
+    const [set,extras] = menu.sections;
+    assert.equal(set.price,null);
+    assert.deepEqual(set.dishes.map(dish=>[dish.group,dish.name]),[
+      ['先付','昆布豆腐'],['椀物','海苔清汤'],['向付','赤贝'],['向付','比目鱼'],['菓子','抹茶冰糕'],
+    ]);
+    assert.equal(extras.kind,'extras');
+    assert.equal(extras.dishes[0].name,'佐餐酒(起泡酒、清酒、梅酒)');
+    assert.equal(extras.dishes[0].price.amount,98);
+    assert.equal(extras.dishes[0].price.unit,'位');
+    assert.equal(extras.dishes[0].portion,'3杯');
   });
 
   await test('ambiguous fish alias and exact ingredient lookups remain discoverable', () => {

@@ -97,7 +97,9 @@ export function MenuEditor({menu,saving,onChange,onDone,onPhoto}:Props) {
         {!section.dishes.length && sections.length > 1 && <button type="button" className="quiet-link"
           onClick={()=>writeSections(sections.filter(other=>other.id!==section.id))}>移除空区块</button>}
       </header>
-      {section.kind === 'set' && <div className="edit-package-price"><h3>套餐价</h3><PriceFields price={section.price} onChange={price=>updateSection(section.id,{price})} /></div>}
+      {section.kind === 'set' && <div className="edit-package-price"><h3>{section.offerPrice ? '菜单列价' : '套餐价'}</h3><PriceFields price={section.price} onChange={price=>updateSection(section.id,{price})} /></div>}
+      {section.kind === 'set' && section.offerPrice !== undefined && <div className="edit-package-price"><h3>截图团购价</h3>
+        <PriceFields price={section.offerPrice} onChange={offerPrice=>updateSection(section.id,{offerPrice})} /></div>}
       <ol className="edit-dishes">{section.dishes.map((dish,index) => <li key={dish.id} data-drop-dish={dish.id} className={dragged===dish.id ? 'dragged' : ''}>
         <div className="edit-dish-line">
           <button className="drag-handle icon-button" type="button" aria-label={'拖动排序'+dish.name}
@@ -136,6 +138,8 @@ export function MenuEditor({menu,saving,onChange,onDone,onPhoto}:Props) {
         {openDish===dish.id && <div className="dish-fields">
           <PriceFields price={dish.price} onChange={price=>updateDish(section,dish.id,{price})} />
           <div className="dish-secondary-fields">
+            {dish.portion !== undefined && <label>份量<input value={dish.portion}
+              onChange={event=>updateDish(section,dish.id,{portion:event.target.value})} /></label>}
             <label>分组<input defaultValue={dish.group} placeholder="先付、刺身等"
               onBlur={event=>updateDish(section,dish.id,{group:event.target.value.trim()})} /></label>
             <label>单品活动期<input defaultValue={dish.period ?? ''}
