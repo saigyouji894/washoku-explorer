@@ -24,19 +24,19 @@ for (const entry of entries) {
     names.set(name, [...ids, entry.id]);
   }
 }
+export const fishAlias = new Set(['鲹', '鯵', 'アジ', 'あじ']);
+for (const alias of fishAlias) names.set(alias, ['maaji', 'meaji']);
 const vocabulary = [...names].sort(([left], [right]) => right.length - left.length);
-const ambiguous = new Set(['鲹', '鯵', 'アジ', 'あじ']);
-for (const alias of ambiguous) names.set(alias, ['maaji', 'meaji']);
 
 export function findConcepts(text: string): Concept[] {
   const normalized = normalize(text);
   const occupied = new Uint8Array(normalized.length);
   const matches: (Concept & { start: number })[] = [];
   for (const [term, ids] of vocabulary) {
-    if (term.length < 2 && normalized !== term && !ambiguous.has(term) && term !== '炙') continue;
+    if (term.length < 2 && normalized !== term && !fishAlias.has(term) && term !== '炙') continue;
     for (let start = normalized.indexOf(term); start !== -1; start = normalized.indexOf(term, start + term.length)) {
       if (occupied.subarray(start, start + term.length).some(Boolean)) continue;
-      if (ambiguous.has(term) && matches.some(match =>
+      if (fishAlias.has(term) && matches.some(match =>
         match.candidateIds.some(id => (names.get(term) ?? []).includes(id)))) continue;
       occupied.fill(1, start, start + term.length);
       matches.push({ start, term, candidateIds: names.get(term) ?? ids });

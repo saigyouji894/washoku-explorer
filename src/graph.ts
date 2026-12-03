@@ -80,8 +80,8 @@ export function sharedPaths(seeds: string[]) {
   if (seeds.length < 2) return [];
   const first = seeds[0];
   return seeds.slice(1).flatMap(end => (adjacent.get(first) ?? []).flatMap(step =>
-    step.to !== end ? (adjacent.get(step.to) ?? []).filter(next => next.to === end)
-      .map(next => [step, next]) : []))
+    step.to === end ? [[step]] : (adjacent.get(step.to) ?? []).filter(next => next.to === end)
+      .map(next => [step, next])))
     .sort((left, right) => Number(right[0].edge.type === 'group') - Number(left[0].edge.type === 'group'))
     .slice(0, 3);
 }

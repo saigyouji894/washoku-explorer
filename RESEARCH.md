@@ -178,3 +178,10 @@ PaddleOCR 官方资料 [PP-OCRv6](https://www.paddleocr.ai/latest/en/version3.x/
 [数据检查脚本](scripts/check-model-dataset.py)使用 JSONL。每行有 group、split、kind、lang、variant 和 label，样本用 path 或 input。真实样本还要登记 provenance 与 permission。先用 --verified 输出哈希清单，再在下一轮用 --history 加载旧清单和 --require-refresh 检查训练、验证、测试均有新输入和新来源组。脚本检查跨轮的相同输入和组标识。变形图通过沿用原分组来避免泄漏。
 
 本机 output/ocr-data-rotation/ 留存新清单、哈希和统计。固定浏览器菜单样例继续作历史回归，用验证集做候选选择，最终测试只在选择完成后作对照。这轮准备分组数据，正式识别权重沿用已验收版本。
+
+## 2026-12-03 和帖 MVP 海报与手机模拟复测
+
+- 用同一张早期私有标注海报复测。PP-OCRv5 mobile 在浏览器执行整图及六块重叠识别。对照五个既有标注项核对界面中的菜名、归属价与日期。四个完整菜名、三项同时配对金额，三个单品日期均未达到正确输出。整体活动期正确显示一次。后处理压下了超出整张活动期的误读。
+- 本机 Vulkan 的 GLM-OCR Q8_0 同图重复转录，五个标注项的菜名与金额可从转录顺序中找齐，三个单品日期只有一个日期串可在转录中找到，归属仍无可用坐标。该对照的模型和视觉投影文件合计约 1.43 GB；它是桌面运行结果，手机部署与跨商家泛化仍需实际验证。
+- 结构合成用例另外覆盖左右列、金额与币种分块、宣传数字、竞争配对和有效日期归属，用来验证后处理规则。浏览器使用印刷及仿手写样例走通识别，未用合成样例替代真人手写证据。真实海报样本量为一，不能用于估计普遍准确率。
+- 「海胆」的可食部位和常用方法参考 [北海道水产林务部图鉴](https://www.pref.hokkaido.lg.jp/sr/gid/fis083.html)，萩市的生海胆用料与海胆饭语境参考 [农林水产省乡土料理](https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/43_24_yamaguchi.html)。内容与关系使用中文自有摘要，网页保留来源和核实日期。

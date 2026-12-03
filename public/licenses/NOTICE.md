@@ -7,5 +7,5 @@
 - js-yaml by Vitaly Puzrin and contributors, MIT. [License](JS-YAML.txt)
 - Clipper JS by Angus Johnson and Timo, Boost Software License 1.0. Includes JSBN by Tom Wu. [Upstream notices](Clipper-JS.txt) · [Boost Software License](https://www.boost.org/LICENSE_1_0.txt)
 
-- Noto Serif SC, SIL Open Font License 1.1. Washoku Display is a static WOFF2 subset for interface headings. [Upstream font](https://github.com/google/fonts/tree/main/ofl/notoserifsc) · [License](NotoSerifSC-OFL.txt)
-- The horse mackerel nigiri artwork was generated for this project and isolated from its background for the homepage composition.
+- Noto Serif SC, SIL Open Font License 1.1. Washoku Display and Wacho Menu Serif are static WOFF2 subsets for headings and menu typography. [Upstream font](https://github.com/google/fonts/tree/main/ofl/notoserifsc) · [License](NotoSerifSC-OFL.txt)
+- The horse mackerel nigiri illustration and the WACHŌ desktop and mobile counter compositions, wordmark and paper texture were generated for this project. They contain no user-supplied menu photography.

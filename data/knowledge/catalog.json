@@ -1,6 +1,15 @@
 {
   "sources": [
     {
+      "id": "hokkaido-urchin",
+      "name": "北海道水产林务部《エゾバフンウニ》",
+      "url": "https://www.pref.hokkaido.lg.jp/sr/gid/fis083.html",
+      "locator": "食べ方",
+      "verified": "2026-12-03",
+      "region": "日本北海道",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
       "id": "tokyo",
       "name": "东京都岛屿农林水产综合中心《マアジ》",
       "url": "https://www.ifarc.metro.tokyo.lg.jp/archive/27,1085,55,227.html",
@@ -5991,6 +6000,35 @@
     }
   ],
   "entries": [
+    {
+      "id": "sea-urchin",
+      "category": "fish",
+      "name": "海胆",
+      "japanese": "ウニ",
+      "aliases": [
+        "うに",
+        "海栗"
+      ],
+      "summary": "海胆的可食部分是生殖巢，常作为寿司料或刺身，也可蒸制或盐渍。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "北海道图鉴记录，虾夷马粪海胆可做寿司料或刺身，也可连壳蒸熟或用盐腌制。",
+          "region": "日本北海道",
+          "sources": [
+            "hokkaido-urchin"
+          ]
+        },
+        {
+          "kind": "fact",
+          "text": "山口县萩市的海胆饭把海胆与米同煮。海胆盖饭则可把生海胆直接铺在饭上。",
+          "region": "日本山口县",
+          "sources": [
+            "maff-43_24_yamaguchi"
+          ]
+        }
+      ]
+    },
     {
       "id": "maaji",
       "category": "fish",
@@ -22351,6 +22389,30 @@
     }
   ],
   "relations": [
+    {
+      "from": "sea-urchin-rice",
+      "to": "sea-urchin",
+      "type": "ingredient",
+      "basis": "山口县萩市的海胆饭食谱以生海胆为用料。",
+      "sources": [
+        "maff-43_24_yamaguchi"
+      ],
+      "region": "日本山口县",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "sea-urchin",
+      "to": "hokkaido",
+      "type": "origin",
+      "basis": "北海道图鉴收录当地捕捞和加工虾夷马粪海胆的做法。",
+      "sources": [
+        "hokkaido-urchin"
+      ],
+      "region": "日本北海道",
+      "verified": "2026-12-03",
+      "kind": "fact"
+    },
     {
       "from": "maaji",
       "to": "hikarimono",

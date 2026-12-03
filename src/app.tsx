@@ -1,362 +1,316 @@
-import { useEffect, useState } from 'react';
-import { entryById, titleForCategory } from './catalog';
+import { useEffect,useRef,useState,type FormEvent,type ReactNode } from 'react';
 import { Catalog } from './CatalogPage';
-import { applySuggestion, suggestProofreading } from './proofreading';
-import { parseMenu, type MenuAnalysis, type MenuDraft, type MenuRecord, type MenuRow, type Price } from './menus';
-import { listRecords, removeRecord, saveRecord } from './storage';
+import { MenuPage,remember } from './MenuPage';
+import { MenuEditor } from './MenuEditor';
+import { PhotoDialog } from './PhotoDialog';
+import { LibraryPage } from './LibraryPage';
+import { Modal } from './Modal';
+import { hasDishes,makeSection,parseDocument,textLines,type Dish,type MenuDocument,type Region } from './menuDocument';
+import { findPrice } from './money';
+import { listRecords,removeRecord,saveRecord } from './storage';
 
-type View = 'menu' | 'catalog' | 'history';
-const tabs: [View,string][] = [['menu','读菜单'],['catalog','日料百科'],['history','本机记录']];
-const number = new Intl.NumberFormat('zh-CN',{maximumFractionDigits:2});
-const date = new Intl.DateTimeFormat('zh-CN',{dateStyle:'medium',timeStyle:'short'});
-type PickEntry = (id: string, query?: string) => void;
+type Mode='menu'|'knowledge';
+type View='home'|'menu'|'knowledge'|'editor'|'library';
+type Overlay={kind:'photo';region?:Region}|{kind:'favorite'}|{kind:'confirm'};
+type Query={query:string;id?:string;key:number};
+const asset = (name:string) => import.meta.env.BASE_URL+'media/'+name;
+const muteIssue = '本机保存失败。当前编辑仍在，可重试。';
 
-function makeRecordId() {
-  return [...crypto.getRandomValues(new Uint32Array(4))].map(value => value.toString(16).padStart(8, '0')).join('');
+function PageGlyph() {
+  return <span className="page-glyph" aria-hidden="true"/>;
 }
 
-function PriceNote({ price, budget }: {price: Price; budget: number | null}) {
-  const unitPrice = !price.set && price.unit && price.count && price.currency
-    ? number.format(price.amount/price.count) + ' ' + price.currency + '/' + price.unit : null;
-  const budgetText = price.currency === '元' && budget !== null
-    ? (price.amount <= budget ? '这一份在你的预算内。' : '这一份超出你的预算。') : '';
-  return <p className="price-note">
-    {price.set ? '整套' : '标价'} <strong>{number.format(price.amount)} {price.currency ?? '（币种待核对）'}</strong>
-    {unitPrice && <span> · {unitPrice}</span>}
-    {!price.set && !price.unit && <span> · 计价单位待核对</span>}
-    {price.canOrderOne !== null && <span>{price.canOrderOne ? ' · 可单点' : ' · 菜单注明不可单点'}</span>}
-    {budgetText && <span className="budget-note">{budgetText}</span>}
-  </p>;
+function LibraryLink({onClick}: {onClick:()=>void}) {
+  return <button type="button" className="library-link" onClick={onClick}><PageGlyph/>菜单库</button>;
 }
 
-function Results({ rows, budget, onEntry }: {rows: MenuRow[]; budget: number|null; onEntry: PickEntry}) {
-  return <ol className="results-list">{rows.map((row,index) => {
-    const concepts = row.concepts ?? [{ term: row.raw, candidateIds: row.entryIds }];
-    const supported = concepts.filter(concept => concept.candidateIds.length > 0);
-    const confirmed = supported.flatMap(concept => concept.candidateIds.length === 1
-      ? entryById.get(concept.candidateIds[0]) ?? [] : []);
-    return <li key={index}>
-      <h3>{row.raw}</h3>
-      {supported.map((concept, conceptIndex) => {
-        const matches = concept.candidateIds.flatMap(id => entryById.get(id) ?? []);
-        return <div className="menu-concept" key={conceptIndex}>
-          {matches.length > 1 && <p className="muted small">「{concept.term}」的候选鱼种或词条</p>}
-          {matches.map(item => <div key={item.id}>
-            <button type="button" className="text-button" onClick={() => onEntry(item.id)}>
-              {item.name} · {titleForCategory(item.category)}
-            </button>
-            <p>{item.summary}</p>
-          </div>)}
-        </div>;
-      })}
-      {confirmed.length > 1 && <button type="button" className="chip" onClick={() => onEntry(
-        confirmed[0].id, confirmed.map(item => item.name).join('＋'),
-      )}>查看这些食材与做法的关系</button>}
-      {!supported.length && <p className="muted">百科暂未找到这个菜名。保留原文供核对。</p>}
-      {row.reviewDate && <p className="muted small">本行有日期或时段，请对照原文核对适用时间。</p>}
-      {row.price ? <PriceNote price={row.price} budget={budget} /> : <p className="muted small">本行未见可确认的标价。</p>}
-    </li>;
-  })}</ol>;
+function Searchbar({mode,value,busy,onMode,onInput,onPhoto,onSubmit,compact}: {
+  mode:Mode;value:string;busy:boolean;onMode:()=>void;onInput:(text:string)=>void;
+  onPhoto:(file:File)=>void;onSubmit:(text:string)=>void;compact:boolean;
+}) {
+  const file = useRef<HTMLInputElement>(null);
+  const composing=useRef(false);
+  const hasText=value.trim().length>0;
+  const menu=mode==='menu';
+  const label=menu?'读菜单':'查日料';
+  const placeholder=menu ? compact ? '换一份菜单' : '粘贴或输入菜单' : '查食材、料理或做法';
+
+  function submit(event:FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if(!composing.current && hasText)onSubmit(value);
+  }
+
+  return <form className="searchbar" onSubmit={submit} role="search" aria-label={label}>
+    <button type="button" className="mode-choice" aria-label={'当前'+label+'，切换到'+(menu?'查日料':'读菜单')} onClick={onMode}>
+      <span>{label}</span><span aria-hidden="true">⇄</span>
+    </button>
+    <input aria-label={menu?'菜单文字':'查日料'} value={value} placeholder={placeholder} autoComplete="off"
+      enterKeyHint="search" onChange={event=>onInput(event.target.value)}
+      onCompositionStart={()=>{composing.current=true;}} onCompositionEnd={()=>{composing.current=false;}}
+      onKeyDown={event=>{
+        if(event.key==='Enter' && (event.nativeEvent.isComposing || event.keyCode===229 || composing.current))event.preventDefault();
+      }}
+      onPaste={event=>{
+        if(!menu)return;
+        const pasted=event.clipboardData.getData('text');
+        const lines=textLines(pasted).filter(line=>line.text.trim());
+        if(lines.length>1 || findPrice(pasted)){
+          event.preventDefault();onSubmit(pasted);
+        }
+      }}/>
+    {menu && !hasText ? <button type="button" className="search-action" onClick={()=>file.current?.click()}>
+      <span className="camera-glyph" aria-hidden="true"/><span>{busy?'换图':'选图'}</span>
+    </button> : <button type="submit" className="search-action" disabled={!hasText}>
+      {!menu && <span className="search-glyph" aria-hidden="true"/>}<span>{menu?'整理':'搜索'}</span>
+    </button>}
+    <input className="sr-only" type="file" ref={file} tabIndex={-1} aria-label="选图" accept="image/*" onChange={event=>{
+      const chosen=event.target.files?.[0];
+      event.target.value='';
+      if(chosen)onPhoto(chosen);
+    }}/>
+  </form>;
 }
 
-function Menu({ onEntry }: {onEntry: PickEntry}) {
-  const [text,setText] = useState('');
-  const [photo,setPhoto] = useState('');
-  const [photoUrl,setPhotoUrl] = useState('');
-  const [before,setBefore] = useState('');
-  const [ignored,setIgnored] = useState<Set<number>>(new Set());
-  const suggestions = suggestProofreading(text).filter(item => !ignored.has(item.start));
-  const [reading,setReading] = useState(false);
-  const [poster,setPoster] = useState(false);
-  const [checked,setChecked] = useState(false);
-  const [budget,setBudget] = useState('');
-  const [notice,setNotice] = useState('');
-  const [record,setRecord] = useState<MenuAnalysis|null>(null);
-  const [saving,setSaving] = useState(false);
-  const [saved,setSaved] = useState(false);
-  const [savedDraft,setSavedDraft] = useState<MenuDraft|null>(null);
-  const [savingDraft,setSavingDraft] = useState(false);
-  const [draftError,setDraftError] = useState('');
-  const draftIsCurrent = savedDraft?.text === text && savedDraft?.before === before;
-
-  useEffect(() => () => { if (photoUrl) URL.revokeObjectURL(photoUrl); }, [photoUrl]);
-  useEffect(() => {
-    if (!record) return;
-    const heading = document.getElementById('result-title');
-    heading?.focus({ preventScroll: true });
-    heading?.scrollIntoView({ block: 'start' });
-  }, [record]);
-
-  function editDraft(value: string) {
-    setText(value);
-    setIgnored(new Set());
-    setDraftError('');
-    setChecked(false);
-    setRecord(null);
-    setSaved(false);
-  }
-
-  async function selectPhoto(file: File) {
-    setSavedDraft(null);
-    setIgnored(new Set());
-    setDraftError('');
-    setRecord(null);
-    setSaved(false);
-    setChecked(false);
-    setBefore('');
-    setPhoto('');
-    setPhotoUrl('');
-    setPoster(false);
-    setNotice('正在打开菜单图片…');
-    if (file.type && !file.type.startsWith('image/')) {
-      setNotice('请选择可打开的菜单图片。');
-      return;
-    }
-    setReading(true);
-    setText('');
-    setPhoto(file.name);
-    setPhotoUrl(URL.createObjectURL(file));
-    try {
-      setNotice('正在本机识别。首次使用需要加载识别资源。');
-      const { recognizePhoto } = await import('./ocr');
-      const draft = await recognizePhoto(file);
-      setBefore(draft.text);
-      setText(draft.text);
-      setPoster(draft.poster);
-      setNotice(draft.poster ? '检测到复杂海报，已生成待核对草稿。'
-        : draft.text ? '草稿已生成。请核对菜名、金额和计价单位。'
-        : '没有识别到文字。可换张清楚的照片，或粘贴菜单文字。');
-    } catch {
-      setNotice('图片识别暂不可用。可换一张图片，或对照原图输入菜单文字。');
-    } finally {
-      setReading(false);
-    }
-  }
-
-  function resetPhoto() {
-    setSavedDraft(null);
-    setPhoto('');
-    setPhotoUrl('');
-    setBefore('');
-    setPoster(false);
-    setNotice('');
-    editDraft('');
-  }
-
-  function analyze() {
-    if (!text.trim() || (photo && !checked) || poster || reading) return;
-    const id = makeRecordId();
-    const rows = parseMenu(text);
-    const amount = budget.trim() && Number.isFinite(Number(budget)) && Number(budget) >= 0 ? Number(budget) : null;
-    setRecord({kind:'analysis',id,time:Date.now(),before:before || text,text,rows,budget:amount});
-    setSaved(false);
-    setNotice('');
-  }
-
-  async function saveDraft() {
-    if (!photo || !text.trim() || reading || savingDraft || draftIsCurrent) return;
-    const draft: MenuDraft = {
-      kind:'draft', id:savedDraft?.id ?? makeRecordId(), time:Date.now(), before, text,
-    };
-    setDraftError('');
-    setSavingDraft(true);
-    try {
-      await saveRecord(draft);
-      setSavedDraft(draft);
-    } catch {
-      setDraftError('草稿保存失败，请重试。');
-    } finally {
-      setSavingDraft(false);
-    }
-  }
-
-  async function save() {
-    if (!record || saving) return;
-    setSaving(true);
-    try {
-      await saveRecord(record);
-      setSaved(true);
-      setNotice('已保存到本机记录。');
-    } catch {
-      setNotice('保存失败。请检查浏览器的站点存储设置后重试。');
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  return <>
-    <div className="menu-layout">
-      <section className="workspace" aria-labelledby="menu-input-title">
-        <div className="menu-heading">
-          <h1 id="menu-input-title">读懂日料菜单</h1>
-          <p>查菜名、食材、做法和标价。</p>
-        </div>
-        <div className="upload">
-          <label htmlFor="photo-file" className={'button file-label' + (reading || savingDraft ? ' inactive' : '')}>
-            <span className="upload-icon" aria-hidden="true"></span>
-            选择菜单图片
-          </label>
-          <input id="photo-file" className="visually-hidden" type="file" accept="image/*" disabled={reading || savingDraft} onChange={event => {
-            const file = event.currentTarget.files?.[0];
-            event.currentTarget.value = '';
-            if (file) void selectPhoto(file);
-          }} />
-          <span>{photo ? photo : '照片留在本机'}</span>
-          {photo && <button type="button" className="text-button" disabled={reading || savingDraft} onClick={resetPhoto}>移除图片</button>}
-        </div>
-        {photoUrl && <details className="mobile-original"><summary>查看菜单原图</summary>
-          <a href={photoUrl} target="_blank" rel="noreferrer" aria-label="放大查看原图"><img src={photoUrl} alt="所选菜单原图" /></a>
-        </details>}
-        <label className="field-label" htmlFor="menu-text">{poster ? '待核对草稿' : photo ? '识别草稿' : '粘贴或输入菜单文字'}</label>
-        <textarea id="menu-text" value={text} placeholder="每行一道菜，例如 醋渍真鲹握寿司 15 元／贯" disabled={reading || savingDraft}
-          onChange={event => editDraft(event.target.value)} />
-        {suggestions.length > 0 && !reading && <section className="proofreading" aria-label="文字校对建议">
-          <h3>校对建议</h3>
-          {suggestions.map(item => <div key={item.start} className="proof-item">
-            <div><strong>{item.before} → {item.after}</strong><p className="small muted">{item.reason}</p></div>
-            <button className="chip" type="button" onClick={() => editDraft(applySuggestion(text,item))}>采纳</button>
-            <button className="text-button" type="button" onClick={() => setIgnored(new Set([...ignored, item.start]))}>跳过</button>
-          </div>)}
-        </section>}
-        {photo && !reading && <div className="draft-actions">
-          <button type="button" className="button secondary" onClick={() => void saveDraft()}
-            disabled={!text.trim() || savingDraft || draftIsCurrent}>{savingDraft ? '保存中…' : draftIsCurrent ? '已保存草稿' : '保存草稿'}</button>
-          <span className="muted small" aria-live="polite">{draftError || (draftIsCurrent ? '可在本机记录查看。' : '保存草稿文字。')}</span>
-        </div>}
-        {before && !reading && before !== text && <details><summary>查看识别原文</summary><pre>{before}</pre></details>}
-        {photo && !poster && <label className="check-label"><input type="checkbox" checked={checked} disabled={reading || !text.trim()}
-          onChange={event => { setChecked(event.target.checked); if (!event.target.checked) setRecord(null); }} /> 我已对照原图</label>}
-        {poster ? <p className="muted small">请按原图核对菜名、价格和日期。此草稿按识别顺序保留文字。</p> : <>
-          <div className="analyze-row">
-            <div><label className="field-label" htmlFor="budget">预算（元，可选）</label>
-              <input type="number" min="0" step="0.01" inputMode="decimal" id="budget" placeholder="如 40" value={budget}
-                onChange={event => {setBudget(event.target.value);setRecord(null);setSaved(false);}} /></div>
-            <button className="button primary" type="button" onClick={analyze} disabled={reading || !text.trim() || (!!photo && !checked)}>解析菜单</button>
-          </div>
-        </>}
-        {notice && <p className="status" role="status">{notice}</p>}
-      </section>
-      <aside className={photoUrl ? 'menu-aside photo-aside' : 'menu-aside'}>
-        {photoUrl ? <section className="original"><h2>菜单原图</h2>
-          <a href={photoUrl} target="_blank" rel="noreferrer" aria-label="放大查看原图"><img src={photoUrl} alt="所选菜单原图" /></a>
-          <p className="muted small">点图片查看大图。</p></section> : <figure className="feature">
-          <div className="feature-stage">
-            <span className="feature-caption-ja" lang="ja">鯵の握り</span>
-            <img className="feature-photo" src={import.meta.env.BASE_URL + 'media/maaji-plate.webp'}
-              alt="石陶盘里的两贯真鲹握寿司" width="1120" height="746" />
-          </div>
-          <figcaption>
-            <button type="button" className="feature-entry" onClick={() => onEntry('maaji')}>
-              真鲹握寿司 <span aria-hidden="true">↗</span><span className="visually-hidden">，打开真鲹词条</span>
-            </button>
-            <p>鱼皮带银光，在寿司菜单上归为光物。</p>
-          </figcaption>
-        </figure>}
-      </aside>
-    </div>
-    {record && <section className="result-panel" aria-labelledby="result-title">
-      <div className="section-header"><h2 id="result-title" tabIndex={-1}>解析结果</h2>
-        <button type="button" className="button secondary" disabled={saving || saved} onClick={() => void save()}>{saved ? '已保存' : '保存到本机'}</button></div>
-      <Results rows={record.rows} budget={record.budget} onEntry={onEntry} />
-      {before && <details><summary>识别原文</summary><pre>{before}</pre></details>}
-    </section>}
-  </>;
+function FavoriteDialog({menu,onClose,onSave}: {menu:MenuDocument;onClose:()=>void;onSave:(name:string)=>void}) {
+  const [name,setName]=useState(menu.restaurant);
+  return <Modal label="加入我的菜单" onClose={onClose}>
+    <form onSubmit={event=>{event.preventDefault();onSave(name.trim());}}>
+      <label>店名 <small>可选</small><input value={name} onChange={event=>setName(event.target.value)} /></label>
+      <div className="dialog-actions"><button type="button" className="quiet-link" onClick={onClose}>取消</button>
+        <button type="submit" className="solid-button">收藏</button></div>
+    </form>
+  </Modal>;
 }
 
-function History({ active, onEntry, onMenu }: {active:boolean; onEntry:PickEntry; onMenu:()=>void}) {
-  const [records,setRecords] = useState<MenuRecord[]>([]);
-  const [opened,setOpened] = useState('');
-  const [notice,setNotice] = useState('');
-  const [pending,setPending] = useState('');
-  const [loading,setLoading] = useState(false);
-  useEffect(() => {
-    if (!active) return;
-    let ignore = false;
-    setLoading(true);
-    setNotice('');
-    listRecords().then(items => { if (!ignore) setRecords(items); })
-      .catch(() => { if (!ignore) setNotice('无法读取本机记录。'); })
-      .finally(() => { if (!ignore) setLoading(false); });
-    return () => { ignore = true; };
-  },[active]);
-
-  async function deleteOne(id: string) {
-    setPending(id);
-    try {
-      await removeRecord(id);
-      setRecords(items => items.filter(item => item.id !== id));
-      if (opened === id) setOpened('');
-      setNotice('已删除。');
-    } catch {
-      setNotice('删除失败，请重试。');
-    } finally {
-      setPending('');
-    }
-  }
-
-  const record = records.find(item=>item.id === opened);
-  return <>
-    <div className="page-heading"><h1>本机记录</h1></div>
-    <section className="history">
-      {notice && <p className="status" role="status">{notice}</p>}
-      {loading ? <p>正在读取记录…</p> : records.length ? <ul className="record-list">{records.map(item => <li key={item.id}>
-        <button type="button" className="record-open" onClick={() => setOpened(item.id)}>
-          <strong>{item.kind === 'draft'
-            ? (item.text.split(/\r?\n/).find(line => line.trim())?.trim().slice(0, 80) || '菜单草稿')
-            : item.rows[0]?.raw ?? '菜单记录'}</strong>
-          <span>{date.format(item.time)} · {item.kind === 'draft' ? '草稿 · 待核对' : item.rows.length + ' 项'}</span>
-        </button>
-        <button type="button" className="text-button" disabled={!!pending} onClick={() => void deleteOne(item.id)}>删除</button>
-      </li>)}</ul> : <div className="history-empty">
-        <p>还没有保存的菜单。</p>
-        <button type="button" className="text-button" onClick={onMenu}>去读菜单 <span aria-hidden="true">↗</span></button>
-      </div>}
-    </section>
-    {record && (record.kind === 'draft' ?
-      <section className="result-panel"><h2>已保存的草稿</h2>
-        <p className="muted small">待核对</p><pre>{record.text}</pre>
-        {record.before && record.before !== record.text && <details><summary>识别原文</summary><pre>{record.before}</pre></details>}
-      </section> :
-      <section className="result-panel"><h2>已保存的解析</h2>
-        <Results rows={record.rows} budget={record.budget} onEntry={onEntry} />
-        <details><summary>查看保存的确认稿</summary><pre>{record.text}</pre></details>
-      </section>)}
-  </>;
+function Paper({children,hidden=false}: {children:ReactNode;hidden?:boolean}) {
+  return <main className="paper-shell" hidden={hidden}><div className="paper-page">{children}</div></main>;
 }
 
 export function App() {
-  const [view,setView] = useState<View>('menu');
-  const [selected,setSelected] = useState('maaji');
-  const [catalogStart, setCatalogStart] = useState({ query: '', version: 0 });
-  function navigate(next: View) {
-    if (view === next) return;
-    setView(next);
-    window.scrollTo(0,0);
+  const [mode,setMode]=useState<Mode>(()=>remember('mode')==='knowledge'?'knowledge':'menu');
+  const [input,setInput]=useState('');
+  const [view,setView]=useState<View>('home');
+  const [current,setCurrent]=useState<MenuDocument|null>(null);
+  const [records,setRecords]=useState<MenuDocument[]>([]);
+  const [loading,setLoading]=useState(false);
+  const [busy,setBusy]=useState(false);
+  const [status,setStatus]=useState('');
+  const [saving,setSaving]=useState('');
+  const [overlay,setOverlay]=useState<Overlay|null>(null);
+  const [query,setQuery]=useState<Query>({query:'',key:0});
+  const [pin,setPin]=useState('');
+  const menuScroll=useRef(0);
+  const returnFocus=useRef<HTMLElement|null>(null);
+  const job=useRef(0);
+  const active=useRef<string|null>(null);
+  const writes=useRef(Promise.resolve());
+  const revisions=useRef(new Map<string,number>());
+  const locallyChanged=useRef(new Map<string,MenuDocument|null>());
+  const failures=useRef(new Map<string,MenuDocument>());
+
+  function updateRecords(menu:MenuDocument|null,id:string) {
+    locallyChanged.current.set(id,menu);
+    setRecords(previous=>[...previous.filter(record=>record.id!==id),...(menu?[menu]:[])]);
   }
-  function viewEntry(id: string, query = '') {
-    setSelected(id);
-    setCatalogStart(start => ({ query, version: start.version + 1 }));
-    setView('catalog');
-    requestAnimationFrame(() => {
-      const article = document.getElementById('catalog-entry');
-      article?.focus({ preventScroll: true });
-      if (matchMedia('(max-width: 700px)').matches) article?.scrollIntoView({ block: 'start' });
-      else window.scrollTo(0,0);
+
+  function persist(menu:MenuDocument) {
+    if (menu.viewedAt === null && menu.favoriteAt === null) return;
+    updateRecords(menu,menu.id);
+    const revision=(revisions.current.get(menu.id) ?? 0)+1;
+    revisions.current.set(menu.id,revision);
+    setSaving('正在保存…');
+    writes.current=writes.current.then(async()=>{
+      if(revisions.current.get(menu.id)!==revision)return;
+      try {
+        await saveRecord(menu);
+        if(revisions.current.get(menu.id)===revision){
+          failures.current.delete(menu.id);
+          setSaving('已保存');
+        }
+      }catch{
+        if(revisions.current.get(menu.id)===revision){
+          failures.current.set(menu.id,menu);
+          setSaving(muteIssue);
+        }
+      }
     });
   }
+
+  function change(menu:MenuDocument) {
+    const now=Date.now();
+    const next={...menu,updatedAt:now,viewedAt:menu.viewedAt ?? (hasDishes(menu)?now:null)};
+    setCurrent(next);persist(next);
+  }
+
+  function select(menu:MenuDocument) {
+    const next={...menu,viewedAt:hasDishes(menu)?Date.now():null};
+    active.current=next.id;
+    setCurrent(next);setOverlay(null);setView('menu');setInput('');setMode('menu');remember('mode','menu');
+    window.scrollTo(0,0);
+    persist(next);
+  }
+
+  function showLibrary() {
+    stopPhoto();
+    setView('library');window.scrollTo(0,0);setLoading(true);
+    void listRecords().then(saved=>{
+      const entries=new Map(saved.map(menu=>[menu.id,menu]));
+      for (const [id,record] of locallyChanged.current) {
+        if(record)entries.set(id,record);else entries.delete(id);
+      }
+      setRecords([...entries.values()]);
+    }).catch(()=>setStatus('无法读取本机菜单库。')).finally(()=>setLoading(false));
+  }
+
+  function forget(menu:MenuDocument,key:'viewedAt'|'favoriteAt') {
+    const next={...menu,[key]:null};
+    if(active.current===menu.id)setCurrent(next);
+    if(next.viewedAt!==null || next.favoriteAt!==null) {persist(next);return;}
+    updateRecords(null,next.id);
+    revisions.current.set(next.id,(revisions.current.get(next.id)??0)+1);
+    failures.current.delete(next.id);
+    writes.current=writes.current.then(async()=>{
+      try{await removeRecord(next.id);}catch{
+        updateRecords(menu,menu.id);if(active.current===menu.id)setCurrent(menu);
+        setStatus('未能移除菜单，请重试。');
+      }
+    });
+  }
+
+  function lookup(value:string,id?:string) {
+    if(view==='menu') {
+      menuScroll.current=window.scrollY;
+      returnFocus.current=document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    }
+    setQuery(previous=>({query:value,id,key:previous.key+1}));
+    setView('knowledge');setMode('knowledge');remember('mode','knowledge');
+    window.scrollTo(0,0);
+  }
+
+  function returnMenu() {
+    if(!current)return;
+    setView('menu');setMode('menu');remember('mode','menu');
+    requestAnimationFrame(()=>{
+      window.scrollTo(0,menuScroll.current);
+      if(returnFocus.current?.isConnected)returnFocus.current.focus({preventScroll:true});
+    });
+  }
+
+  function stopPhoto() {
+    job.current++;
+    setBusy(false);setStatus('');
+  }
+
+  function submit(value:string) {
+    const text=value.trim();
+    if(!text)return;
+    stopPhoto();
+    if(mode==='knowledge'){lookup(text);return;}
+    const document=parseDocument(textLines(text),{sourceText:text});
+    if(!hasDishes(document)&&!document.sections.some(section=>!!section.price)){
+      setStatus('还没找到菜名，可检查输入或选择菜单图片。');
+      return;
+    }
+    select(document);
+  }
+
+  async function recognize(image:File) {
+    const nextJob=++job.current;
+    const latest=()=>nextJob===job.current;
+    setBusy(true);setStatus('正在识别菜单…');
+    if(image.type && !image.type.startsWith('image/')){
+      setStatus('请选择菜单图片，或粘贴菜单文字。');setBusy(false);return;
+    }
+    let readable=false;
+    try {
+      const bitmap=await createImageBitmap(image);bitmap.close();readable=true;
+      if(!latest())return;
+      const {recognizePhoto}=await import('./ocr');
+      const result=await recognizePhoto(image,latest,()=>{if(latest())setStatus('正在细读海报的小字和版面…');});
+      if(!latest())return;
+      const document=parseDocument(result.lines,{image,sourceText:result.text,handwritten:!result.poster});
+      select(document);
+      setStatus('');
+    }catch{
+      if(!latest())return;
+      if(readable)select(parseDocument([],{image,handwritten:true}));
+      setStatus(readable?'识别未完成。可从原图补识、换图或粘贴文字。':'图片打不开。可以重新选图或粘贴菜单。');
+    }finally{
+      if(latest())setBusy(false);
+    }
+  }
+
+  function addRecovered(dishes:Dish[],sectionId:string) {
+    if(!current || !dishes.length)return;
+    const sections=current.sections.length ? current.sections : [makeSection('items','菜单')];
+    const destination=sections.find(section=>section.id===sectionId) ?? sections[0];
+    change({...current,sections:sections.map(section=>section.id===destination.id
+      ? {...section,dishes:[...section.dishes,...dishes]} : section)});
+    setOverlay(null);
+  }
+
+  function home() {
+    stopPhoto();setView('home');setInput('');setOverlay(null);window.scrollTo(0,0);
+  }
+
+  useEffect(() => {
+    document.documentElement.lang='zh-CN';
+    document.title='和帖 WACHŌ';
+  },[]);
+
+  const searchbar = <Searchbar mode={mode} value={input} busy={busy} compact={view!=='home'}
+    onMode={()=>{const next=mode==='menu'?'knowledge':'menu';setMode(next);remember('mode',next);}}
+    onInput={setInput} onPhoto={file=>void recognize(file)} onSubmit={submit} />;
+  const cover=view==='home';
   return <>
-    <header className="header"><div className="shell top-bar">
-      <button type="button" className="brand" onClick={() => navigate('menu')}>
-        <span>日料探索</span><small>Washoku Explorer</small>
-      </button>
-      <nav aria-label="主要页面">{tabs.map(([id,label]) =>
-        <button type="button" key={id} aria-current={view === id ? 'page' : undefined} onClick={() => navigate(id)}>{label}</button>)}</nav>
-    </div></header>
-    <main className="shell content">
-      <div hidden={view !== 'menu'}><Menu onEntry={viewEntry} /></div>
-      {view === 'catalog' && <Catalog key={catalogStart.version} initialQuery={catalogStart.query} selected={selected} onSelect={setSelected} />}
-      <div hidden={view !== 'history'}><History active={view === 'history'} onEntry={viewEntry} onMenu={() => navigate('menu')} /></div>
-    </main>
-    <footer className="shell footer"><span>Washoku Explorer</span><span>菜单和记录留在当前浏览器</span></footer>
+    {cover ? <div className="hero">
+      <picture className="hero-image">
+        <source media="(max-width: 700px)" srcSet={asset('wacho-counter-mobile.webp')}/>
+        <img src={asset('wacho-counter.webp')} alt="" fetchPriority="high"/>
+      </picture>
+      <div className="hero-inner">
+        <header className="hero-tools"><LibraryLink onClick={showLibrary}/></header>
+        <main className="hero-content">
+          <h1 className="brand"><img src={asset('wacho-wordmark.webp')} alt="和帖 WACHŌ"/><span aria-hidden="true"/></h1>
+          {searchbar}
+          {status && <p className="input-status" role="status">{status}</p>}
+        </main>
+      </div>
+    </div> : <div className="interior">
+      <header className="interior-header">
+        <button type="button" className="brand-small" onClick={home} aria-label="和帖首页"><span aria-hidden="true">和</span></button>
+        {searchbar}
+        <LibraryLink onClick={showLibrary}/>
+      </header>
+      {status && <p className="interior-status" role="status">{status}</p>}
+      {saving===muteIssue && <div className="interior-status" role="status">{saving} <button type="button" className="text-link" onClick={()=>{
+        for(const record of failures.current.values())persist(record);
+      }}>重试</button></div>}
+      {current && <Paper hidden={view!=='menu'}>
+        <MenuPage key={current.id} menu={current} onKnowledge={lookup}
+          onPhoto={region=>setOverlay({kind:'photo',region})}
+          onEdit={()=>{menuScroll.current=window.scrollY;setView('editor');window.scrollTo(0,0);}}
+          onFavorite={()=>setOverlay({kind:'favorite'})}
+          onConfirm={()=>setOverlay({kind:'confirm'})}/>
+      </Paper>}
+      {view==='editor' && current && <Paper>
+        <MenuEditor key={current.id} menu={current} saving={saving} onChange={change} onDone={returnMenu}
+          onPhoto={()=>setOverlay({kind:'photo'})}/>
+      </Paper>}
+      {view==='knowledge' && <Paper><Catalog key={query.key} initial={query} pin={pin} onPin={setPin} onBack={current?returnMenu:undefined}/></Paper>}
+      {view==='library' && <Paper><LibraryPage menus={records} loading={loading} onOpen={select} onRemove={forget}/></Paper>}
+    </div>}
+    {overlay?.kind==='photo' && current?.image && <PhotoDialog image={current.image} region={overlay.region} sections={current.sections}
+      onClose={()=>setOverlay(null)} onAdd={addRecovered}/>}
+    {overlay?.kind==='favorite' && current && <FavoriteDialog menu={current} onClose={()=>setOverlay(null)}
+      onSave={name=>{change({...current,restaurant:name,favoriteAt:current.favoriteAt ?? Date.now()});setOverlay(null);}}/>}
+    {overlay?.kind==='confirm' && current && <Modal label="确认菜单" onClose={()=>setOverlay(null)}>
+      <p>可以先对照原图，在编辑中改正菜名或补菜。整份确认后即可展开逐道导读。</p>
+      <div className="dialog-actions"><button className="quiet-link" type="button" onClick={()=>{
+        setOverlay(null);menuScroll.current=window.scrollY;setView('editor');window.scrollTo(0,0);
+      }}>先编辑</button><button className="solid-button" type="button" onClick={()=>{
+        change({...current,confirmed:true});setOverlay(null);
+      }}>确认整份菜单</button></div>
+    </Modal>}
   </>;
 }
