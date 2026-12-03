@@ -6,6 +6,8 @@ const vite = await createServer({ server: { middlewareMode: true }, appType: 'cu
 
 try {
   const { joinRows, posterLines } = await vite.ssrLoadModule('/src/posterLayout.ts');
+  const { findPriceColumn, layoutPriceColumn } = await vite.ssrLoadModule('/src/tableLayout.ts');
+  const { formatPrice } = await vite.ssrLoadModule('/src/money.ts');
   const { parseDocument, textLines } = await vite.ssrLoadModule('/src/menuDocument.ts');
   const { entries, entryById, findConcepts, relations, searchEntries, sourceById } = await vite.ssrLoadModule('/src/catalog.ts');
 
@@ -50,6 +52,42 @@ try {
     assert.deepEqual(rows.map(row=>row.text),['海胆 68 元','真鲹 28 元']);
   });
 
+  await test('a single price column keeps currency markers, units and sections out of dish names', () => {
+    const blocks = [
+      box('青柚前菜',.10,.10,.26,.024),box('¥22',.67,.104,.06,.022),box('O',.81,.104,.032,.025),
+      box('刺 身',.10,.15,.17,.03),
+      box('甜蝦甘工ビ',.10,.20,.27,.024),box('¥18隻',.67,.204,.08,.022),
+      box('鲜鱼刺身',.10,.25,.30,.024),box('¥36片',.67,.254,.08,.022),
+      box('赤貝',.10,.30,.23,.024),box('v38R',.67,.304,.06,.022),
+      box('海苔卷',.10,.35,.28,.024),box('¥25貫',.67,.354,.08,.022),
+      box('飲品MAKASE',.10,.40,.29,.03),
+      box('绿茶',.10,.45,.21,.024),box('¥12杯',.67,.454,.08,.022),
+      box('梅子苏打',.10,.50,.29,.024),box('¥14',.67,.504,.05,.022),
+      box('收藏并打卡享优惠 9.9元/份',.09,.57,.67,.032),
+    ];
+    const profile = findPriceColumn(blocks);
+    assert(profile && profile.matches>=5);
+    const extra = [box('¥38隻',.67,.303,.07,.022)];
+    const menu = parseDocument(layoutPriceColumn(blocks,profile,extra));
+    const dishes = menu.sections.flatMap(section=>section.dishes);
+    assert.deepEqual(dishes.map(dish=>dish.name),['青柚前菜','甜蝦甘エビ','鲜鱼刺身','赤貝','海苔卷','绿茶','梅子苏打']);
+    assert.deepEqual(dishes.map(dish=>dish.price.amount),[22,18,36,38,25,12,14]);
+    assert.equal(dishes[1].price.unit,'只');
+    assert.equal(dishes[3].price.unit,'只');
+    assert.equal(dishes[4].price.unit,'贯');
+    assert.equal(dishes[5].group,'饮品');
+    assert.equal(formatPrice(dishes[1].price),'¥18／只');
+    assert.equal(dishes[1].price.currency,null);
+  });
+
+  await test('two priced menus side by side do not activate the single column parser', () => {
+    const blocks=Array.from({length:6},(_,index)=>{
+      const y=.15+index*.045;
+      return [box('鸡肉盖饭',.02,y,.27,.022),box('¥28',.36,y,.07,.02),
+        box('海鲜乌冬',.53,y,.22,.022),box('¥42',.83,y,.07,.02)];
+    }).flat();
+    assert.equal(findPriceColumn(blocks),null);
+  });
   await test('pasted bilingual and fixed-price menus retain units and groups', () => {
     const menu = parseDocument(textLines([
       'おまかせ 15,000 円／人前', '先付け', 'あじのなめろう', '追加', '海鲜啦面 24 元／碗',

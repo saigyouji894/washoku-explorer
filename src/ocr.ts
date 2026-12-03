@@ -1,24 +1,27 @@
 import type { PaddleOCR } from '@paddleocr/paddleocr-js';
-import type { Region } from './menuDocument';
+import { sourceNoise, type Region } from './menuDocument';
+import { findPrice } from './money';
 import { joinRows,looksLikePoster,posterLines,type TextBlock } from './posterLayout';
+import { findPriceColumn,layoutPriceColumn,type PriceColumn } from './tableLayout';
 
 type BrowserOcr = Awaited<ReturnType<typeof PaddleOCR.create>>;
-let engine: Promise<BrowserOcr> | undefined;
+const engines: Partial<Record<'standard'|'detail',Promise<BrowserOcr>>> = {};
 let pending = Promise.resolve();
 
-function loadEngine(): Promise<BrowserOcr> {
-  if (!engine) {
+function loadEngine(profile:'standard'|'detail'='standard'): Promise<BrowserOcr> {
+  if (!engines[profile]) {
     const base = new URL(import.meta.env.BASE_URL, location.href);
     const asset = (name: string) => new URL('ocr/' + name, base).href;
-    engine = import('@paddleocr/paddleocr-js').then(({PaddleOCR}) => PaddleOCR.create({
+    const detailed=profile==='detail';
+    engines[profile] = import('@paddleocr/paddleocr-js').then(({PaddleOCR}) => PaddleOCR.create({
       textDetectionModelName:'PP-OCRv5_mobile_det',
       textDetectionModelAsset:{url:asset('det.tar')},
-      textRecognitionModelName:'PP-OCRv5_mobile_rec',
-      textRecognitionModelAsset:{url:asset('rec.tar')},
+      textRecognitionModelName:detailed?'PP-OCRv6_small_rec':'PP-OCRv5_mobile_rec',
+      textRecognitionModelAsset:{url:asset(detailed?'v6-rec.tar':'rec.tar')},
       ortOptions:{backend:'wasm',numThreads:1,wasmPaths:asset('ort/')},
-    })).catch(error => { engine = undefined; throw error; });
+    })).catch(error => { delete engines[profile]; throw error; });
   }
-  return engine;
+  return engines[profile];
 }
 
 async function measure(file: Blob) {
@@ -27,7 +30,9 @@ async function measure(file: Blob) {
   finally { bitmap.close(); }
 }
 
-export async function cropPhoto(file: Blob, region: Region): Promise<File> {
+type CropMode = 'original'|'contrast'|'enlarged';
+
+export async function cropPhoto(file:Blob,region:Region,mode:CropMode='original'):Promise<File> {
   const bitmap = await createImageBitmap(file);
   try {
     const x = Math.max(0,Math.floor(region.x*bitmap.width));
@@ -36,9 +41,14 @@ export async function cropPhoto(file: Blob, region: Region): Promise<File> {
     const height = Math.min(bitmap.height-y,Math.max(1,Math.round(region.height*bitmap.height)));
     if (!width || !height) throw new Error('The cropped region is empty');
     const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
-    canvas.getContext('2d')?.drawImage(bitmap,x,y,width,height,0,0,width,height);
+    const scale=mode==='original'?1:Math.min(region.width<.3?1.45:1.2,1900/Math.max(width,height));
+    canvas.width=Math.max(1,Math.round(width*scale));
+    canvas.height=Math.max(1,Math.round(height*scale));
+    const context=canvas.getContext('2d');
+    if(context){
+      if(mode==='contrast')context.filter='grayscale(1) contrast(1.45)';
+      context.drawImage(bitmap,x,y,width,height,0,0,canvas.width,canvas.height);
+    }
     const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve,'image/png'));
     if (!blob) throw new Error('Could not create image crop');
     return new File([blob],'selection.png',{type:'image/png'});
@@ -71,16 +81,51 @@ function serialize<T>(job: () => Promise<T>) {
   return next;
 }
 
+const whole={x:0,y:0,width:1,height:1};
 const slices = [0,.285,.57].flatMap(y=>[0,.37].map(x=>({x,y,width:.63,height:.43})));
 
-export const recognizePhoto = (file: File, shouldContinue: () => boolean = () => true, onDetail?: () => void) => serialize(async () => {
+async function readDenseTable(file:File,column:PriceColumn,initial:TextBlock[],shouldContinue:()=>boolean) {
+  const model=await loadEngine('detail');
+  if(!shouldContinue())return [];
+  const improved=await predict(model,await cropPhoto(file,whole,'contrast'),1800);
+  const followup:TextBlock[]=[...initial];
+  if (shouldContinue() && improved.length) {
+    const x=column.left;
+    const width=Math.min(1-x,column.right-x+.004);
+    const start=Math.max(0,column.top-.045);
+    for(let y=start;y<column.bottom;y+=.245){
+      if(!shouldContinue())break;
+      const region={x,y,width,height:Math.min(.28,1-y)};
+      for(const mode of ['contrast','enlarged'] as const){
+        if(!shouldContinue())break;
+        followup.push(...await predict(model,await cropPhoto(file,region,mode),900,region));
+      }
+    }
+  }
+  const lines=layoutPriceColumn(improved,column,followup);
+  const priced=lines.filter(line=>!sourceNoise.test(line.text) && findPrice(line.text)).length;
+  return priced >= column.matches*.9 ? lines : [];
+}
+
+export const recognizePhoto = (file: File, shouldContinue: () => boolean = () => true, onDetail?: (kind:'table'|'poster') => void) => serialize(async () => {
   if (!shouldContinue()) return {lines:[],poster:false,text:''};
   const model = await loadEngine();
   const first = await predict(model,file,960);
-  const poster = looksLikePoster(first);
+  const column=findPriceColumn(first);
+  const poster = (column?.matches ?? 0)<10 && looksLikePoster(first);
+  if(column && !poster && shouldContinue()){
+    const fallback=layoutPriceColumn(first,column);
+    let lines=fallback;
+    if(column.matches>=10){
+      onDetail?.('table');
+      const detailed=await readDenseTable(file,column,first,shouldContinue).catch(()=>[]);
+      if(detailed.length)lines=detailed;
+    }
+    return {lines,poster:false,text:lines.map(line=>line.text).join('\n')};
+  }
   let blocks = first;
   if (poster && shouldContinue()) {
-    onDetail?.();
+    onDetail?.('poster');
     const detail: TextBlock[] = [];
     for (const slice of slices) {
       if (!shouldContinue()) break;

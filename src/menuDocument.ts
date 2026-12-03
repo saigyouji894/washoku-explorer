@@ -27,12 +27,12 @@ export function findPeriods(text: string) {
   return [...text.matchAll(localDates), ...text.matchAll(isoDates)].map(match => match[0].replace(/\s+/g,''));
 }
 export const stripPeriods = (text: string) => text.replace(localDates,' ').replace(isoDates,' ');
-const headers = /^(先付け?|先附|前菜|冷菜|冷盘|八寸|椀物|吸物|お造り|造り|刺身|生鱼片|握寿司|寿司|にぎり|焼き物|烤物|焼物|煮物|揚げ物|炸物|食事|主食|汁物|甜品|甜点|水菓子|饮品|饮料|小菜|热菜)$/u;
+const headers = /^(先付け?|先附|前菜|冷菜|冷盘|八寸|椀物|吸物|お造り|造り|刺身|生鱼片|握寿司|寿司|にぎり|焼き物|烤物|焼物|煮物|揚げ物|炸物|食事|主食|汁物|甜品|甜点|水菓子|饮品|飲品|饮料|飲料|小菜|热菜)$/u;
 const extrasTitle = /^(?:付费\s*)?(?:另行?\s*)?(?:可\s*)?(?:加点|追加|アラカルト|追加注文)(?:菜品|菜单|项目)?$/iu;
 const setTitle = /套餐|omakase|おまかせ|お任せ|コース|(?:午间|午市|晚间|晚市|ランチ|ディナー)(?:\s*$|\s*\()/iu;
 const globalDate = /活动(?:日期|期间|时间|有效期)|販売期間|キャンペーン期間|有效期/u;
 const trimName = (s: string) => s.replace(/^[\s・･•\-★☆●◆「【:：]+|[\s・･•\-★☆●◆」】·:：、]+$/gu,'');
-export const sourceNoise = /惠之选|宣传(?:口号|标题)|数量有限|售完即止|敬请期待|图片仅供|以门店|以实物|参与活动|活动门店|详情请|提供外卖|自提服务|新品上市|更多惊喜|最终解释权|本店保留|促销活动|扫码|关注公众号|仅限门店|冬日脂香|肥.{0,3}常诱人|^sushiro$|^fresh$/iu;
+export const sourceNoise = /惠之选|宣传(?:口号|标题)|数量有限|售完即止|敬请期待|图片仅供|以门店|以实物|参与活动|活动门店|详情请|提供外卖|自提服务|新品上市|更多惊喜|最终解释权|本店保留|促销活动|扫码|关注公众号|(?:收藏\s*[+＋&和并]?\s*打卡|打卡\s*[享送赠])|仅限门店|冬日脂香|肥.{0,3}常诱人|^sushiro$|^fresh$/iu;
 
 export function newMenu(options: Partial<Pick<MenuDocument, 'image' | 'sourceText' | 'handwritten'>> = {}): MenuDocument {
   const now = Date.now();
@@ -103,7 +103,7 @@ export function parseDocument(lines: SourceLine[], options: Parameters<typeof ne
       group = '';
       continue;
     }
-    if (/^(メニュー|菜品|菜单)$/u.test(clean)) continue;
+    if (/^(お品書き|品書き|メニュー|菜品|菜单)$/u.test(clean)) continue;
     const quotedPrice = findPrice(clean);
     const withoutPrice = quotedPrice ? trimName(clean.slice(0,quotedPrice.start) + clean.slice(quotedPrice.end)) : clean;
     const packageLabel = setTitle.test(withoutPrice) || /^(?:午间|午市|晚间|晚市|ランチ|ディナー|主厨菜单|厨师发办)$/u.test(withoutPrice);
@@ -118,9 +118,10 @@ export function parseDocument(lines: SourceLine[], options: Parameters<typeof ne
       section.price = quotedPrice.price;
       continue;
     }
+    const compactHeading = region ? clean.replace(/\s+/g,'').replace(/^(饮品|飲品|刺身)(?:O?MAKASE)$/iu,'$1') : clean;
     const groupMatch = /^([^:：]+)[:：]\s*(.+)$/u.exec(clean);
-    if (headers.test(clean) || (groupMatch && headers.test(groupMatch[1]))) {
-      group = groupMatch?.[1] ?? clean;
+    if (headers.test(compactHeading) || (groupMatch && headers.test(groupMatch[1]))) {
+      group = (groupMatch?.[1] ?? compactHeading).replace(/^飲/u,'饮');
       if (!groupMatch) continue;
     }
     const dish = readDishLine(groupMatch && headers.test(groupMatch[1]) ? text.slice(text.indexOf(':') + 1) : text,group,region);

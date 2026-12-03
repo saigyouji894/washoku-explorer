@@ -12,7 +12,10 @@ export function PriceFields({price,onChange}: {price:MenuPrice|null;onChange:(pr
     if (!nextAmount.trim()) {onChange(null);return;}
     if (parsed === null) return;
     const quantity = Number(nextCount.normalize('NFKC'));
-    onChange({amount:parsed,currency:nextCurrency,unit:nextUnit.trim(),count:nextUnit.trim() ? Number.isInteger(quantity) && quantity > 0 ? quantity : 1 : null});
+    onChange({amount:parsed,currency:nextCurrency,unit:nextUnit.trim(),
+      count:nextUnit.trim() ? Number.isInteger(quantity) && quantity > 0 ? quantity : 1 : null,
+      ...(price?.symbol ? {symbol:price.symbol} : {}),
+    });
   }
   const invalidAmount=amount.trim()!=='' && parseAmount(amount.normalize('NFKC'))===null;
   return <div className="price-fields">
@@ -21,7 +24,7 @@ export function PriceFields({price,onChange}: {price:MenuPrice|null;onChange:(pr
     <label>币种<select value={currency ?? ''} onChange={event => {
       const value = (event.target.value || null) as MenuPrice['currency'];
       setCurrency(value);commit(amount,value);
-    }}><option value="">原图未注明</option><option value="元">元</option><option value="円">円</option></select></label>
+    }}><option value="">{price?.symbol ? '原图标 ¥' : '原图未注明'}</option><option value="元">元</option><option value="円">円</option></select></label>
     <label>计价单位<input value={unit} placeholder="份、贯、位" onChange={event=>{setUnit(event.target.value);commit(amount,currency,event.target.value);}} /></label>
     <label>每份数量<input inputMode="numeric" value={count} placeholder="1" onChange={event=>{setCount(event.target.value);commit(amount,currency,unit,event.target.value);}} /></label>
     {invalidAmount && <p className="field-error" role="status">请用数字填写金额。保留上一笔有效标价。</p>}

@@ -189,3 +189,9 @@ PaddleOCR 官方资料 [PP-OCRv6](https://www.paddleocr.ai/latest/en/version3.x/
 ## 2026-12-03 百科内容编辑
 
 逐条排查正文和首段中的收录说明、重复定义与出处提示。常见词条从可判断的菜品特征着手。金枪鱼部位依据[日本水产厅的切块图](https://www.jfa.maff.go.jp/j/tuna/pdf/tuna_2008-01.pdf#page=1)、[蓝鳍和南方蓝鳍脂质研究](https://www.jstage.jst.go.jp/article/shokueishi/51/5/51_5_258/_article/-char/ja)与[农林水产省的寿司店访谈](https://www.maff.go.jp/j/pr/aff/1508/pdf/1508_04.pdf#page=1)，描述味觉时保留鱼种语境。偏少见的条目从已有地方食谱提取具体用料与搭配，按对应地方版本表述。原始抓取材料保留在本机。给点菜者的取舍以建议标记。
+
+## 2026-12-04 实拍双语点单菜单对照
+
+- 在本机 Edge 同图比较了 PP-OCRv5 mobile、PP-OCRv6 small 及共用 v5 检测器的组合，核对原图、灰度增强和标价列局部。旧路径把点单圈、栏目标题及页脚宣传卷入结果。用稳定的列位置和逐行双向匹配解决归属，再用放大图读菜名。
+- 发布的辅助识别模型为 [PP-OCRv6 small ONNX 识别器](https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec_onnx)，Apache 2.0，归档为 21,319,680 字节，SHA-256 为 `d267ab077a44a0eedb1ea8f8c542d263f211de8e9d7a029bf9fcfff7e5a88fb1`。桌面 GLM-OCR 用作同图转录对照，也存在把日文片假名和计价单位看错的情况。
+- 用新制作的横向截图风格和有轻微倾斜的日文菜单测试位置配对，沿用旧版固定印刷、仿手写和促销海报作回归。真实照片、逐字标注及完整结果只留在本机。

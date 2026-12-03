@@ -1,6 +1,7 @@
 # Third-party notices
 
 - PaddleOCR.js 0.4.2 and the PP-OCRv5 mobile ONNX models by PaddlePaddle Authors, Apache License 2.0. [License](PaddleOCR.txt) · [Detector](https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx) · [Recognizer](https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_rec_onnx)
+- PP-OCRv6 small ONNX recognizer by PaddlePaddle Authors, Apache License 2.0. [License](PaddleOCR.txt) · [Recognizer](https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec_onnx)
 - Microsoft ONNX Runtime Web, MIT. [License](ONNX-Runtime.txt)
 - OpenCV.js package from TechStark, Apache License 2.0. [License](OpenCV.js.txt)
 - React and React DOM by Meta Platforms, Inc. and affiliates, MIT. [React](React.txt) · [React DOM](ReactDOM.txt)

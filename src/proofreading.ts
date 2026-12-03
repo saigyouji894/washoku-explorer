@@ -26,3 +26,15 @@ export function applySuggestion(text: string, suggestion: Suggestion) {
   if (text.slice(start, end) !== before) return text;
   return text.slice(0, start) + after + text.slice(end);
 }
+
+export function repairBilingualOcr(text:string) {
+  return text
+    .replace(/(甜[虾蝦].{0,5}甘)工(?=ビ|ヒ|$)/gu,'$1エ')
+    .replace(/(甜[虾蝦].{0,5}甘エ)ヒ(?=手|$)/gu,'$1ビ')
+    .replace(/([中大][腩腹]\s*[中大])[ト卜][口ロ](?=$|\s)/gu,'$1トロ')
+    .replace(/((?:マグロ|マ口|エビ)手)[卷](?=き)/gu,'$1巻')
+    .replace(/(油甘[魚鱼]\s*カン)バチ(?=$|\s)/gu,'$1パチ')
+    .replace(/(生[蠔蚝]\s*牡)[媚螨嫣](?=$|\s)/gu,'$1蠣')
+    .replace(/((?:蘇|苏)打水\s*ソー)グ水(?=$|\s)/gu,'$1ダ水')
+    .replace(/可ロ可(?=[樂乐])/gu,'可口可');
+}
