@@ -80,6 +80,12 @@ function Menu({ onEntry }: {onEntry: PickEntry}) {
   const draftIsCurrent = savedDraft?.text === text && savedDraft?.before === before;
 
   useEffect(() => () => { if (photoUrl) URL.revokeObjectURL(photoUrl); }, [photoUrl]);
+  useEffect(() => {
+    if (!record) return;
+    const heading = document.getElementById('result-title');
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({ block: 'start' });
+  }, [record]);
 
   function editDraft(value: string) {
     setText(value);
@@ -179,18 +185,23 @@ function Menu({ onEntry }: {onEntry: PickEntry}) {
   }
 
   return <>
-    <div className="page-heading"><h1>读懂日料菜单</h1><p>选一张菜单照片，或粘贴菜名，查清食材、做法和标价。</p></div>
     <div className="menu-layout">
-      <section className="panel workspace" aria-labelledby="menu-input-title">
-        <h2 id="menu-input-title">菜单输入</h2>
+      <section className="workspace" aria-labelledby="menu-input-title">
+        <div className="menu-heading">
+          <h1 id="menu-input-title">读懂日料菜单</h1>
+          <p>查菜名、食材、做法和标价。</p>
+        </div>
         <div className="upload">
-          <label htmlFor="photo-file" className={'button file-label' + (reading || savingDraft ? ' inactive' : '')}>选择菜单图片</label>
+          <label htmlFor="photo-file" className={'button file-label' + (reading || savingDraft ? ' inactive' : '')}>
+            <span className="upload-icon" aria-hidden="true"></span>
+            选择菜单图片
+          </label>
           <input id="photo-file" className="visually-hidden" type="file" accept="image/*" disabled={reading || savingDraft} onChange={event => {
             const file = event.currentTarget.files?.[0];
             event.currentTarget.value = '';
             if (file) void selectPhoto(file);
           }} />
-          <span>{photo ? photo : '选图后自动识别，照片留在本机。'}</span>
+          <span>{photo ? photo : '照片留在本机'}</span>
           {photo && <button type="button" className="text-button" disabled={reading || savingDraft} onClick={resetPhoto}>移除图片</button>}
         </div>
         {photoUrl && <details className="mobile-original"><summary>查看菜单原图</summary>
@@ -226,21 +237,25 @@ function Menu({ onEntry }: {onEntry: PickEntry}) {
         {notice && <p className="status" role="status">{notice}</p>}
       </section>
       <aside className={photoUrl ? 'menu-aside photo-aside' : 'menu-aside'}>
-        {photoUrl ? <section className="panel original"><h2>菜单原图</h2>
+        {photoUrl ? <section className="original"><h2>菜单原图</h2>
           <a href={photoUrl} target="_blank" rel="noreferrer" aria-label="放大查看原图"><img src={photoUrl} alt="所选菜单原图" /></a>
-          <p className="muted small">点图片查看大图。</p></section> : <section className="feature" aria-labelledby="feature-title">
-          <img className="feature-photo" src={import.meta.env.BASE_URL + 'media/maaji-nigiri.webp'}
-            alt="两贯银皮真鲹握寿司的示意照片" width="1100" height="733" />
-          <div className="feature-copy">
-            <div><span className="eyebrow">鱼类海鲜</span><h2 id="feature-title">真鲹 <span lang="ja">マアジ</span></h2>
-              <p>常用于握寿司，也可盐烤或切拌。</p></div>
-            <button type="button" className="button quiet" onClick={() => onEntry('maaji')}>打开词条 →</button>
+          <p className="muted small">点图片查看大图。</p></section> : <figure className="feature">
+          <div className="feature-stage">
+            <span className="feature-caption-ja" lang="ja">鯵の握り</span>
+            <img className="feature-photo" src={import.meta.env.BASE_URL + 'media/maaji-plate.webp'}
+              alt="石陶盘里的两贯真鲹握寿司" width="1120" height="746" />
           </div>
-        </section>}
+          <figcaption>
+            <button type="button" className="feature-entry" onClick={() => onEntry('maaji')}>
+              真鲹握寿司 <span aria-hidden="true">↗</span><span className="visually-hidden">，打开真鲹词条</span>
+            </button>
+            <p>鱼皮带银光，在寿司菜单上归为光物。</p>
+          </figcaption>
+        </figure>}
       </aside>
     </div>
-    {record && <section className="panel result-panel" aria-labelledby="result-title">
-      <div className="section-header"><h2 id="result-title">解析结果</h2>
+    {record && <section className="result-panel" aria-labelledby="result-title">
+      <div className="section-header"><h2 id="result-title" tabIndex={-1}>解析结果</h2>
         <button type="button" className="button secondary" disabled={saving || saved} onClick={() => void save()}>{saved ? '已保存' : '保存到本机'}</button></div>
       <Results rows={record.rows} budget={record.budget} onEntry={onEntry} />
       {before && <details><summary>识别原文</summary><pre>{before}</pre></details>}
@@ -248,7 +263,7 @@ function Menu({ onEntry }: {onEntry: PickEntry}) {
   </>;
 }
 
-function History({ active, onEntry }: {active:boolean; onEntry:PickEntry}) {
+function History({ active, onEntry, onMenu }: {active:boolean; onEntry:PickEntry; onMenu:()=>void}) {
   const [records,setRecords] = useState<MenuRecord[]>([]);
   const [opened,setOpened] = useState('');
   const [notice,setNotice] = useState('');
@@ -281,8 +296,8 @@ function History({ active, onEntry }: {active:boolean; onEntry:PickEntry}) {
 
   const record = records.find(item=>item.id === opened);
   return <>
-    <div className="page-heading"><h1>本机记录</h1><p>在当前浏览器里打开以前保存过的菜单。</p></div>
-    <section className="panel history">
+    <div className="page-heading"><h1>本机记录</h1></div>
+    <section className="history">
       {notice && <p className="status" role="status">{notice}</p>}
       {loading ? <p>正在读取记录…</p> : records.length ? <ul className="record-list">{records.map(item => <li key={item.id}>
         <button type="button" className="record-open" onClick={() => setOpened(item.id)}>
@@ -292,14 +307,17 @@ function History({ active, onEntry }: {active:boolean; onEntry:PickEntry}) {
           <span>{date.format(item.time)} · {item.kind === 'draft' ? '草稿 · 待核对' : item.rows.length + ' 项'}</span>
         </button>
         <button type="button" className="text-button" disabled={!!pending} onClick={() => void deleteOne(item.id)}>删除</button>
-      </li>)}</ul> : <p className="empty">还没有记录。识别后可以保存草稿，也可以保存解析结果。</p>}
+      </li>)}</ul> : <div className="history-empty">
+        <p>还没有保存的菜单。</p>
+        <button type="button" className="text-button" onClick={onMenu}>去读菜单 <span aria-hidden="true">↗</span></button>
+      </div>}
     </section>
     {record && (record.kind === 'draft' ?
-      <section className="panel result-panel"><h2>已保存的草稿</h2>
+      <section className="result-panel"><h2>已保存的草稿</h2>
         <p className="muted small">待核对</p><pre>{record.text}</pre>
         {record.before && record.before !== record.text && <details><summary>识别原文</summary><pre>{record.before}</pre></details>}
       </section> :
-      <section className="panel result-panel"><h2>已保存的解析</h2>
+      <section className="result-panel"><h2>已保存的解析</h2>
         <Results rows={record.rows} budget={record.budget} onEntry={onEntry} />
         <details><summary>查看保存的确认稿</summary><pre>{record.text}</pre></details>
       </section>)}
@@ -310,25 +328,35 @@ export function App() {
   const [view,setView] = useState<View>('menu');
   const [selected,setSelected] = useState('maaji');
   const [catalogStart, setCatalogStart] = useState({ query: '', version: 0 });
+  function navigate(next: View) {
+    if (view === next) return;
+    setView(next);
+    window.scrollTo(0,0);
+  }
   function viewEntry(id: string, query = '') {
     setSelected(id);
     setCatalogStart(start => ({ query, version: start.version + 1 }));
     setView('catalog');
-    document.querySelector('main')?.scrollIntoView({ block: 'start' });
+    requestAnimationFrame(() => {
+      const article = document.getElementById('catalog-entry');
+      article?.focus({ preventScroll: true });
+      if (matchMedia('(max-width: 700px)').matches) article?.scrollIntoView({ block: 'start' });
+      else window.scrollTo(0,0);
+    });
   }
   return <>
     <header className="header"><div className="shell top-bar">
-      <button type="button" className="brand" onClick={() => setView('menu')}>
-        <span className="brand-mark" aria-hidden="true">和</span><span>Washoku Explorer<small>日料探索</small></span>
+      <button type="button" className="brand" onClick={() => navigate('menu')}>
+        <span>日料探索</span><small>Washoku Explorer</small>
       </button>
       <nav aria-label="主要页面">{tabs.map(([id,label]) =>
-        <button type="button" key={id} aria-current={view === id ? 'page' : undefined} onClick={() => setView(id)}>{label}</button>)}</nav>
+        <button type="button" key={id} aria-current={view === id ? 'page' : undefined} onClick={() => navigate(id)}>{label}</button>)}</nav>
     </div></header>
     <main className="shell content">
       <div hidden={view !== 'menu'}><Menu onEntry={viewEntry} /></div>
       {view === 'catalog' && <Catalog key={catalogStart.version} initialQuery={catalogStart.query} selected={selected} onSelect={setSelected} />}
-      <div hidden={view !== 'history'}><History active={view === 'history'} onEntry={viewEntry} /></div>
+      <div hidden={view !== 'history'}><History active={view === 'history'} onEntry={viewEntry} onMenu={() => navigate('menu')} /></div>
     </main>
-    <footer className="shell footer"><span>Washoku Explorer</span><span>菜单处理与记录保存在本机浏览器</span></footer>
+    <footer className="shell footer"><span>Washoku Explorer</span><span>菜单和记录留在当前浏览器</span></footer>
   </>;
 }

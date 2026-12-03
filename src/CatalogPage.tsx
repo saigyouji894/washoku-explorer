@@ -6,10 +6,10 @@ type Props = { selected: string; onSelect: (id: string) => void };
 type Step = ReturnType<typeof sharedPaths>[number][number];
 
 const routes = [
-  { title: '比较两种出汁', detail: '一番出汁与二番出汁', query: '一番出汁＋二番出汁', chapter: '做法' },
-  { title: '从富山湾追到昆布渍', detail: '鱼获、昆布与北前船', query: '富山湾', chapter: '地域' },
-  { title: '看熟寿司如何发酵', detail: '饭寿司与鲫鱼熟寿司', query: '熟寿司', chapter: '料理' },
-  { title: '辨别光物鱼料', detail: '真鲹、小鳍和醋渍', query: '光物', chapter: '术语' },
+  { title: '比较两种出汁', query: '一番出汁＋二番出汁' },
+  { title: '富山湾的昆布渍', query: '富山湾' },
+  { title: '熟寿司怎么发酵', query: '熟寿司' },
+  { title: '什么是光物', query: '光物' },
 ] as const;
 
 function jumpTo(id: string) {
@@ -50,10 +50,15 @@ function RelationPath({ steps, onSelect }: { steps: Step[]; onSelect: Props['onS
   </div>;
 }
 
-function EntryDetail({ entry }: { entry: Entry }) {
+function EntryDetail({ entry, pinned, onPin }: { entry: Entry; pinned: boolean; onPin: () => void }) {
   return <>
-    <span className="eyebrow">{titleForCategory(entry.category)}</span>
-    <h2>{entry.name} <span lang="ja">{entry.japanese}</span></h2>
+    <div className="detail-heading">
+      <div>
+        <p className="entry-category">{titleForCategory(entry.category)}</p>
+        <h2>{entry.name} <span lang="ja">{entry.japanese}</span></h2>
+      </div>
+      <button type="button" className="chip" aria-pressed={pinned} onClick={onPin}>{pinned ? '取消固定' : '固定词条'}</button>
+    </div>
     <p className="lead">{entry.summary}</p>
     <ul className="claim-list">{entry.statements.filter(claim => claim.text !== entry.summary).map(claim => <li key={claim.text}>
       <span className="claim-tag">{claim.kind === 'fact' ? '资料事实' : '阅读提示'} · {claim.region}</span>
@@ -132,10 +137,7 @@ export function Catalog({ selected, onSelect, initialQuery }: Props & { initialQ
 
   return <>
     <div className="catalog-cover">
-      <div>
-        <h1>日料百科</h1>
-        <p>从菜名查做法、鱼种与产地，每条线索都能查到出处。</p>
-      </div>
+      <h1>日料百科</h1>
       <form className="catalog-search" role="search" onSubmit={event => {
         event.preventDefault();
         jumpTo(list.length ? (showDetails ? 'catalog-entry' : 'catalog-results') : 'catalog-results');
@@ -146,24 +148,20 @@ export function Catalog({ selected, onSelect, initialQuery }: Props & { initialQ
             aria-controls="catalog-results" onChange={event => updateSearch(event.target.value)} />
           <button type="submit" className="button">查找</button>
         </div>
-        <p>可用中文、日文或两项组合查询</p>
       </form>
     </div>
-    {!query.trim() && <section className="catalog-routes" aria-labelledby="catalog-routes-title">
-      <h2 id="catalog-routes-title">从这里逛</h2>
-      <div className="route-grid">{routes.map(route => <button type="button" onClick={() => explore(route.query)} key={route.query}>
-        <span className="route-chapter">{route.chapter}</span>
-        <strong>{route.title}</strong>
-        <span className="route-detail">{route.detail}</span>
-      </button>)}</div>
-    </section>}
+    <div className="catalog-routes" aria-label="检索示例">
+      {routes.map(route => <button type="button" className="text-button" onClick={() => explore(route.query)} key={route.query}>
+        {route.title}
+      </button>)}
+    </div>
     {showDetails && <div className="catalog-jump" role="group" aria-label="跳到百科区块">
       <button type="button" className="chip" onClick={() => jumpTo('catalog-results')}>查询结果</button>
       <button type="button" className="chip" onClick={() => jumpTo('catalog-entry')}>词条与出处</button>
       <button type="button" className="chip" onClick={() => jumpTo('catalog-relations')}>相关知识</button>
     </div>}
     <div className="catalog-layout">
-      <section className="catalog-list panel" id="catalog-results" tabIndex={-1} aria-label="百科列表">
+      <section className="catalog-list" id="catalog-results" tabIndex={-1} aria-label="百科列表">
         <h2>词条索引</h2>
         {pinnedEntry && <button type="button" className="chip pinned" onClick={() => setPinned('')}>已固定 {pinnedEntry.name} · 取消</button>}
         <div className="categories" aria-label="词条分类">
@@ -185,13 +183,10 @@ export function Catalog({ selected, onSelect, initialQuery }: Props & { initialQ
             onClick={() => setVisibleCount(count => count + pageSize)}>再看 {Math.min(pageSize, list.length - visibleCount)} 个</button></div>}
         </> : <p className="empty">没有找到词条。可以试试日文原名或别名。</p>}
       </section>
-      {entry && showDetails && <article className="panel detail" id="catalog-entry" tabIndex={-1} aria-label="词条详情">
-        <div className="detail-actions">
-          {trail.length > 0 && <button type="button" className="text-button" onClick={back}>← 返回 {entryById.get(trail.at(-1)?.id ?? '')?.name}</button>}
-          <button type="button" className="chip" aria-pressed={pinned === entry.id}
-            onClick={() => setPinned(pinned === entry.id ? '' : entry.id)}>{pinned === entry.id ? '取消固定' : '固定词条'}</button>
-        </div>
-        <EntryDetail entry={entry} />
+      {entry && showDetails && <article className="detail" id="catalog-entry" tabIndex={-1} aria-label="词条详情">
+        {trail.length > 0 && <button type="button" className="text-button detail-back"
+          onClick={back}>← 返回 {entryById.get(trail.at(-1)?.id ?? '')?.name}</button>}
+        <EntryDetail entry={entry} pinned={pinned === entry.id} onPin={() => setPinned(pinned === entry.id ? '' : entry.id)} />
         {peers.length > 0 && <>
           <h3>相近词条</h3>
           <div className="related">{peers.map(id => <button className="chip" type="button" key={id}
@@ -199,7 +194,7 @@ export function Catalog({ selected, onSelect, initialQuery }: Props & { initialQ
           {compare && <Compare first={entry} second={compare} />}
         </>}
       </article>}
-      {showDetails && <section className="panel connections" id="catalog-relations" tabIndex={-1} aria-label="知识关系">
+      {showDetails && <section className="connections" id="catalog-relations" tabIndex={-1} aria-label="知识关系">
         <h2>{seeds.length > 1 ? '共同线索' : '知识关系'}</h2>
         {intentFor(query) && <p className="muted small">{intentFor(query)?.name} · 相关关系优先</p>}
         {common.map(steps => <RelationPath steps={steps} onSelect={go} key={steps.map(s => s.from + s.to).join('/')} />)}
