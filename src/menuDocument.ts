@@ -28,6 +28,10 @@ export function findPeriods(text: string) {
 }
 export const stripPeriods = (text: string) => text.replace(localDates,' ').replace(isoDates,' ');
 const headers = /^(先付け?|先附|前菜|冷菜|冷盘|八寸|椀物|吸物|お造り|造り|刺身|生鱼片|握寿司|寿司|にぎり|焼き物|烤物|焼物|煮物|揚げ物|炸物|食事|主食|汁物|甜品|甜点|水菓子|饮品|飲品|饮料|飲料|小菜|热菜)$/u;
+export function menuGroup(text:string,fromImage=false) {
+  const label=fromImage ? text.replace(/\s+/g,'').replace(/^(饮品|飲品|刺身)(?:O?MAKASE)$/iu,'$1') : text;
+  return headers.test(label) ? label.replace(/^飲/u,'饮') : '';
+}
 const extrasTitle = /^(?:付费\s*)?(?:另行?\s*)?(?:可\s*)?(?:加点|追加|アラカルト|追加注文)(?:菜品|菜单|项目)?$/iu;
 const setTitle = /套餐|omakase|おまかせ|お任せ|コース|(?:午间|午市|晚间|晚市|ランチ|ディナー)(?:\s*$|\s*\()/iu;
 const globalDate = /活动(?:日期|期间|时间|有效期)|販売期間|キャンペーン期間|有效期/u;
@@ -118,13 +122,12 @@ export function parseDocument(lines: SourceLine[], options: Parameters<typeof ne
       section.price = quotedPrice.price;
       continue;
     }
-    const compactHeading = region ? clean.replace(/\s+/g,'').replace(/^(饮品|飲品|刺身)(?:O?MAKASE)$/iu,'$1') : clean;
     const groupMatch = /^([^:：]+)[:：]\s*(.+)$/u.exec(clean);
-    if (headers.test(compactHeading) || (groupMatch && headers.test(groupMatch[1]))) {
-      group = (groupMatch?.[1] ?? compactHeading).replace(/^飲/u,'饮');
-      if (!groupMatch) continue;
-    }
-    const dish = readDishLine(groupMatch && headers.test(groupMatch[1]) ? text.slice(text.indexOf(':') + 1) : text,group,region);
+    const standalone=menuGroup(clean,!!region);
+    const inline=groupMatch ? menuGroup(groupMatch[1],!!region) : '';
+    if(standalone || inline)group=standalone || inline;
+    if(standalone)continue;
+    const dish = readDishLine(inline ? text.slice(text.indexOf(':') + 1) : text,group,region);
     if (!dish) continue;
     if (!section) {
       section = makeSection('items','单点');

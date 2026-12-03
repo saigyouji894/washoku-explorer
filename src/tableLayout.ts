@@ -1,4 +1,4 @@
-import { mergeRegions, type Region, type SourceLine } from './menuDocument';
+import { menuGroup, mergeRegions, type Region, type SourceLine } from './menuDocument';
 import { repairBilingualOcr } from './proofreading';
 import { findPrice, normalizeUnit, parseAmount } from './money';
 import { joinRows, type TextBlock } from './posterLayout';
@@ -57,9 +57,16 @@ const priceText = ({amount,unit,currency}:Quote) =>
 const plainName = (line:SourceLine) => /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Latin}]{2}/u.test(line.text);
 
 export function layoutPriceColumn(blocks:TextBlock[], column:PriceColumn, additionalPrices:TextBlock[]=[]):SourceLine[] {
-  const names=joinRows(blocks.filter(block=>block.region.x+block.region.width*.64<column.left-.01 &&
-    (!/^[A-Za-z0-9○◯•]+$/u.test(block.text.trim()) || block.text.trim().length>2)))
-    .filter(plainName);
+  const leftSide=(block:TextBlock)=>block.region.x+block.region.width*.64<column.left-.01 &&
+    (!/^[A-Za-z0-9○◯•]+$/u.test(block.text.trim()) || block.text.trim().length>2);
+  const names=joinRows(blocks.filter(leftSide)).filter(plainName);
+  for(const earlier of joinRows(additionalPrices.filter(leftSide))){
+    const group=menuGroup(earlier.text,true);
+    const region=earlier.region;
+    if(!region || !group || names.some(line=>line.region && Math.abs(middle(line.region)-middle(region))<.014))continue;
+    names.push({...earlier,text:group});
+  }
+  names.sort((a,b)=>(a.region?.y ?? 0)-(b.region?.y ?? 0));
   const quotable=(input:TextBlock[])=>input.flatMap(block=>{
     if(block.region.x<column.left-.02 || block.region.x>column.left+.055 || block.region.x+block.region.width>column.right+.045)return [];
     const quote=readQuote(block,true);

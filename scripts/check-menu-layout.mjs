@@ -55,7 +55,6 @@ try {
   await test('a single price column keeps currency markers, units and sections out of dish names', () => {
     const blocks = [
       box('青柚前菜',.10,.10,.26,.024),box('¥22',.67,.104,.06,.022),box('O',.81,.104,.032,.025),
-      box('刺 身',.10,.15,.17,.03),
       box('甜蝦甘工ビ',.10,.20,.27,.024),box('¥18隻',.67,.204,.08,.022),
       box('鲜鱼刺身',.10,.25,.30,.024),box('¥36片',.67,.254,.08,.022),
       box('赤貝',.10,.30,.23,.024),box('v38R',.67,.304,.06,.022),
@@ -67,11 +66,12 @@ try {
     ];
     const profile = findPriceColumn(blocks);
     assert(profile && profile.matches>=5);
-    const extra = [box('¥38隻',.67,.303,.07,.022)];
+    const extra = [box('¥38隻',.67,.303,.07,.022),box('刺 身',.10,.15,.17,.03)];
     const menu = parseDocument(layoutPriceColumn(blocks,profile,extra));
     const dishes = menu.sections.flatMap(section=>section.dishes);
     assert.deepEqual(dishes.map(dish=>dish.name),['青柚前菜','甜蝦甘エビ','鲜鱼刺身','赤貝','海苔卷','绿茶','梅子苏打']);
     assert.deepEqual(dishes.map(dish=>dish.price.amount),[22,18,36,38,25,12,14]);
+    assert.equal(dishes[1].group,'刺身');
     assert.equal(dishes[1].price.unit,'只');
     assert.equal(dishes[3].price.unit,'只');
     assert.equal(dishes[4].price.unit,'贯');
