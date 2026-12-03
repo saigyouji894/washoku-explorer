@@ -154,3 +154,17 @@ PaddleOCR 官方资料 [PP-OCRv6](https://www.paddleocr.ai/latest/en/version3.x/
 ## 2026-12-03 知识批量提取结果
 
 首批完整目录核对 47 个都道府县、1,365 个料理页面链接，1,362 个成功解析。候选数据保存料理标题、地域、食材原名和方法标签，发布使用审核过的展示名、独立中文摘要和结构化关系。保留各料理 URL、段落定位、核查日与适用地区，收集过程中的网页、图片和私人样例不随静态站点发布。 [农林水产省料理检索](https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/) · [利用条件](https://www.maff.go.jp/j/use/link.html)
+
+## 2026-12-03 非食材词条与识别回归
+
+新增 180 个词条、1,013 条有出处的关系，保持原有食材词条 ID。地区料理采用原名和中文展示名，关系中的材料指具体配方。四季资料限定在日本和食教材语境。可沿「一番出汁 → 出汁 → 二番出汁」「富山湾 → 昆布渍 → 昆布」查看依据。
+
+本轮分别核对[出汁基本](https://www.maff.go.jp/j/pr/aff/2611/spe1_01.html)、[四季与食材](https://www.maff.go.jp/j/yusyutu_kokusai/washoku-world-challenge/learning_06.html)、[传统食图鉴](https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/bunrui/tsukemono.html)。料理例保留官方配方链接。术语保留寿司行业、菜品及会席语境。
+
+### OCR 浏览器对照
+
+本机从同型号官方权重开始，以低学习率微调两轮。训练用 6,400 条检查过字形覆盖的合成行和 3,600 条原合成样本回放。验证集与浏览器回归集单列。
+
+基线与候选在同一浏览器使用同一批图片，分别测中文、日文和中日双语字符错误，复查原来正确的金额、币种和计价单位。以 Node 运行 [scripts/check-ocr-quality.mjs](scripts/check-ocr-quality.mjs)，将浏览器对照 JSON 路径作为参数。对照报告的 baseline 和 tuned 保存逐图 scored 记录。本机 output/mvp-depth/ 中有两份完整报告。
+
+候选一有 6 个错字，基线为 5。候选二完整标价为 12/12，基线为 11/12。候选二总错字仍为 5，中日双语组从 3 增到 5，额外 720 条留出合成菜单行的金额正确数从 683 降到 638。两份候选均保留在本机，GitHub Pages 继续使用现有默认模型。
