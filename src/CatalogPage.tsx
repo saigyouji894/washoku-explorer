@@ -15,16 +15,16 @@ function Sources({ids}: {ids:string[]}) {
   })}</ul>;
 }
 
-function Path({steps,onOpen}: {steps:Step[];onOpen:(id:string)=>void}) {
+function Path({steps,onOpen,showPath=true}: {steps:Step[];onOpen:(id:string)=>void;showPath?:boolean}) {
   return <div className="evidence-path">
-    <p className="path-label">
+    {showPath && <p className="path-label">
       <button type="button" className="text-link" onClick={()=>onOpen(steps[0].from)}>{entryById.get(steps[0].from)?.name}</button>
       {steps.map(step=><Fragment key={step.to}>
         <span aria-hidden="true"> → </span><button type="button" className="text-link" onClick={()=>onOpen(step.to)}>{entryById.get(step.to)?.name}</button>
       </Fragment>)}
-    </p>
+    </p>}
     <details>
-      <summary>{steps.length>1?'关联线索与出处':stepName(steps[0])+'与出处'}</summary>
+      <summary>{steps.length>1?'关联线索与出处':showPath?stepName(steps[0])+'与出处':'查看出处'}</summary>
       {steps.map(step=><div key={step.to} className="path-basis">
         <p>{step.edge.basis}</p>
         <Sources ids={step.edge.sources}/>
@@ -44,7 +44,7 @@ function facts(entry:Entry,onOpen:(id:string)=>void) {
     entry.category==='dish' ? ['ingredient','technique','origin'].includes(path.steps[0].edge.type) :
       ['technique','dish','pairing','origin'].includes(path.steps[0].edge.type))));
   const field = entry.category==='dish'?'食材与做法':entry.category==='technique'?'搭配与用法':'相关用法';
-  if(related.length)details.push({label:field,value:related.slice(0,3).map((item,index)=><Fragment key={item.id}>
+  if(related.length && !entry.menuChoices?.length)details.push({label:field,value:related.slice(0,3).map((item,index)=><Fragment key={item.id}>
     {index>0?'、':''}<button type="button" className="text-link" onClick={()=>onOpen(item.id)}>{entryById.get(item.id)?.name}</button>
   </Fragment>)});
   return details;
@@ -73,6 +73,10 @@ export function Catalog({initial,onBack,pin,onPin}: {initial:Query;onBack?:()=>v
   const candidates=entry ? compareChoices(entry.id).flatMap(id=>entryById.get(id) ?? []) : [];
   const contrasted=candidates.find(item=>item.id===compare);
   const factRows=entry ? facts(entry,open) : [];
+  const claims=entry?.statements.filter(claim=>claim.text.trim() && claim.text.trim()!==entry.summary.trim()) ?? [];
+  const choices=entry?.menuChoices?.flatMap(id=>entryById.get(id) ?? []) ?? [];
+  const choiceIds=new Set(choices.map(item=>item.id));
+  const related=seeds.length>1 ? ranked : ranked.filter(item=>!choiceIds.has(item.id));
   const index=category ? searchEntries('',category) : [];
 
   function open(id:string) {
@@ -96,7 +100,7 @@ export function Catalog({initial,onBack,pin,onPin}: {initial:Query;onBack?:()=>v
     {entry ? <>
       <header className="entry-head">
         <div><p className="entry-category">{titleForCategory(entry.category)}</p>
-          <h1 id="entry-title" tabIndex={-1}>{entry.name} {entry.japanese && <small lang="ja">{entry.japanese}</small>}</h1></div>
+          <h1 id="entry-title" tabIndex={-1}>{entry.name} {entry.japanese && entry.japanese!==entry.name && <small lang="ja">{entry.japanese}</small>}</h1></div>
         <button className="quiet-link" type="button" aria-pressed={pin===entry.id} onClick={()=>onPin(pin===entry.id?'':entry.id)}>
           {pin===entry.id?'取消固定':'固定词条'}</button>
       </header>
@@ -107,23 +111,36 @@ export function Catalog({initial,onBack,pin,onPin}: {initial:Query;onBack?:()=>v
         <Sources ids={leadPath.steps.flatMap(step=>step.edge.sources)}/>
       </>}
       <p className="lead">{entry.summary}</p>
+      {choices.length>0 && <section className="menu-choices" aria-label="菜单上的部位">
+        <h2>菜单上的部位</h2>
+        <dl>{choices.map(item=><div key={item.id}>
+          <dt><button type="button" className="text-link" onClick={()=>open(item.id)}>{item.name}</button></dt>
+          <dd>{item.summary}</dd>
+        </div>)}</dl>
+      </section>}
       {factRows.length>0 && <dl className="entry-facts">
         {factRows.map(item=><div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
       </dl>}
-      <section className="entry-section">
+      {claims.length>0 && <section className="entry-section">
         <h2>用法与说明</h2>
-        {entry.statements.filter(claim=>claim.text!==entry.summary).map(claim=><div key={claim.text} className="claim">
+        {claims.map(claim=><div key={claim.text} className="claim">
           <p>{claim.text}</p>
-          <small>{claim.kind==='fact'?'资料事实':'阅读提示'} · {claim.region}</small>
+          {claim.kind==='inference' && <small>{claim.region==='点菜提示'?'点菜建议':'阅读提示'}</small>}
         </div>)}
-      </section>
-      {(ranked.length>0||paths.length>0) && <section className="entry-section">
+      </section>}
+      {(related.length>0||paths.length>0) && <section className="entry-section">
         <h2>{seeds.length>1?'共同线索':'相关知识'}</h2>
         {paths.map(steps=><Path key={steps.map(step=>step.from+step.to).join('/')} steps={steps} onOpen={open}/>)}
-        {ranked.map(result=><div className="entry-relation" key={result.id}>
-          <button type="button" className="text-link" onClick={()=>open(result.id)}>{entryById.get(result.id)?.name}</button>
-          {result.paths.map(path=><Path key={path.steps[0].from} steps={path.steps} onOpen={open}/>)}
-        </div>)}
+        {related.map(result=>{
+          const neighbor=entryById.get(result.id);
+          if(!neighbor)return null;
+          const straight=result.paths.length===1 && result.paths[0].steps.length===1;
+          return <div className="entry-relation" key={result.id}>
+            <button type="button" className="text-link" onClick={()=>open(neighbor.id)}>{neighbor.name}</button>
+            <p className="relation-intro">{neighbor.summary}</p>
+            {result.paths.map(path=><Path key={path.steps[0].from} steps={path.steps} onOpen={open} showPath={!straight}/>)}
+          </div>;
+        })}
       </section>}
       {candidates.length>0 && <section className="entry-section"><h2>相近词条</h2>
         <div className="related-links">{candidates.map(item=><button type="button" className="text-link" key={item.id}

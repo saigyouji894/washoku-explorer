@@ -185,3 +185,7 @@ PaddleOCR 官方资料 [PP-OCRv6](https://www.paddleocr.ai/latest/en/version3.x/
 - 本机 Vulkan 的 GLM-OCR Q8_0 同图重复转录，五个标注项的菜名与金额可从转录顺序中找齐，三个单品日期只有一个日期串可在转录中找到，归属仍无可用坐标。该对照的模型和视觉投影文件合计约 1.43 GB；它是桌面运行结果，手机部署与跨商家泛化仍需实际验证。
 - 结构合成用例另外覆盖左右列、金额与币种分块、宣传数字、竞争配对和有效日期归属，用来验证后处理规则。浏览器使用印刷及仿手写样例走通识别，未用合成样例替代真人手写证据。真实海报样本量为一，不能用于估计普遍准确率。
 - 「海胆」的可食部位和常用方法参考 [北海道水产林务部图鉴](https://www.pref.hokkaido.lg.jp/sr/gid/fis083.html)，萩市的生海胆用料与海胆饭语境参考 [农林水产省乡土料理](https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/43_24_yamaguchi.html)。内容与关系使用中文自有摘要，网页保留来源和核实日期。
+
+## 2026-12-03 百科内容编辑
+
+逐条排查正文和首段中的收录说明、重复定义与出处提示。常见词条从可判断的菜品特征着手。金枪鱼部位依据[日本水产厅的切块图](https://www.jfa.maff.go.jp/j/tuna/pdf/tuna_2008-01.pdf#page=1)、[蓝鳍和南方蓝鳍脂质研究](https://www.jstage.jst.go.jp/article/shokueishi/51/5/51_5_258/_article/-char/ja)与[农林水产省的寿司店访谈](https://www.maff.go.jp/j/pr/aff/1508/pdf/1508_04.pdf#page=1)，描述味觉时保留鱼种语境。偏少见的条目从已有地方食谱提取具体用料与搭配，按对应地方版本表述。原始抓取材料保留在本机。给点菜者的取舍以建议标记。

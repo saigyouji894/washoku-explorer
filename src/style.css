@@ -259,6 +259,13 @@ label input, label select {
 .entry-head h1 small {color:var(--muted);font-size:.5em;white-space:normal;font-weight:400}
 .entry-head .quiet-link {flex:none;color:var(--accent)}
 .lead {font-size:1.04rem;margin: 12px 0;line-height:1.85}
+.menu-choices {margin:17px 0 20px}
+.menu-choices h2 {margin:0 0 5px;font-size:1.16rem}
+.menu-choices dl {border-block-start:1px solid var(--line)}
+.menu-choices dl > div {display:grid;grid-template-columns:5.2em minmax(0,1fr);align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid #b6997965}
+.menu-choices dt button {min-height:34px}
+.menu-choices dd {font-size:.96rem}
+.relation-intro {margin:0 0 6px;font-size:.92rem}
 .entry-facts {margin: 15px 0 24px;border-block-start:1px solid var(--line)}
 .entry-facts > div {display:grid;grid-template-columns:minmax(6em,23%) minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid #b6997965}
 .entry-facts dt {font-weight:600;color:#584331}

@@ -7,7 +7,7 @@ const vite = await createServer({ server: { middlewareMode: true }, appType: 'cu
 try {
   const { joinRows, posterLines } = await vite.ssrLoadModule('/src/posterLayout.ts');
   const { parseDocument, textLines } = await vite.ssrLoadModule('/src/menuDocument.ts');
-  const { findConcepts, searchEntries } = await vite.ssrLoadModule('/src/catalog.ts');
+  const { entries, entryById, findConcepts, relations, searchEntries, sourceById } = await vite.ssrLoadModule('/src/catalog.ts');
 
   const box = (text, x, y, width, height) => ({ text, region: { x, y, width, height } });
 
@@ -72,6 +72,23 @@ try {
     assert.deepEqual(findConcepts('アジ')[0].candidateIds,['maaji','meaji']);
     assert.equal(searchEntries('海胆','')[0].id,'sea-urchin');
     assert.equal(searchEntries('うに','')[0].id,'sea-urchin');
+  });
+  await test('encyclopedia entries point to useful introductions and traceable sources', () => {
+    const filler = /^日语菜单可见|^日本农林水产省(?:的乡土料理目录)?收录了|^日本.+?的地方料理案例/u;
+    for (const entry of entries) {
+      assert(entry.summary.trim() && !filler.test(entry.summary), entry.id);
+      assert(entry.statements.length && entry.statements.every(claim=>
+        claim.sources.length && claim.sources.every(source=>sourceById.has(source))), entry.id);
+      assert((entry.menuChoices ?? []).every(id=>entryById.has(id)), entry.id);
+    }
+    for (const edge of relations) {
+      assert(entryById.has(edge.from) && entryById.has(edge.to));
+      assert(edge.sources.length && edge.sources.every(source=>sourceById.has(source)));
+    }
+    assert.deepEqual(entryById.get('maguro').menuChoices,['akami','chutoro','otoro']);
+    assert.equal(findConcepts('金枪鱼赤身握寿司')[0].candidateIds[0],'akami');
+    assert.match(entryById.get('inari').summary,/豆腐皮/);
+    assert.match(entryById.get('chan-chan').summary,/鲑鱼/u);
   });
 } finally {
   await vite.close();
