@@ -6087,6 +6087,177 @@
       "region": "日本长野县木曾地区",
       "verified": "2026-12-03",
       "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "maff-tempura-tokyo",
+      "name": "日本农林水产省《てんぷら》",
+      "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/34_6_tokyo.html",
+      "locator": "饮食语境、主要食材、材料与做法",
+      "verified": "2026-12-04",
+      "region": "日本东京",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "maff-sashimi-cuts",
+      "name": "日本农林水产省《和食ワールドチャレンジ》第四课",
+      "url": "https://www.maff.go.jp/j/yusyutu_kokusai/washoku-world-challenge/learning_04.html",
+      "locator": "切法及刺身段落",
+      "verified": "2026-12-04",
+      "region": "日本和食",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "kikkoman-temaki",
+      "name": "龟甲万家庭食谱《手巻きずし》",
+      "url": "https://www.kikkoman.co.jp/homecook/search/recipe/00003518/",
+      "locator": "材料、醋饭与卷法",
+      "verified": "2026-12-04",
+      "region": "日本家庭料理",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "maff-shabu-sukiyaki",
+      "name": "日本农林水产省《しゃぶしゃぶ・すき焼き》",
+      "url": "https://www.maff.go.jp/j/shokusan/gaisyoku/pamphlet/pdf/30-33_japanese.pdf#page=1",
+      "locator": "PDF 第 1 页，两种锅物介绍",
+      "verified": "2026-12-04",
+      "region": "日本和食",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "maff-tea-shabu",
+      "name": "日本农林水产省《日本茶しゃぶしゃぶ》",
+      "url": "https://www.maff.go.jp/j/seisan/tokusan/cha/cha2024_recipe05.html",
+      "locator": "材料与做法",
+      "verified": "2026-12-04",
+      "region": "日本现代食谱例",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "maff-tea-rice",
+      "name": "日本农林水产省《ほうじ茶のお茶漬け》",
+      "url": "https://www.maff.go.jp/j/seisan/tokusan/cha/cha2024_recipe04.html",
+      "locator": "材料与做法",
+      "verified": "2026-12-04",
+      "region": "日本食谱例",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "maff-wagyu-breeds",
+      "name": "日本农林水产省《特集1 和牛》",
+      "url": "https://www.maff.go.jp/j/pr/aff/1608/spe1_01.html",
+      "locator": "和牛的品种与定义",
+      "verified": "2026-12-04",
+      "region": "日本食品语境",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "maff-wagyu-cuts",
+      "name": "日本农林水产省《日本の牛肉》",
+      "url": "https://www.maff.go.jp/j/chikusan/shokuniku/lin/l_yusyutu/pdf/a5_jp_beef.pdf#page=4",
+      "locator": "PDF 第 4 页，肉质与部位",
+      "verified": "2026-12-04",
+      "region": "日本食肉语境",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "okayama-wagyu-cuts",
+      "name": "冈山县产牛肉品牌推进协议会《部位の説明》",
+      "url": "https://www.okayama-wagyu.jp/bui.php",
+      "locator": "タン、ヒレ、サーロイン及料理用途",
+      "verified": "2026-12-04",
+      "region": "日本食肉语境",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "caa-fish-menu",
+      "name": "日本消费者厅《鱼介名称指南》",
+      "url": "https://www.caa.go.jp/policies/policy/food_labeling/food_labeling_act/assets/food_labeling_cms201_260401_28.pdf#page=7",
+      "locator": "PDF 第 7 页，鰤属与鲹科多种鱼名对照",
+      "verified": "2026-12-04",
+      "region": "日本水产标示",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "mie-shimaaji",
+      "name": "三重县水产研究所《ヒラアジの仲間》",
+      "url": "https://www.pref.mie.lg.jp/suigi/hp/78736017336.htm",
+      "locator": "缟鲹及建议吃法",
+      "verified": "2026-12-04",
+      "region": "日本三重县",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "hk-amberjack-name",
+      "name": "香港食物安全中心《鲭鱼中毒》",
+      "url": "https://www.cfs.gov.hk/sc_chi/multimedia/multimedia_pub/multimedia_pub_fsf_197_01.html",
+      "locator": "正文的油甘鱼（鰤鱼）称呼",
+      "verified": "2026-12-04",
+      "region": "香港行业及食品语境",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "tw-longfin-amberjack",
+      "name": "台湾农业部《长鳍鰤》",
+      "url": "https://kmweb.moa.gov.tw/theme_data.php?id=439&theme=fisheasy",
+      "locator": "品名、学名及俗名栏",
+      "verified": "2026-12-04",
+      "region": "台湾水产称呼",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "hokkaido-botan",
+      "name": "北海道水产林务部《トヤマエビ》",
+      "url": "https://www.pref.hokkaido.lg.jp/sr/gid/fis076.html",
+      "locator": "标准和名说明及料理",
+      "verified": "2026-12-04",
+      "region": "日本北海道",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "tottori-matsuba",
+      "name": "鸟取县《ズワイガニ》",
+      "url": "https://www.pref.tottori.lg.jp/73962.htm",
+      "locator": "标准名、学名及松叶蟹的命名",
+      "verified": "2026-12-04",
+      "region": "日本山阴地区",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "wakayama-charcoal",
+      "name": "和歌山县《特用林産物・紀州備長炭》",
+      "url": "https://www.pref.wakayama.lg.jp/prefg/070600/tokusanshinrinbutsu/bintyoutan.html",
+      "locator": "制作原料及烧烤用途",
+      "verified": "2026-12-04",
+      "region": "日本和歌山县",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "kochi-straw",
+      "name": "高知县《土佐の魚 かつお》",
+      "url": "https://www.pref.kochi.lg.jp/doc/tosanosakana-katsuo/",
+      "locator": "鲣鱼烧霜做法中的稻草或茅草火",
+      "verified": "2026-12-04",
+      "region": "日本高知县",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "maff-tofu-styles",
+      "name": "日本农林水产省《豆類加工品》",
+      "url": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/bunrui/mamerui-kakou.html",
+      "locator": "豆腐制造方法，木绵与绢豆腐",
+      "verified": "2026-12-04",
+      "region": "日本豆制品语境",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "wakayama-summer-fish",
+      "name": "和歌山县《お魚四季回遊 夏》",
+      "url": "https://www.pref.wakayama.lg.jp/prefg/071000/shikikaiyu/summer.html",
+      "locator": "带鱼、鲍鱼与适合菜式",
+      "verified": "2026-12-04",
+      "region": "日本和歌山县",
+      "reuse": "链接、自有摘要与结构化事实"
     }
   ],
   "entries": [
@@ -6097,7 +6268,10 @@
       "japanese": "ウニ",
       "aliases": [
         "うに",
-        "海栗"
+        "海栗",
+        "雲丹",
+        "海膽",
+        "uni roe"
       ],
       "summary": "海胆的可食部分是生殖巢，常作为寿司料或刺身，也可蒸制或盐渍。",
       "statements": [
@@ -6550,7 +6724,9 @@
       "aliases": [
         "鮪",
         "まぐろ",
-        "吞拿鱼"
+        "吞拿鱼",
+        "金槍魚",
+        "金鎗魚"
       ],
       "summary": "寿司菜单上的「マグロ」是多种金枪鱼的统称，赤身、中腹和大腹指的是肉的部位与肥瘦。",
       "statements": [
@@ -6617,7 +6793,10 @@
       "aliases": [
         "鯖",
         "青花鱼",
-        "さば"
+        "さば",
+        "鯖鱼",
+        "鯖魚",
+        "鲭"
       ],
       "summary": "鲭鱼在寿司店属于光物，常以醋渍带出酸香，也能做成棒状的鲭鱼寿司。",
       "statements": [
@@ -6817,7 +6996,8 @@
       "aliases": [
         "炙烤",
         "あぶり",
-        "炙"
+        "炙",
+        "炙り焼き"
       ],
       "summary": "炙烧通常给表面加一层烤过的风味，菜名里的「炙り」说明鱼料经过这道处理。",
       "statements": [
@@ -8214,7 +8394,6 @@
       "aliases": [
         "豆腐",
         "とうふ",
-        "木綿豆腐",
         "絹ごし豆腐"
       ],
       "summary": "「建长汤」的神奈川县做法中，豆腐与白萝卜、胡萝卜同用。",
@@ -12796,7 +12975,8 @@
       "aliases": [
         "ポン酢",
         "ポン酢しょうゆ",
-        "ぽん酢"
+        "ぽん酢",
+        "ponzu"
       ],
       "summary": "「鰤鱼涮锅」的富山县做法中，柑橘醋汁与鰤鱼、胡萝卜同用。",
       "statements": [
@@ -13403,7 +13583,10 @@
       "aliases": [
         "さわら",
         "サワラ",
-        "鰆"
+        "鰆",
+        "鰆鱼",
+        "鰆魚",
+        "sawara"
       ],
       "summary": "「冈山祭典散寿司」的岡山県做法中，马鲛鱼（菜名）与大米、鱿鱼同用。",
       "statements": [
@@ -13543,7 +13726,10 @@
       "aliases": [
         "あわび",
         "アワビ",
-        "鮑"
+        "鮑",
+        "黑金鲍",
+        "黑金鮑",
+        "abalone"
       ],
       "summary": "鲍鱼在青森县的「いちご煮」里会和长葱搭配。",
       "statements": [
@@ -19336,7 +19522,10 @@
       "name": "寿喜烧",
       "japanese": "すき焼き",
       "aliases": [
-        "鋤焼"
+        "鋤焼",
+        "壽喜燒",
+        "寿喜鍋",
+        "sukiyaki"
       ],
       "summary": "东京都的一种做法用牛肉、大白菜、茼蒿、金针菇。",
       "statements": [
@@ -21527,6 +21716,452 @@
           "region": "日本宮崎県",
           "sources": [
             "maff-chikin_nanban_miyazaki"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tempura",
+      "category": "dish",
+      "name": "天妇罗",
+      "japanese": "天ぷら",
+      "aliases": [
+        "天麩羅",
+        "天婦羅",
+        "てんぷら",
+        "tempura"
+      ],
+      "summary": "鱼虾、蔬菜或其他食材裹薄衣油炸，外层偏轻脆。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "东京的江户前做法常用车虾、星鳗等，可蘸天汁或用盐调味。",
+          "region": "日本东京",
+          "sources": [
+            "maff-tempura-tokyo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sashimi",
+      "category": "dish",
+      "name": "刺身",
+      "japanese": "刺身",
+      "aliases": [
+        "刺し身",
+        "さしみ",
+        "生鱼片",
+        "お造り",
+        "sashimi"
+      ],
+      "summary": "鱼或贝等食材切好后直接上桌，常见做法有平切和薄切。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "切片厚度会影响口感。菜单若写炙烧或霜降，还须结合所标做法理解。",
+          "region": "日本和食",
+          "sources": [
+            "maff-sashimi-cuts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "temaki",
+      "category": "dish",
+      "name": "手卷寿司",
+      "japanese": "手巻きずし",
+      "aliases": [
+        "手卷",
+        "手捲",
+        "手巻き",
+        "手巻寿司",
+        "手巻き寿司",
+        "temaki"
+      ],
+      "summary": "手持海苔卷起少量醋饭和馅料，通常直接拿着吃。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "一份手卷可以有多种馅料。龟甲万食谱的例子用金枪鱼、卵烧和鲑鱼卵。",
+          "region": "日本家庭料理",
+          "sources": [
+            "kikkoman-temaki"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shabu-shabu",
+      "category": "dish",
+      "name": "涮涮锅",
+      "japanese": "しゃぶしゃぶ",
+      "aliases": [
+        "日式涮锅",
+        "shabu-shabu",
+        "shabu shabu"
+      ],
+      "summary": "把切薄的肉或鱼片在热汤中短时涮熟，再蘸汁吃。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "日本的相关食谱既有肉类，也有用白身鱼的版本。常见蘸汁有柑橘醋汁和芝麻酱汁。",
+          "region": "日本和食",
+          "sources": [
+            "maff-shabu-sukiyaki",
+            "maff-tea-shabu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ochazuke",
+      "category": "dish",
+      "name": "茶泡饭",
+      "japanese": "お茶漬け",
+      "aliases": [
+        "茶漬け",
+        "茶渍饭",
+        "茶渍",
+        "ochazuke"
+      ],
+      "summary": "热茶或加了出汁的热茶浇在米饭上，米饭与汤汁一起食用。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "焙茶版本可搭配鲜味出汁、酱油和鲑鱼碎。看到不同店的茶泡饭，可以留意浇汁底味和配菜。",
+          "region": "日本食谱例",
+          "sources": [
+            "maff-tea-rice"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wagyu",
+      "category": "ingredient",
+      "name": "和牛",
+      "japanese": "和牛",
+      "aliases": [
+        "和牛肉",
+        "wagyu"
+      ],
+      "summary": "在日本食品语境里，和牛是按牛的品种划分的。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "日本农林水产省列出黑毛、褐毛、日本短角、无角四种和牛及其交杂。菜单想判断产地和切块，还要分别看标注。",
+          "region": "日本食品语境",
+          "sources": [
+            "maff-wagyu-breeds"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yakiniku",
+      "category": "dish",
+      "name": "日式烧肉",
+      "japanese": "焼肉",
+      "aliases": [
+        "烧肉",
+        "燒肉",
+        "焼き肉",
+        "烤肉拼盘",
+        "yakiniku"
+      ],
+      "summary": "日式烧肉菜单常按牛舌、肋腹、腰背肉等部位分开列。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "不同部位可以薄切烤制，也能拼成一盘。点三拼时，具体部位仍按店家原菜单。",
+          "region": "日本食肉语境",
+          "sources": [
+            "maff-wagyu-cuts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beef-tongue",
+      "category": "ingredient",
+      "name": "牛舌",
+      "japanese": "牛タン",
+      "aliases": [
+        "牛タン",
+        "牛タン焼き",
+        "牛たん",
+        "beef tongue",
+        "ox tongue"
+      ],
+      "summary": "牛舌可薄切或厚切烤制，厚薄直接影响咬感。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "日式烧肉菜单可单列牛舌，也会进一步标记舌芯或中段。",
+          "region": "日本食肉语境",
+          "sources": [
+            "okayama-wagyu-cuts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beef-sirloin",
+      "category": "ingredient",
+      "name": "西冷",
+      "japanese": "サーロイン",
+      "aliases": [
+        "沙朗",
+        "牛西冷",
+        "sirloin"
+      ],
+      "summary": "西冷是牛的腰背部位，可作牛排，也能切薄片入锅。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "点菜时可以结合厚切、烧肉片或寿喜烧的标注判断吃法。",
+          "region": "日式西餐及和食",
+          "sources": [
+            "maff-wagyu-cuts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beef-tenderloin",
+      "category": "ingredient",
+      "name": "菲力",
+      "japanese": "ヒレ",
+      "aliases": [
+        "牛菲力",
+        "菲力牛排",
+        "牛里脊",
+        "filet mignon",
+        "tenderloin",
+        "フィレ"
+      ],
+      "summary": "菲力也叫牛里脊，在牛肉分切中是质地细嫩的一块。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "菲力出现在牛排或炸牛排三明治里，菜单所写的里脊是用料部位。",
+          "region": "日式西餐及和食",
+          "sources": [
+            "maff-wagyu-cuts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kanpachi",
+      "category": "fish",
+      "name": "高体鰤",
+      "japanese": "カンパチ",
+      "aliases": [
+        "高體鰤",
+        "勘八",
+        "间八",
+        "間八",
+        "kanpachi"
+      ],
+      "summary": "日本菜单里的カンパチ指高体鰤，拉丁学名是 Seriola dumerili。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "消费者厅列名中，它与ブリ和ヒラマサ分列。菜单只写大的商称时，可以看日文原名进一步辨识。",
+          "region": "日本水产标示",
+          "sources": [
+            "caa-fish-menu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shimaaji",
+      "category": "fish",
+      "name": "缟鲹",
+      "japanese": "シマアジ",
+      "aliases": [
+        "縞鰺",
+        "縞鯵",
+        "縞鲹",
+        "shima aji",
+        "shimaaji"
+      ],
+      "summary": "缟鲹的日文名是シマアジ，也常写作縞鰺。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "日本消费者厅所列学名为 Pseudocaranx dentex。三重水产资料列出刺身、盐烤和酒蒸等吃法。",
+          "region": "日本水产与点菜语境",
+          "sources": [
+            "caa-fish-menu",
+            "mie-shimaaji"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oil-amberjack-name",
+      "category": "term",
+      "name": "油甘鱼（菜单用语）",
+      "japanese": "",
+      "aliases": [
+        "油甘鱼",
+        "油甘魚",
+        "油甘"
+      ],
+      "summary": "油甘鱼是可能因地区而有不同所指的鱼名。看日文名或学名更容易确认。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "香港资料用「油甘鱼」并注明鰤鱼，台湾官方图鉴记载「油甘」也作长鳍鰤的俗称。两种资料的语境各有范围。",
+          "region": "中文水产称呼",
+          "sources": [
+            "hk-amberjack-name",
+            "tw-longfin-amberjack",
+            "caa-fish-menu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "botan-shrimp",
+      "category": "fish",
+      "name": "牡丹虾（菜单用语）",
+      "japanese": "ボタンエビ",
+      "aliases": [
+        "牡丹虾",
+        "牡丹蝦",
+        "ぼたんえび",
+        "botan ebi"
+      ],
+      "summary": "牡丹虾在日本水产市场的用法可能随产地变化。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "北海道图鉴说明，富山虾在市场上也被称作ボタンエビ，另有以ボタンエビ为标准名的近缘种。单看这几个字无法确定到物种。",
+          "region": "日本北海道市场",
+          "sources": [
+            "hokkaido-botan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "matsuba-crab",
+      "category": "fish",
+      "name": "松叶蟹",
+      "japanese": "松葉ガニ",
+      "aliases": [
+        "松葉蟹",
+        "松葉がに",
+        "松叶蟹腿",
+        "matsuba crab"
+      ],
+      "summary": "松叶蟹是日本山阴的雪蟹地方叫法，食用语境中多指较大的硬壳雄蟹。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "鸟取县资料列出同种雪蟹的其他地方叫法，例如脱壳不久的若松叶与雌蟹的亲蟹。",
+          "region": "日本山阴地区",
+          "sources": [
+            "tottori-matsuba"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "binchotan",
+      "category": "term",
+      "name": "备长炭",
+      "japanese": "備長炭",
+      "aliases": [
+        "備長炭",
+        "备长碳",
+        "備長碳",
+        "binchotan"
+      ],
+      "summary": "备长炭是烧烤中使用的白炭；菜单写「备长炭炙」时，炭是加热用的燃料。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "和歌山县资料把纪州备长炭描述为用乌冈栎等制作的硬质白炭，用于烧烤。",
+          "region": "日本和歌山县",
+          "sources": [
+            "wakayama-charcoal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "straw-sear",
+      "category": "technique",
+      "name": "稻草熏烤",
+      "japanese": "藁焼き",
+      "aliases": [
+        "稻草熏",
+        "稻草燻",
+        "稻草炙",
+        "藁焼き",
+        "わら焼き"
+      ],
+      "summary": "用稻草火炙烤食材表面，带出烟香。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "高知县介绍的鲣鱼做法用稻草或茅草火烤鱼块。其他菜名标稻草熏烤时，可先理解为烹调方式。",
+          "region": "日本高知县",
+          "sources": [
+            "kochi-straw"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "momen-tofu",
+      "category": "ingredient",
+      "name": "木绵豆腐",
+      "japanese": "木綿豆腐",
+      "aliases": [
+        "木棉豆腐",
+        "木綿豆腐",
+        "momen tofu"
+      ],
+      "summary": "木绵豆腐成型时压去部分水分，质地通常比绢豆腐结实。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "制作时把凝固豆浆打散，再压入模具重新成形。菜单写「木棉豆腐」时通常是这种豆腐的写法。",
+          "region": "日本豆制品语境",
+          "sources": [
+            "maff-tofu-styles"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tachiuo",
+      "category": "fish",
+      "name": "带鱼",
+      "japanese": "タチウオ",
+      "aliases": [
+        "帶魚",
+        "太刀魚",
+        "太刀鱼",
+        "たちうお",
+        "hairtail"
+      ],
+      "summary": "带鱼在日本菜单上常写作太刀魚或タチウオ。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "和歌山县资料列出盐烤、煮制和刺身等吃法。菜单上的做法决定这次端上来的是哪一种。",
+          "region": "日本和歌山县",
+          "sources": [
+            "wakayama-summer-fish"
           ]
         }
       ]
@@ -44115,6 +44750,294 @@
       ],
       "region": "日本和食语境",
       "verified": "2026-12-03",
+      "kind": "fact"
+    },
+    {
+      "from": "tempura",
+      "to": "anago",
+      "type": "ingredient",
+      "basis": "东京食谱把星鳗列为天妇罗用料。",
+      "sources": [
+        "maff-tempura-tokyo"
+      ],
+      "region": "日本东京",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "tempura",
+      "to": "dashi",
+      "type": "ingredient",
+      "basis": "东京食谱用出汁调配天汁。",
+      "sources": [
+        "maff-tempura-tokyo"
+      ],
+      "region": "日本东京",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "temaki",
+      "to": "nori",
+      "type": "ingredient",
+      "basis": "海苔包住醋饭和馅料。",
+      "sources": [
+        "kikkoman-temaki"
+      ],
+      "region": "日本家庭料理",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "temaki",
+      "to": "maguro",
+      "type": "ingredient",
+      "basis": "食谱示例用金枪鱼作馅。",
+      "sources": [
+        "kikkoman-temaki"
+      ],
+      "region": "日本家庭料理",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "shabu-shabu",
+      "to": "dashi",
+      "type": "ingredient",
+      "basis": "农林水产省例用出汁作锅底。",
+      "sources": [
+        "maff-shabu-sukiyaki"
+      ],
+      "region": "日本和食",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "shabu-shabu",
+      "to": "ponzu",
+      "type": "pairing",
+      "basis": "柑橘醋汁可作为蘸汁。",
+      "sources": [
+        "maff-shabu-sukiyaki"
+      ],
+      "region": "日本和食",
+      "verified": "2026-12-04",
+      "kind": "inference"
+    },
+    {
+      "from": "ochazuke",
+      "to": "dashi",
+      "type": "ingredient",
+      "basis": "焙茶版食谱的浇汁加入日式出汁。",
+      "sources": [
+        "maff-tea-rice"
+      ],
+      "region": "日本食谱例",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "ochazuke",
+      "to": "salmon",
+      "type": "pairing",
+      "basis": "农林水产省食谱列鲑鱼碎为可选配料。",
+      "sources": [
+        "maff-tea-rice"
+      ],
+      "region": "日本食谱例",
+      "verified": "2026-12-04",
+      "kind": "inference"
+    },
+    {
+      "from": "wagyu",
+      "to": "sukiyaki",
+      "type": "dish",
+      "basis": "农林水产省以寿喜烧介绍和牛料理。",
+      "sources": [
+        "maff-shabu-sukiyaki"
+      ],
+      "region": "日本食品语境",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "yakiniku",
+      "to": "wagyu",
+      "type": "ingredient",
+      "basis": "农林水产省资料列出和牛适合薄切烧肉的部位。",
+      "sources": [
+        "maff-wagyu-cuts"
+      ],
+      "region": "日本食肉语境",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "beef-tongue",
+      "to": "yakiniku",
+      "type": "dish",
+      "basis": "冈山县行业资料列网烤为舌的做法。",
+      "sources": [
+        "okayama-wagyu-cuts"
+      ],
+      "region": "日本食肉语境",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "beef-sirloin",
+      "to": "wagyu",
+      "type": "group",
+      "basis": "和牛部位图有西冷的切块位置。",
+      "sources": [
+        "maff-wagyu-cuts"
+      ],
+      "region": "日式西餐及和食",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "beef-sirloin",
+      "to": "sukiyaki",
+      "type": "dish",
+      "basis": "冈山县和牛部位资料列西冷可用于寿喜烧。",
+      "sources": [
+        "okayama-wagyu-cuts"
+      ],
+      "region": "日式西餐及和食",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "beef-tenderloin",
+      "to": "beef-sirloin",
+      "type": "confused",
+      "basis": "部位图上，腰背西冷和内侧的里脊分开标注。",
+      "sources": [
+        "maff-wagyu-cuts"
+      ],
+      "region": "日式西餐及和食",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "kanpachi",
+      "to": "yellowtail",
+      "type": "confused",
+      "basis": "同属不同种，日本消费者厅分别列为カンパチ与ブリ。",
+      "sources": [
+        "caa-fish-menu"
+      ],
+      "region": "日本水产标示",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "shimaaji",
+      "to": "maaji",
+      "type": "confused",
+      "basis": "缟鲹与真鲹的标准鱼名和学名各自独立。",
+      "sources": [
+        "caa-fish-menu"
+      ],
+      "region": "日本水产与点菜语境",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "shimaaji",
+      "to": "sashimi",
+      "type": "dish",
+      "basis": "三重县水产研究所建议缟鲹可做刺身。",
+      "sources": [
+        "mie-shimaaji"
+      ],
+      "region": "日本水产与点菜语境",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "oil-amberjack-name",
+      "to": "yellowtail",
+      "type": "confused",
+      "basis": "鰤类在不同地区有不同商称。",
+      "sources": [
+        "hk-amberjack-name"
+      ],
+      "region": "中文水产称呼",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "oil-amberjack-name",
+      "to": "kanpachi",
+      "type": "confused",
+      "basis": "菜单若另印カンパチ，可按日本标准名称读作高体鰤。",
+      "sources": [
+        "caa-fish-menu"
+      ],
+      "region": "中文水产称呼",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "botan-shrimp",
+      "to": "ebi",
+      "type": "group",
+      "basis": "北海道图鉴把两种近缘虾的市场名与标准名并列说明。",
+      "sources": [
+        "hokkaido-botan"
+      ],
+      "region": "日本北海道市场",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "binchotan",
+      "to": "aburi",
+      "type": "pairing",
+      "basis": "炙烧可按菜单明示的燃料和实际做法理解。",
+      "sources": [
+        "wakayama-charcoal"
+      ],
+      "region": "日本和歌山县",
+      "verified": "2026-12-04",
+      "kind": "inference"
+    },
+    {
+      "from": "straw-sear",
+      "to": "sashimi",
+      "type": "pairing",
+      "basis": "高知鲣鱼做法以切片端上桌。",
+      "sources": [
+        "kochi-straw"
+      ],
+      "region": "日本高知县",
+      "verified": "2026-12-04",
+      "kind": "inference"
+    },
+    {
+      "from": "momen-tofu",
+      "to": "tofu",
+      "type": "group",
+      "basis": "传统食品图鉴将木绵与绢豆腐列作豆腐的不同成型方式。",
+      "sources": [
+        "maff-tofu-styles"
+      ],
+      "region": "日本豆制品语境",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "tachiuo",
+      "to": "sashimi",
+      "type": "dish",
+      "basis": "和歌山县带鱼资料列有刺身吃法。",
+      "sources": [
+        "wakayama-summer-fish"
+      ],
+      "region": "日本和歌山县",
+      "verified": "2026-12-04",
       "kind": "fact"
     }
   ]

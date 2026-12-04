@@ -230,6 +230,23 @@ try {
     assert.equal(searchEntries('海胆','')[0].id,'sea-urchin');
     assert.equal(searchEntries('うに','')[0].id,'sea-urchin');
   });
+  await test('menu names link the named ingredients and cooking terms', () => {
+    const examples = [
+      ['备长碳炙松叶蟹腿', ['binchotan','aburi','matsuba-crab']],
+      ['牡丹蝦天麩羅', ['botan-shrimp','tempura']],
+      ['縞鰺お造り', ['shimaaji','sashimi']],
+      ['牛舌和牛烧肉拼盘', ['beef-tongue','wagyu','yakiniku']],
+      ['蟹肉茶泡饭', ['ochazuke']],
+      ['木棉豆腐涮涮锅', ['momen-tofu','shabu-shabu']],
+    ];
+    for(const [label,ids] of examples){
+      assert.deepEqual(findConcepts(label).flatMap(concept=>concept.candidateIds),ids,label);
+    }
+    assert.deepEqual(findConcepts('油甘鱼')[0].candidateIds,['oil-amberjack-name']);
+    const [section]=parseDocument(textLines('刺身套餐 268 元\n赤贝刺身')).sections;
+    assert.equal(section.kind,'set');
+    assert.equal(section.price.amount,268);
+  });
   await test('encyclopedia entries point to useful introductions and traceable sources', () => {
     const filler = /^日语菜单可见|^日本农林水产省(?:的乡土料理目录)?收录了|^日本.+?的地方料理案例/u;
     for (const entry of entries) {

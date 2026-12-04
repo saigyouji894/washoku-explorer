@@ -195,3 +195,8 @@ PaddleOCR 官方资料 [PP-OCRv6](https://www.paddleocr.ai/latest/en/version3.x/
 - 在本机 Edge 同图比较了 PP-OCRv5 mobile、PP-OCRv6 small 及共用 v5 检测器的组合，核对原图、灰度增强和标价列局部。旧路径把点单圈、栏目标题及页脚宣传卷入结果。用稳定的列位置和逐行双向匹配解决归属，再用放大图读菜名。
 - 发布的辅助识别模型为 [PP-OCRv6 small ONNX 识别器](https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec_onnx)，Apache 2.0，归档为 21,319,680 字节，SHA-256 为 `d267ab077a44a0eedb1ea8f8c542d263f211de8e9d7a029bf9fcfff7e5a88fb1`。桌面 GLM-OCR 用作同图转录对照，也存在把日文片假名和计价单位看错的情况。
 - 用新制作的横向截图风格和有轻微倾斜的日文菜单测试位置配对，沿用旧版固定印刷、仿手写和促销海报作回归。真实照片、逐字标注及完整结果只留在本机。
+
+## 2026-12-04 从餐桌菜单的缺项补百科
+
+- 先补普遍适用的料理和做法，例如天妇罗、刺身、手卷、涮涮锅、茶泡饭和稻草熏烤。 [日本农林水产省天妇罗](https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/34_6_tokyo.html) · [日本农林水产省和食技法](https://www.maff.go.jp/j/yusyutu_kokusai/washoku-world-challenge/learning_04.html)
+- 将油甘鱼和牡丹虾作为需要区分语境的菜单用语。缟鲹按日本的标准鱼名独立入库，和真鲹分别显示。 [日本消费者厅鱼名指南](https://www.caa.go.jp/policies/policy/food_labeling/food_labeling_act/assets/food_labeling_cms201_260401_28.pdf#page=7) · [北海道水产图鉴](https://www.pref.hokkaido.lg.jp/sr/gid/fis076.html)

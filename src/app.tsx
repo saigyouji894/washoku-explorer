@@ -58,7 +58,10 @@ function Searchbar({mode,value,busy,onMode,onInput,onPhoto,onSubmit,compact}: {
           event.preventDefault();onSubmit(pasted);
         }
       }}/>
-    {menu && !hasText ? <button type="button" className="search-action" onClick={()=>file.current?.click()}>
+    {menu && !hasText ? <button type="button" className="search-action" onClick={()=>{
+      void import('./ocr').then(({preparePhotoRecognition})=>preparePhotoRecognition()).catch(()=>{});
+      file.current?.click();
+    }}>
       <span className="camera-glyph" aria-hidden="true"/><span>{busy?'换图':'选图'}</span>
     </button> : <button type="submit" className="search-action" disabled={!hasText}>
       {!menu && <span className="search-glyph" aria-hidden="true"/>}<span>{menu?'整理':'搜索'}</span>
@@ -226,7 +229,12 @@ export function App() {
       const bitmap=await createImageBitmap(image);bitmap.close();readable=true;
       if(!latest())return;
       const {recognizePhoto}=await import('./ocr');
-      const result=await recognizePhoto(image,latest,kind=>{if(latest())setStatus(kind==='table'?'正在细读菜名及右侧标价…':kind==='vertical'?'正在校正倾斜并读取竖排菜名…':'正在细读海报的小字和版面…');});
+      const progress = {
+        table:'正在细读菜名及右侧标价…',
+        vertical:'正在校正倾斜并读取竖排菜名…',
+        poster:'正在细读海报的小字和版面…',
+      };
+      const result=await recognizePhoto(image,latest,kind=>{if(latest())setStatus(progress[kind]);});
       if(!latest())return;
       const document=parseDocument(result.lines,{image,sourceText:result.text,handwritten:result.kind==='photo'});
       select(document);

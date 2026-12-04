@@ -111,7 +111,9 @@ export function parseDocument(lines: SourceLine[], options: Parameters<typeof ne
     const quotedPrice = findPrice(clean);
     const withoutPrice = quotedPrice ? trimName(clean.slice(0,quotedPrice.start) + clean.slice(quotedPrice.end)) : clean;
     const packageLabel = setTitle.test(withoutPrice) || /^(?:午间|午市|晚间|晚市|ランチ|ディナー|主厨菜单|厨师发办)$/u.test(withoutPrice);
-    if (setHeading || packageLabel && (!findConcepts(withoutPrice).length || /^(?:午间|晚间|主厨|おまかせ|omakase)/iu.test(withoutPrice))) {
+    const pricedPackage = quotedPrice && /(?:套餐|コース|御献立)$/u.test(withoutPrice);
+    if (setHeading || packageLabel && (pricedPackage || !findConcepts(withoutPrice).length ||
+      /^(?:午间|晚间|主厨|おまかせ|omakase)/iu.test(withoutPrice))) {
       section = makeSection('set', withoutPrice || '套餐', quotedPrice?.price ?? null);
       if (offerPrice) section.offerPrice = offerPrice;
       menu.sections.push(section);

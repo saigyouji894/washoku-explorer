@@ -1,7 +1,7 @@
 import { entryById, findConcepts, fishAlias, type Entry } from './catalog';
 
 export type OpenKnowledge = (query: string, id?: string) => void;
-const priority = { technique:0, fish:1, ingredient:2, term:3, dish:4, origin:5 };
+const priority = { technique:0, fish:1, ingredient:2, dish:3, term:4, origin:5 };
 const firstSentence = (text: string) => text.split(/[。！？]/u)[0] + '。';
 
 export function dishConcepts(name: string) {
@@ -27,7 +27,7 @@ export function guideFor(name: string) {
 
 export function DishGuide({ name, onKnowledge }: { name:string; onKnowledge:OpenKnowledge }) {
   const concepts = dishConcepts(name);
-  if (!concepts.length) return <p className="muted">百科还没有收录这道菜的名称。</p>;
+  if (!concepts.length) return <p className="muted">暂未查到这道菜名里的食材或做法。</p>;
   const seen = new Set<string>();
   return <div className="dish-guide">
     {concepts.map(concept => <div key={concept.term}>

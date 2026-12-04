@@ -22,13 +22,18 @@ function loadEngine(profile:'standard'|'detail'='standard'): Promise<BrowserOcr>
       textDetectionModelAsset:{url:asset('det.tar')},
       textRecognitionModelName:detailed?'PP-OCRv6_small_rec':'PP-OCRv5_mobile_rec',
       textRecognitionModelAsset:{url:asset(detailed?'v6-rec.tar':'rec.tar')},
-      ortOptions:{backend:'wasm',numThreads:1,wasmPaths:asset('ort/')},
+      ortOptions:{backend:'wasm',numThreads:1},
     })).catch(error => { delete engines[profile]; throw error; });
   }
   return engines[profile];
 }
 
+export function preparePhotoRecognition() {
+  return loadEngine().then(()=>undefined);
+}
+
 async function measure(file: Blob | HTMLCanvasElement) {
+  if ('getContext' in file) return {width:file.width,height:file.height};
   const bitmap = await createImageBitmap(file);
   try { return {width:bitmap.width,height:bitmap.height}; }
   finally { bitmap.close(); }
@@ -61,8 +66,8 @@ export async function cropPhoto(file:Blob,region:Region,mode:CropMode='original'
   }
 }
 
-async function predict(model: BrowserOcr, file: File | HTMLCanvasElement, max: number, source: Region = {x:0,y:0,width:1,height:1}): Promise<TextBlock[]> {
-  const {width,height} = await measure(file);
+async function predict(model: BrowserOcr, file: File | HTMLCanvasElement, max: number, source: Region = {x:0,y:0,width:1,height:1}, size?: {width:number;height:number}): Promise<TextBlock[]> {
+  const {width,height} = size ?? await measure(file);
   const [result] = await model.predict(file,{textDetLimitSideLen:max,textDetLimitType:'max',textDetMaxSideLimit:max});
   return (result?.items ?? []).flatMap(item => {
     const xs = item.poly.map(point => point[0]);
@@ -139,12 +144,12 @@ const photoResult = (lines:SourceLine[], kind:'photo'|'poster'|'deal'|'vertical'
 
 export const recognizePhoto = (file: File, shouldContinue: () => boolean = () => true, onDetail?: (kind:'table'|'poster'|'vertical') => void) => serialize(async () => {
   if (!shouldContinue()) return photoResult([], 'photo');
-  const model = await loadEngine();
-  const detected = await predict(model,file,960);
+  const [model,size] = await Promise.all([loadEngine(),measure(file)]);
+  if (!shouldContinue()) return photoResult([], 'photo');
+  const detected = await predict(model,file,960,whole,size);
   const deal = dealMenuLines(detected);
   const first = menuTextBlocks(detected);
   if (deal) return photoResult(deal, 'deal');
-  const size = await measure(file);
   const frame = findVerticalFrame(first,size);
   if (frame && shouldContinue()) {
     onDetail?.('vertical');
