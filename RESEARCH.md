@@ -200,3 +200,9 @@ PaddleOCR 官方资料 [PP-OCRv6](https://www.paddleocr.ai/latest/en/version3.x/
 
 - 先补普遍适用的料理和做法，例如天妇罗、刺身、手卷、涮涮锅、茶泡饭和稻草熏烤。 [日本农林水产省天妇罗](https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/34_6_tokyo.html) · [日本农林水产省和食技法](https://www.maff.go.jp/j/yusyutu_kokusai/washoku-world-challenge/learning_04.html)
 - 将油甘鱼和牡丹虾作为需要区分语境的菜单用语。缟鲹按日本的标准鱼名独立入库，和真鲹分别显示。 [日本消费者厅鱼名指南](https://www.caa.go.jp/policies/policy/food_labeling/food_labeling_act/assets/food_labeling_cms201_260401_28.pdf#page=7) · [北海道水产图鉴](https://www.pref.hokkaido.lg.jp/sr/gid/fis076.html)
+
+## 2026-12-04 六张菜单的专项来源核对
+
+- 海报技法逐词核对。角煮和芝麻渍各自有食谱及用法，分别可从「角煮猪五花」和「芝麻渍肥嫩真鲹」展开。地方食谱里的鱼和调味比例只用于说明对应版本。 [农林水产省角煮食谱](https://www.maff.go.jp/j/seisan/kakou/mezamasi/recipe/recipe115.html) · [农林水产省千叶芝麻渍](https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/seguro_iwashi_no_gomazuke_chiba.html)
+- 单独核查南方蓝鳍、部位名「大腩」和市场叫法「金吉鱼」。讲解保留菜单用语和正式鱼名的区别。无法从原图和资料可靠对应的简写与商家用语暂不分配物种。 [日本水产厅金枪鱼分类](https://www.jfa.maff.go.jp/j/tuna/attach/pdf/index-47.pdf#page=3) · [北海道水产图鉴喜知次](https://www.pref.hokkaido.lg.jp/sr/gid/fis029.html)
+- 其他菜单的醋冻与高汤啫喱分别说明各自基底。鹅肝条目保留国内菜单用语与 foie gras 的禽种范围。饮品风味名只用于理解菜单写法。 [味滋康柑橘醋冻](https://www.mizkan.co.jp/prouse/recipe/resipe_detail/?MenuID=43) · [味之素高汤啫喱](https://park.ajinomoto.co.jp/recipe/card/003326/) · [法国经济部鹅肝及鸭肝制品](https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/le-foie-gras-acheter-un-produit-de-qualite)

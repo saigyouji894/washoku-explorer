@@ -35,6 +35,7 @@ export function findConcepts(text: string): Concept[] {
   for (const [term, ids] of vocabulary) {
     if (term.length < 2 && normalized !== term && !fishAlias.has(term) && term !== '炙') continue;
     for (let start = normalized.indexOf(term); start !== -1; start = normalized.indexOf(term, start + term.length)) {
+      if (term === '大腩' && /(?:[牛豬猪]肉?|牛腩)$/u.test(normalized.slice(0,start))) continue;
       if (occupied.subarray(start, start + term.length).some(Boolean)) continue;
       if (fishAlias.has(term) && matches.some(match =>
         match.candidateIds.some(id => (names.get(term) ?? []).includes(id)))) continue;

@@ -1,4 +1,5 @@
 import { findConcepts } from './catalog';
+import { repairMenuOcr } from './proofreading';
 import { findPeriods, mergeRegions, readDishLine, sourceNoise, stripPeriods, type Region, type SourceLine } from './menuDocument';
 import { findPrice, parseAmount } from './money';
 
@@ -138,7 +139,7 @@ function visibleNames(names: TextBlock[]) {
 }
 
 function separateVerticalCurrency(block: TextBlock): TextBlock[] {
-  const text=block.text.normalize('NFKC').trim();
+  const text=repairMenuOcr(block.text.normalize('NFKC').trim());
   const normalized={...block,text};
   if (!vertical(block.region) || !/^.{3,}[元円]$/u.test(text) || findPrice(text)) return [normalized];
   const box=block.region, tail=box.height/text.length;

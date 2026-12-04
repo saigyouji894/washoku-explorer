@@ -28,7 +28,11 @@ export function applySuggestion(text: string, suggestion: Suggestion) {
 }
 
 export function repairMenuOcr(text: string) {
-  return text.replace(/^[枪抢]就鱼$/u, '枪鱿鱼').replace(/^鼯[鱼魚](?=$|\s|[（(])/u, '鯃鱼');
+  return text
+    .replace(/^[枪抢]就鱼$/u, '枪鱿鱼')
+    .replace(/^鼯[鱼魚](?=$|\s|[（(])/u, '鯃鱼')
+    .replace(/黄尾师鱼(?=$|[双刺握寿\s])/gu, '黄尾鰤鱼')
+    .replace(/(芝麻[渍漬]肥嫩)真修/gu, '$1真鲹');
 }
 
 export function repairBilingualOcr(text:string) {

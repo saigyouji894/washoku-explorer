@@ -247,6 +247,22 @@ try {
     assert.equal(section.kind,'set');
     assert.equal(section.price.amount,268);
   });
+  await test('poster dish names expose both the cooking method and the specific ingredients', () => {
+    const examples = [
+      ['角煮猪五花', ['kakuni','pork-belly']],
+      ['日式软煮章鱼', ['yawarakani','tako']],
+      ['南方蓝鳍金枪鱼大腩', ['southern-bluefin','otoro']],
+      ['爆盛糟渍红虾', ['zao-marinade','red-shrimp-menu']],
+      ['芝麻渍肥嫩真鲹', ['gomazuke','maaji']],
+      ['白玉团子红豆甜汤', ['shiratama-dango','azuki-dessert-soup']],
+    ];
+    for (const [dish,ids] of examples)
+      assert.deepEqual(findConcepts(dish).flatMap(concept=>concept.candidateIds),ids,dish);
+    assert(!findConcepts('牛大腩').some(concept=>concept.candidateIds.includes('otoro')));
+    const items = posterLines([box('芝麻渍肥嫩真修',.16,.18,.28,.04),box('黄尾师鱼双味',.55,.35,.22,.045)]);
+    assert.deepEqual(items.map(item=>item.text),['芝麻渍肥嫩真鲹','黄尾鰤鱼双味']);
+    assert.deepEqual(findConcepts('金吉鱼')[0].candidateIds,['kichiji']);
+  });
   await test('encyclopedia entries point to useful introductions and traceable sources', () => {
     const filler = /^日语菜单可见|^日本农林水产省(?:的乡土料理目录)?收录了|^日本.+?的地方料理案例/u;
     for (const entry of entries) {

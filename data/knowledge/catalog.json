@@ -6258,6 +6258,375 @@
       "verified": "2026-12-04",
       "region": "日本和歌山县",
       "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "maff-pork-kakuni",
+      "name": "日本农林水产省《豚の角煮》",
+      "url": "https://www.maff.go.jp/j/seisan/kakou/mezamasi/recipe/recipe115.html",
+      "locator": "四角切肉、配料及炖煮步骤",
+      "verified": "2026-12-04",
+      "region": "日本食谱例",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "maff-rafute-okinawa",
+      "name": "日本农林水产省《ラフテー》",
+      "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/47_6_okinawa.html",
+      "locator": "主要食材及冲绳做法",
+      "verified": "2026-12-04",
+      "region": "日本冲绳",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "kikkoman-soft-tako",
+      "name": "龟甲万家庭食谱《たこのやわらか煮》",
+      "url": "https://www.kikkoman.co.jp/homecook/search/recipe/00055172/",
+      "locator": "刺身用章鱼及慢火煮的食谱",
+      "verified": "2026-12-04",
+      "region": "日本家庭料理",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "maff-oyama-lees",
+      "name": "日本农林水产省《大山の粕漬》",
+      "url": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/oyamano_kasuzuke.html",
+      "locator": "酒粕腌制做法",
+      "verified": "2026-12-04",
+      "region": "日本传统食品",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "kikkoman-shiruko",
+      "name": "龟甲万家庭食谱《おしるこ》",
+      "url": "https://www.kikkoman.co.jp/homecook/search/recipe/00002674/",
+      "locator": "红豆原料、煮制与搭配",
+      "verified": "2026-12-04",
+      "region": "日本家庭点心",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "maff-azuki-sweets",
+      "name": "日本农林水产省《红豆馅与日式甜食》",
+      "url": "https://www.maff.go.jp/j/pr/aff/2501/wasweets04.html",
+      "locator": "红豆甜品的品类及配料",
+      "verified": "2026-12-04",
+      "region": "日本和果子",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "jfa-bluefin-menu",
+      "name": "日本水产厅金枪鱼资源图解",
+      "url": "https://www.jfa.maff.go.jp/j/tuna/attach/pdf/index-47.pdf#page=3",
+      "locator": "PDF 第 3 页，南方蓝鳍及太平洋蓝鳍并列",
+      "verified": "2026-12-04",
+      "region": "日本水产称呼",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "hokkaido-kichiji",
+      "name": "北海道水产林务部《キチジ》",
+      "url": "https://www.pref.hokkaido.lg.jp/sr/gid/fis029.html",
+      "locator": "名称、外形及食用说明",
+      "verified": "2026-12-04",
+      "region": "日本北海道",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "kichiji-smy-label",
+      "name": "海产经销商三木裕《喜知次》",
+      "url": "https://www.smy.com.tw/ja/products/kichiji",
+      "locator": "产品页的「金吉魚」对照写法",
+      "verified": "2026-12-04",
+      "region": "单一海产经销商",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "tw-yellowtail-specimen",
+      "name": "台湾海洋生物博物馆典藏《黃尾鰤》",
+      "url": "https://helloocean.nmmba.gov.tw/nmmba_front/SpecimenDetail.aspx?id=65249",
+      "locator": "中文名和学名对应",
+      "verified": "2026-12-04",
+      "region": "台湾水产称呼",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "jfa-shrimp-names",
+      "name": "日本水产厅《水产物名称及学名对照资料》",
+      "url": "https://www.jfa.maff.go.jp/j/kakou/hyouzi/pdf/shiryou1-5.pdf#page=8",
+      "locator": "第 8 页，虾类名称表列阿根廷红虾",
+      "verified": "2026-12-04",
+      "region": "日本水产称呼",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "hokkaido-amaebi",
+      "name": "北海道水产林务部《ホッコクアカエビ》",
+      "url": "https://www.pref.hokkaido.lg.jp/sr/gid/fis075.html",
+      "locator": "甜虾的地方名和食用方式",
+      "verified": "2026-12-04",
+      "region": "日本北海道",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "china-cas-sawara",
+      "name": "中国科学院上海有机化学研究所《马鲛鱼鳃》",
+      "url": "https://www.sioc.cas.cn/kxcb/kxtp/tryw/202003/t20200317_5516565.html",
+      "locator": "马鲛及鲅鱼对应称呼",
+      "verified": "2026-12-04",
+      "region": "中国沿海鱼名",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "jfa-sawara-species",
+      "name": "日本水产厅《サワラ》",
+      "url": "https://www.jfa.maff.go.jp/j/gyoko_gyozyo/g_thema/houkokusho/attach/pdf/H19houkokusho-21.pdf#page=94",
+      "locator": "PDF 第 94 页，标准和名及学名",
+      "verified": "2026-12-04",
+      "region": "日本水产称呼",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "dfo-geoduck",
+      "name": "加拿大渔业及海洋部《Geoduck clam》",
+      "url": "https://www.dfo-mpo.gc.ca/species-especes/profiles-profils/geoduck-clam-panope-pac-eng.html",
+      "locator": "种名与渔业介绍",
+      "verified": "2026-12-04",
+      "region": "加拿大太平洋沿岸",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "codex-caviar",
+      "name": "食品法典委员会《鲟鱼鱼子酱标准》",
+      "url": "https://www.fao.org/fao-who-codexalimentarius/sh-proxy/pl/?lnk=1&url=https%253A%252F%252Fworkspace.fao.org%252Fsites%252Fcodex%252FStandards%252FCXS%2B291-2010%252FCXS_291e.pdf#page=3",
+      "locator": "第 3 页，定义与产品描述",
+      "verified": "2026-12-04",
+      "region": "食品法典标准",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "tw-fourfinger",
+      "name": "台湾农业部《四指馬鮁》",
+      "url": "https://kmweb.moa.gov.tw/theme_data.php?id=543&theme=fisheasy",
+      "locator": "品名及俗称",
+      "verified": "2026-12-04",
+      "region": "台湾水产称呼",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "fao-atlantic-salmon",
+      "name": "联合国粮农组织《Salmo salar》",
+      "url": "https://www.fao.org/fishery/docs/DOCUMENT/aquaculture/CulturedSpecies/file/en/en_atlanticsalmon.htm",
+      "locator": "物种身份、英语名及特征",
+      "verified": "2026-12-04",
+      "region": "水产物种资料",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "maff-matcha-tea",
+      "name": "日本农林水产省《绿茶的种类》",
+      "url": "https://www.maff.go.jp/j/heya/sodan/1404/01.html",
+      "locator": "抹茶、碾茶与各类日本茶",
+      "verified": "2026-12-04",
+      "region": "日本茶",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "maff-tea-kinds",
+      "name": "日本农林水产省《茶的种类和香味》",
+      "url": "https://www.maff.go.jp/j/pr/aff/2204/spe1_03.html",
+      "locator": "绿茶、乌龙茶和红茶的制作分类",
+      "verified": "2026-12-04",
+      "region": "茶类资料",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "nta-sake-definition",
+      "name": "日本国税厅《清酒与日本酒》",
+      "url": "https://www.nta.go.jp/taxes/sake/hyoji/chiri/pdf/0020006-141.pdf#page=1",
+      "locator": "清酒定义及日本酒标示",
+      "verified": "2026-12-04",
+      "region": "日本酒类语境",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "jmi-chateaubriand",
+      "name": "日本食肉消费综合中心《シャトーブリアン》",
+      "url": "https://www.jmi.or.jp/info/word/sa/sa_050.html",
+      "locator": "用语解释及牛里脊部位",
+      "verified": "2026-12-04",
+      "region": "日本食肉行业",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "kikkoman-caramel-pudding",
+      "name": "龟甲万家庭食谱《濃厚キャラメルプリン》",
+      "url": "https://www.kikkoman.co.jp/homecook/search/recipe/00051910/",
+      "locator": "蛋奶布丁与焦糖做法",
+      "verified": "2026-12-04",
+      "region": "日本家庭点心",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "tsuji-japanese-s",
+      "name": "辻调理师专门学校《日本料理基本术语·さ行》",
+      "url": "https://www.tsuji.ac.jp/hp/motto/kihon/japan/yogo_s.htm",
+      "locator": "鱼类霜降等用语",
+      "verified": "2026-12-04",
+      "region": "日本料理教学",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "jhs-shiizakana",
+      "name": "日本酒店学校《强肴》",
+      "url": "https://www.jhs.ac.jp/guide/glossary/1929.php",
+      "locator": "会席术语",
+      "verified": "2026-12-04",
+      "region": "日本餐饮服务教学",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "shanghai-zao",
+      "name": "商务部老字号数字博物馆《老大同》",
+      "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/669001fe0d49418da3cebc8757f8bc06",
+      "locator": "上海香糟与卤味的品牌历史",
+      "verified": "2026-12-04",
+      "region": "上海糟味用法实例",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "maff-shiratama-flour",
+      "name": "日本农林水产省东海农政局《米粉的种类与用途》",
+      "url": "https://www.maff.go.jp/tokai/seisan/shinko/komeko/type.html",
+      "locator": "糯米粉、白玉粉及与白玉团子关联",
+      "verified": "2026-12-04",
+      "region": "日本米粉点心",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "hashiyasume-dictionary",
+      "name": "《精選版 日本国語大辞典》箸休",
+      "url": "https://kotobank.jp/word/%E7%AE%B8%E4%BC%91-2074296",
+      "locator": "箸休定义",
+      "verified": "2026-12-04",
+      "region": "日本饮食术语",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "sawanotsuru-shuko",
+      "name": "泽之鹤《酒の肴》",
+      "url": "https://www.sawanotsuru.co.jp/site/nihonshu-columm/knowledge/appetizers/",
+      "locator": "酒肴含义及菜例",
+      "verified": "2026-12-04",
+      "region": "日本酒文化",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "ningbo-lobster-name",
+      "name": "宁波市海曙区《宁波地产小青龙上市》",
+      "url": "https://www.haishu.gov.cn/art/2024/9/9/art_1229831133_59030504.html",
+      "locator": "中文养殖水产品称呼",
+      "verified": "2026-12-04",
+      "region": "中国宁波市场实例",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "yunfu-lobster-name",
+      "name": "云浮市云城区《淡水小青龙养殖》",
+      "url": "https://www.yfyunchengqu.gov.cn/yfycat/gkmlpt/content/1/1932/post_1932117.html",
+      "locator": "淡水小青龙养殖叫法",
+      "verified": "2026-12-04",
+      "region": "中国云浮养殖市场实例",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "hyoki-yolk-vinegar",
+      "name": "瓢嘻日本料理《和食的调味汁 黄身酢》",
+      "url": "https://hyoki.jp/blog_ginza/%E5%92%8C%E9%A3%9F%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%E3%80%81%E9%BB%84%E8%BA%AB%E9%85%A2/",
+      "locator": "黄身酢含义与使用",
+      "verified": "2026-12-04",
+      "region": "日本餐厅调理例",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "kimura-ramune",
+      "name": "木村饮料《元祖ビー玉ラムネ》",
+      "url": "https://www.kimura-drink.net/products/ramune/ganso_ramune/",
+      "locator": "玻璃珠封口与商品写法",
+      "verified": "2026-12-04",
+      "region": "日本饮料品牌示例",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "aomori-green-apple",
+      "name": "青森县苹果对策协议会《苹果品种》",
+      "url": "https://www.aomori-ringo.or.jp/variety/",
+      "locator": "王林与其他苹果品种的果皮和风味",
+      "verified": "2026-12-04",
+      "region": "日本青森县品种示例",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "maff-fig-kanroni",
+      "name": "日本农林水产省《无花果甘露煮》",
+      "url": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/itizikuno_kanroni.html",
+      "locator": "食材特点与食用方式",
+      "verified": "2026-12-04",
+      "region": "日本宫城县传统食图鉴",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "france-foie-gras-definition",
+      "name": "法国经济部《选购鹅肝与鸭肝制品》",
+      "url": "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/le-foie-gras-acheter-un-produit-de-qualite",
+      "locator": "制品定义、原料与常见呈现",
+      "verified": "2026-12-04",
+      "region": "法国食品名称；中文日料菜单",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "ajinomoto-consomme-gelee",
+      "name": "味之素《清汤啫喱双色汤》",
+      "url": "https://park.ajinomoto.co.jp/recipe/card/003326/",
+      "locator": "清汤加凝固剂并冷藏的例子",
+      "verified": "2026-12-04",
+      "region": "现代日式餐饮的西式技法",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "mizkan-ponzu-gelee",
+      "name": "味滋康《柑橘醋冻搭酥炸鱼》",
+      "url": "https://www.mizkan.co.jp/prouse/recipe/resipe_detail/?MenuID=43",
+      "locator": "柑橘醋汁加明胶冷却实例",
+      "verified": "2026-12-04",
+      "region": "日本调味厂商食谱",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "koga-beef-tartare",
+      "name": "Chez Ino 古贺纯二《牛肉塔塔》",
+      "url": "https://chefpartners.jp/archives/8626",
+      "locator": "法式牛肉塔塔的切制和调味",
+      "verified": "2026-12-04",
+      "region": "在日法餐厨师料理示例",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "noaa-lobster-groups",
+      "name": "美国 NOAA Fisheries《龙虾知识》",
+      "url": "https://www.fisheries.noaa.gov/national/outreach-and-education/fun-facts-about-luscious-lobsters",
+      "locator": "螯龙虾和刺龙虾的特征",
+      "verified": "2026-12-04",
+      "region": "海产分类和菜单用语",
+      "reuse": "链接、自有摘要与结构化事实"
+    },
+    {
+      "id": "jss-sake-pairing",
+      "name": "日本酒造组合中央会《清酒配餐》",
+      "url": "https://japansake.or.jp/sake/en/basic/sake-food-pairing/",
+      "locator": "佐餐清酒及搭配因素",
+      "verified": "2026-12-04",
+      "region": "日本酒行业配餐资料",
+      "reuse": "链接、自有摘要与结构化事实"
     }
   ],
   "entries": [
@@ -6842,7 +7211,8 @@
       "aliases": [
         "たこ",
         "蛸",
-        "八爪鱼"
+        "八爪鱼",
+        "八爪魚"
       ],
       "summary": "菜单上的「たこ」是章鱼，可以做章鱼烧，也能煮过做握寿司。",
       "statements": [
@@ -6874,7 +7244,8 @@
       "aliases": [
         "帆立",
         "帆立貝",
-        "ホタテ貝"
+        "ホタテ貝",
+        "帆立贝"
       ],
       "summary": "「帆立」就是扇贝，刺身与握寿司常用中间一整块厚贝柱。",
       "statements": [
@@ -6934,7 +7305,9 @@
       "japanese": "イカ",
       "aliases": [
         "いか",
-        "烏賊"
+        "烏賊",
+        "枪鱿鱼",
+        "槍魷魚"
       ],
       "summary": "鱿鱼在寿司菜单写「いか」。可以切片握寿司，也可把煮过的鱿鱼筒用来装醋饭。",
       "statements": [
@@ -6997,7 +7370,8 @@
         "炙烤",
         "あぶり",
         "炙",
-        "炙り焼き"
+        "炙り焼き",
+        "火炙"
       ],
       "summary": "炙烧通常给表面加一层烤过的风味，菜名里的「炙り」说明鱼料经过这道处理。",
       "statements": [
@@ -7225,7 +7599,9 @@
       "aliases": [
         "日式拉面",
         "拉麵",
-        "らーめん"
+        "らーめん",
+        "海鲜拉面",
+        "海鮮拉麵"
       ],
       "summary": "日式拉面由面、汤和配料组成。想先知道一碗偏什么味道，可以看菜单写味噌、酱油还是盐味。",
       "statements": [
@@ -7241,6 +7617,14 @@
           "kind": "fact",
           "text": "北海道的札幌常以味噌拉面为代表，旭川常见酱油味，函馆以盐味清汤著称。",
           "region": "日本北海道",
+          "sources": [
+            "ramen"
+          ]
+        },
+        {
+          "kind": "inference",
+          "text": "海鲜拉面里有海鲜风味或配料。点菜时还可以看用的是盐味、酱油或其他汤底，以及具体有哪些海鲜。",
+          "region": "中文日料菜单",
           "sources": [
             "ramen"
           ]
@@ -7345,7 +7729,9 @@
         "マグロ赤身",
         "金枪鱼赤身",
         "鮪赤身",
-        "まぐろ赤身"
+        "まぐろ赤身",
+        "蓝鳍赤身",
+        "藍鰭赤身"
       ],
       "summary": "金枪鱼赤身是脂肪较少的红肉，鱼味直接，蓝鳍的赤身还常带一点清爽的酸味。",
       "statements": [
@@ -7426,7 +7812,11 @@
         "大脂",
         "おおとろ",
         "金枪鱼大腹",
-        "マグロ大トロ"
+        "マグロ大トロ",
+        "大腩",
+        "大トロ",
+        "藍鰭大脂",
+        "蓝鳍大脂"
       ],
       "summary": "大腹取靠近鱼头的肥厚腹肉，通常是三者里脂肪最足、吃起来最丰润的一种。",
       "statements": [
@@ -7448,6 +7838,14 @@
             "maff-tuna-types",
             "tuna-cut-lipids",
             "maff-bluefin-tasting"
+          ]
+        },
+        {
+          "kind": "inference",
+          "text": "寿司菜单中的「大腩」多可按金枪鱼的肥腹肉理解。鱼种、切块和脂肪量还是以菜单标示及实际部位为准。",
+          "region": "中文寿司菜单用语",
+          "sources": [
+            "jfa-tuna-cuts"
           ]
         }
       ]
@@ -7782,8 +8180,7 @@
       "japanese": "料理酒",
       "aliases": [
         "料理酒",
-        "清酒",
-        "日本酒"
+        "料酒"
       ],
       "summary": "「鲑鱼味噌铁板烤」的北海道做法中，烹调用清酒与味噌、卷心菜同用。",
       "statements": [
@@ -9015,7 +9412,6 @@
       "japanese": "豚肉",
       "aliases": [
         "豚肉",
-        "豚バラ肉",
         "豚肩ロース",
         "豚ロース",
         "豚ひき肉"
@@ -9747,7 +10143,9 @@
         "サケ",
         "秋鮭",
         "塩鮭",
-        "しろさけ"
+        "しろさけ",
+        "三文鱼",
+        "三文魚"
       ],
       "summary": "日文菜单上的「鮭」常读作「さけ」。北海道的白鲑常拿来盐烤、煮锅，也用鱼卵做筋子或鲑鱼卵。",
       "statements": [
@@ -13349,7 +13747,11 @@
         "豚三枚肉",
         "豚バラ",
         "豚ばら肉",
-        "豚ばら"
+        "豚ばら",
+        "猪五花",
+        "豬五花",
+        "五花肉",
+        "豚バラ肉"
       ],
       "summary": "「御好烧」的广岛县做法中，猪五花肉与低筋面粉、卷心菜同用。",
       "statements": [
@@ -13586,9 +13988,13 @@
         "鰆",
         "鰆鱼",
         "鰆魚",
-        "sawara"
+        "sawara",
+        "鲅鱼",
+        "鮁魚",
+        "蓝点马鲛",
+        "藍點馬鮫"
       ],
-      "summary": "「冈山祭典散寿司」的岡山県做法中，马鲛鱼（菜名）与大米、鱿鱼同用。",
+      "summary": "鲅鱼是马鲛类的常见中文叫法，日料菜单常见鰆。可用于刺身、烧烤或煮制。",
       "statements": [
         {
           "kind": "fact",
@@ -13596,6 +14002,15 @@
           "region": "日本岡山県",
           "sources": [
             "maff-41_1_okayama"
+          ]
+        },
+        {
+          "kind": "fact",
+          "text": "中国沿海资料也用鲅鱼称呼马鲛；日本水产厅以 Scomberomorus niphonius 对应标准名サワラ。中文的笼统称呼要结合学名及产地理解。",
+          "region": "中日水产名称",
+          "sources": [
+            "china-cas-sawara",
+            "jfa-sawara-species"
           ]
         }
       ]
@@ -13884,8 +14299,10 @@
       "aliases": [
         "ズワイガニ",
         "ずわいがに",
-        "松葉ガニ",
-        "越前ガニ"
+        "越前ガニ",
+        "雪蟹",
+        "雪蟹腿",
+        "雪蟹腳"
       ],
       "summary": "兵库县的「ゆで松葉ガニ」会用到雪蟹（菜名）。",
       "statements": [
@@ -22163,6 +22580,936 @@
           "sources": [
             "wakayama-summer-fish"
           ]
+        }
+      ]
+    },
+    {
+      "id": "kakuni",
+      "category": "technique",
+      "name": "角煮",
+      "japanese": "角煮",
+      "aliases": [
+        "豚の角煮",
+        "かくに",
+        "kakuni"
+      ],
+      "summary": "把食材切成较大的方块再慢慢炖煮。猪五花角煮通常有明显的瘦肉和脂肪层。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "日本农林水产省的猪肉示例用酱油、酒等调味。冲绳拉夫帖也是以厚块猪肉慢煮的地方例子，调味随食谱变化。",
+          "region": "日本料理",
+          "sources": [
+            "maff-pork-kakuni",
+            "maff-rafute-okinawa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yawarakani",
+      "category": "technique",
+      "name": "软煮",
+      "japanese": "やわらか煮",
+      "aliases": [
+        "柔煮",
+        "柔らか煮",
+        "やわらか煮",
+        "軟煮"
+      ],
+      "summary": "软煮强调煮好后的柔软口感。章鱼软煮可让原本较有韧性的肉更容易咬开。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "龟甲万的章鱼例用酒、酱油等小火煮制。不同食材的调味、时长和熟度要看具体做法。",
+          "region": "日本家庭料理",
+          "sources": [
+            "kikkoman-soft-tako"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gomazuke",
+      "category": "technique",
+      "name": "芝麻渍",
+      "japanese": "ごま漬け",
+      "aliases": [
+        "ごま漬",
+        "胡麻漬け",
+        "芝麻漬",
+        "胡麻渍"
+      ],
+      "summary": "芝麻渍表示腌渍或调味时用了芝麻，吃的时候可以留意芝麻香和腌汁底味。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "千叶的沙丁鱼实例用到芝麻与醋。菜单写芝麻渍时，具体有没有醋、酱油和糖，应看这道菜的配方。",
+          "region": "日本地方料理与菜单用语",
+          "sources": [
+            "maff-seguro_iwashi_no_gomazuke_chiba"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zao-marinade",
+      "category": "technique",
+      "name": "糟渍",
+      "japanese": "",
+      "aliases": [
+        "糟漬",
+        "糟卤渍",
+        "糟浸"
+      ],
+      "summary": "糟渍表示用与酒糟有关的调味料处理食材，成品可能带有发酵香。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "江南的糟卤与日本的酒粕渍都属于可对照的做法。看到菜单只写「糟渍」，可以向店家了解用的是糟卤、酒粕还是调制酱汁。",
+          "region": "中日调味语境",
+          "sources": [
+            "shanghai-zao",
+            "maff-oyama-lees"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shiratama-dango",
+      "category": "dish",
+      "name": "白玉团子",
+      "japanese": "白玉だんご",
+      "aliases": [
+        "白玉団子",
+        "白玉丸子",
+        "しらたまだんご",
+        "白玉汤圆"
+      ],
+      "summary": "白玉团子用白玉粉等糯米粉搓成，吃起来软糯有弹性。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "白玉团子常作为甜品配料，可搭红豆或豆馅。菜单同时列红豆甜汤时，白玉通常指汤里的糯米团。",
+          "region": "日本甜品",
+          "sources": [
+            "maff-shiratama-flour",
+            "maff-azuki-sweets"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "azuki-dessert-soup",
+      "category": "dish",
+      "name": "红豆甜汤",
+      "japanese": "おしるこ",
+      "aliases": [
+        "日式红豆汤",
+        "红豆汤",
+        "お汁粉",
+        "汁粉",
+        "ぜんざい",
+        "善哉"
+      ],
+      "summary": "红豆煮软后加糖，装碗可配年糕或白玉团子。汤里的豆粒和稠度因做法而异。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "日本菜单会见到おしるこ和ぜんざい，两种叫法与豆粒、汤汁多少的对应各地并不完全一样。",
+          "region": "日本甜品",
+          "sources": [
+            "kikkoman-shiruko",
+            "maff-azuki_zouni_tottori",
+            "maff-azuki-sweets"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "southern-bluefin",
+      "category": "fish",
+      "name": "南方蓝鳍金枪鱼",
+      "japanese": "ミナミマグロ",
+      "aliases": [
+        "南方藍鰭金槍魚",
+        "南方蓝鳍",
+        "印度金枪鱼",
+        "インドマグロ",
+        "southern bluefin tuna"
+      ],
+      "summary": "南方蓝鳍金枪鱼是日本菜单里的ミナミマグロ，也叫インドマグロ。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "日本水产厅资料把南方蓝鳍和クロマグロ分别列为两类。菜单同时写「大腩」时，前者是鱼种，后者说的是部位。",
+          "region": "日本水产及点菜语境",
+          "sources": [
+            "jfa-bluefin-menu",
+            "jfa-tuna-cuts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kichiji",
+      "category": "fish",
+      "name": "喜知次",
+      "japanese": "キチジ",
+      "aliases": [
+        "金吉鱼",
+        "金吉魚",
+        "キンキ",
+        "きんき",
+        "メンメ"
+      ],
+      "summary": "北海道图鉴中的喜知次是红色深海鱼，有些中文海产商用「金吉鱼」称呼。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "在北海道一带可见キンキ和メンメ等叫法。看到「金吉鱼」可以结合鱼名标注确认，金目鲷在日文菜单里通常写キンメダイ。",
+          "region": "日本北海道与中文商称实例",
+          "sources": [
+            "hokkaido-kichiji",
+            "kichiji-smy-label"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yellowtail-menu-name",
+      "category": "term",
+      "name": "黄尾鰤鱼（菜单用语）",
+      "japanese": "",
+      "aliases": [
+        "黄尾鰤鱼",
+        "黃尾鰤魚",
+        "黄尾鰤",
+        "黃尾鰤"
+      ],
+      "summary": "黄尾鰤鱼是中文菜单里可能遇到的称呼，想确定鱼种可以看日文名或学名。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "台湾海生馆以「黄尾鰤」标一例 Seriola lalandi。日本消费者厅对ブリ、ヒラマサ和カンパチ分别列名。",
+          "region": "中文水产与日本水产标示",
+          "sources": [
+            "tw-yellowtail-specimen",
+            "caa-fish-menu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "red-shrimp-menu",
+      "category": "term",
+      "name": "红虾（菜单用语）",
+      "japanese": "",
+      "aliases": [
+        "红虾",
+        "紅蝦",
+        "紅虾",
+        "赤虾"
+      ],
+      "summary": "红虾是中文菜单可能使用的简略称呼，鱼虾产地、具体物种和熟度还要看配料标注。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "北海道北国赤虾的地方名可写アカエビ。日本水产名称资料另列アルゼンチンアカエビ。看到「红虾」时可以继续查完整名称。",
+          "region": "日料水产与中文菜单用语",
+          "sources": [
+            "jfa-shrimp-names",
+            "hokkaido-amaebi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amaebi",
+      "category": "fish",
+      "name": "甜虾",
+      "japanese": "甘エビ",
+      "aliases": [
+        "甜蝦",
+        "甘海老",
+        "甘えび",
+        "アマエビ",
+        "amaebi"
+      ],
+      "summary": "日本寿司里的甘エビ常见用料是北国赤虾，生食口感偏柔软，有鲜甜味。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "北海道图鉴介绍北国赤虾可做刺身、寿司料或天妇罗，当地还有南蛮虾的叫法。",
+          "region": "日本北海道水产",
+          "sources": [
+            "hokkaido-amaebi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "caviar",
+      "category": "ingredient",
+      "name": "鱼子酱",
+      "japanese": "キャビア",
+      "aliases": [
+        "魚子醬",
+        "鲟鱼子酱",
+        "キャビア",
+        "caviar"
+      ],
+      "summary": "标准意义上的鲟鱼子酱是盐加工的鲟鱼卵。借用类似称呼的鱼卵制品还有其他类别。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "餐厅只写「鱼子酱」时，鱼种以另有标注的信息为准。寿司上的鲑鱼卵也有自己独立的名称イクラ。",
+          "region": "食品标准与中文点菜",
+          "sources": [
+            "codex-caviar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engawa",
+      "category": "term",
+      "name": "鱼裙边",
+      "japanese": "エンガワ",
+      "aliases": [
+        "裙边",
+        "裙邊",
+        "鱼鳍边",
+        "魚鰭邊",
+        "えんがわ",
+        "縁側",
+        "engawa"
+      ],
+      "summary": "寿司上的鱼裙边是比目鱼类鳍根附近的一小条肉，常有较紧的口感和脂香。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "日本寿司行业资料同时提到ヒラメ和カレイ可以取鳍根肉。菜单只写「裙边」时，鱼种按店家的具体标注。",
+          "region": "日本寿司行业",
+          "sources": [
+            "sushi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geoduck",
+      "category": "fish",
+      "name": "象拔蚌",
+      "japanese": "",
+      "aliases": [
+        "象拔貝",
+        "象拔贝",
+        "geoduck",
+        "太平洋潜泥蛤"
+      ],
+      "summary": "象拔蚌的名字与伸出贝壳的长水管有关，菜单常把这一部位切片。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "加拿大太平洋沿岸渔业资料所列的太平洋象拔蚌是 Panopea generosa。菜单写「涮涮锅」时，还同时说明了加热方式。",
+          "region": "水产与点菜语境",
+          "sources": [
+            "dfo-geoduck"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fourfinger-threadfin",
+      "category": "fish",
+      "name": "四指马鲅",
+      "japanese": "",
+      "aliases": [
+        "四指馬鮁",
+        "午仔鱼",
+        "午仔魚",
+        "午鱼",
+        "四指马鲅鱼"
+      ],
+      "summary": "四指马鲅是部分中文水产资料中称作午仔鱼的一种鱼。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "台湾农业部图鉴以 Eleutheronema tetradactylum 对照四指马鲅及相关俗称；菜单还可能在鱼名后写上火炙或用炭。",
+          "region": "中文水产名称",
+          "sources": [
+            "tw-fourfinger"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "atlantic-salmon",
+      "category": "fish",
+      "name": "大西洋鲑",
+      "japanese": "タイセイヨウサケ",
+      "aliases": [
+        "大西洋鮭",
+        "アトランティックサーモン",
+        "atlantic salmon"
+      ],
+      "summary": "大西洋鲑是学名 Salmo salar 的一种鲑鱼，属于菜单上「三文鱼」可能使用的鱼种之一。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "联合国粮农组织以 Atlantic salmon 对应这个学名。某道菜如果写了完整名，可以与只写鲑鱼或三文鱼的菜单区别着读。",
+          "region": "国际水产名称",
+          "sources": [
+            "fao-atlantic-salmon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "miso-soup",
+      "category": "dish",
+      "name": "味噌汤",
+      "japanese": "味噌汁",
+      "aliases": [
+        "みそ汁",
+        "味噌湯",
+        "日式味增汤",
+        "味增汤",
+        "miso soup"
+      ],
+      "summary": "味噌汤以出汁和味噌作汤底，常搭豆腐、海带芽或其他当季用料。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "日本和食资料把味噌汤列在汁物里。菜名只写味噌汤时，具体配料可以随店家调整。",
+          "region": "日本家常料理",
+          "sources": [
+            "basic-meal",
+            "basic-dashi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "matcha-powder",
+      "category": "ingredient",
+      "name": "抹茶",
+      "japanese": "抹茶",
+      "aliases": [
+        "まっちゃ",
+        "matcha",
+        "抹茶粉"
+      ],
+      "summary": "抹茶由碾茶研磨成粉，能直接进入饮品或甜点配方。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "日本农林水产省的绿茶分类区分碾茶、抹茶和煎茶。点抹茶甜品时，甜度和茶味浓淡由配方决定。",
+          "region": "日本茶与甜品",
+          "sources": [
+            "maff-matcha-tea"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oolong-tea",
+      "category": "ingredient",
+      "name": "乌龙茶",
+      "japanese": "ウーロン茶",
+      "aliases": [
+        "烏龍茶",
+        "乌龙",
+        "烏龍",
+        "ウーロン",
+        "oolong tea"
+      ],
+      "summary": "乌龙茶是介于绿茶与红茶加工方法之间的半发酵茶。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "日本农林水产省的茶种资料按加工过程区分绿茶、乌龙茶和红茶。餐厅的冲泡浓度与饮料品牌各有配方。",
+          "region": "茶类饮品",
+          "sources": [
+            "maff-tea-kinds"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "black-tea",
+      "category": "ingredient",
+      "name": "红茶",
+      "japanese": "紅茶",
+      "aliases": [
+        "紅茶",
+        "black tea",
+        "柠檬红茶",
+        "檸檬紅茶"
+      ],
+      "summary": "红茶在加工中有较充分的氧化阶段，颜色和香味与绿茶、乌龙茶不同。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "菜单写柠檬红茶时，红茶是底茶，柠檬是风味来源。是否加了果汁、糖或香料，以具体饮品说明为准。",
+          "region": "茶类饮品",
+          "sources": [
+            "maff-tea-kinds"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sake-drink",
+      "category": "term",
+      "name": "清酒",
+      "japanese": "清酒",
+      "aliases": [
+        "日本酒",
+        "せいしゅ",
+        "nihonshu"
+      ],
+      "summary": "日料菜单酒水区的清酒是饮用酒，在日本有以米和米麴为主要原料的定义。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "日本税务资料还区分普通的清酒名称和可标作「日本酒」的语境。在料理用料栏看见清酒，也可以理解为米香型酒调味，需结合栏目。",
+          "region": "日本酒款与点菜",
+          "sources": [
+            "nta-sake-definition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chateaubriand",
+      "category": "ingredient",
+      "name": "夏多布里昂",
+      "japanese": "シャトーブリアン",
+      "aliases": [
+        "夏多布里安",
+        "夏多布里昂牛排",
+        "夏多布里安牛排",
+        "chateaubriand"
+      ],
+      "summary": "夏多布里昂通常指牛菲力中央较粗厚的一段，菜名可以用这个词标部位。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "日本食肉业资料把它放在牛里脊的中央。菜单可把同一部位做成牛排、盖饭或炸牛肉夹饼。",
+          "region": "日式西餐与肉类部位",
+          "sources": [
+            "jmi-chateaubriand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "caramel-milk-pudding",
+      "category": "dish",
+      "name": "焦糖牛奶布丁",
+      "japanese": "カラメルプリン",
+      "aliases": [
+        "焦糖布丁",
+        "カラメルプリン",
+        "caramel pudding"
+      ],
+      "summary": "蛋奶液凝固成嫩滑的布丁，配上有焦香的糖浆。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "龟甲万的一种例子用鸡蛋和牛奶，糖先加热做焦糖。特定店的牛奶种类、甜度和是否使用其他凝固剂要看配方。",
+          "region": "日本家庭点心",
+          "sources": [
+            "kikkoman-caramel-pudding"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sakizuke",
+      "category": "term",
+      "name": "先付",
+      "japanese": "先付け",
+      "aliases": [
+        "先付け",
+        "先付菜",
+        "さきづけ"
+      ],
+      "summary": "先付通常是套餐较早端上的小菜，用来开始这顿饭。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "会席或店家的套餐会用先付作栏目名。栏目里具体有哪些用料、是否有几道小品，以菜单为准。",
+          "region": "日本套餐用语",
+          "sources": [
+            "tsuji-japanese-s"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shiizakana",
+      "category": "term",
+      "name": "强肴",
+      "japanese": "強肴",
+      "aliases": [
+        "強肴",
+        "しいざかな"
+      ],
+      "summary": "强肴是会席里的栏目名称，可以指主菜之外再安排的一道料理。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "餐饮用语资料把强肴放在酒席菜序中理解。看现代套餐时，可把它看作该餐厅标出的这一段菜序。",
+          "region": "日本会席语境",
+          "sources": [
+            "jhs-shiizakana"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hashiyasume",
+      "category": "term",
+      "name": "箸休",
+      "japanese": "箸休め",
+      "aliases": [
+        "箸休め",
+        "はしやすめ"
+      ],
+      "summary": "箸休是正味之间的小菜或过渡，常让口腔在下一道前换一种味道。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "传统献立里可见一些轻巧的配菜。现代菜单也可能把小碗汤或清口菜放在这一栏。",
+          "region": "日本套餐用语",
+          "sources": [
+            "hashiyasume-dictionary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shimofuri",
+      "category": "technique",
+      "name": "霜烫",
+      "japanese": "霜降り",
+      "aliases": [
+        "霜烫",
+        "霜燙",
+        "鱼肉霜降",
+        "霜降り"
+      ],
+      "summary": "鱼贝的霜烫通常是让表面短时受热，内部熟度还要看食材和做法。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "日本料理的霜降り可用热水处理鱼的外层。某家菜单写「霜烫」时，可以按表面处理方式理解。",
+          "region": "鱼贝调理语境",
+          "sources": [
+            "tsuji-japanese-s"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "donburi",
+      "category": "dish",
+      "name": "盖饭",
+      "japanese": "丼物",
+      "aliases": [
+        "丼饭",
+        "丼飯",
+        "どんぶり",
+        "日式盖饭",
+        "donburi"
+      ],
+      "summary": "日式盖饭把食材放在一碗饭上，饭和上面的主料一起吃。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "豚丼是烤猪肉盖在饭上的实例，亲子丼用鸡肉和鸡蛋。菜单写盖饭还能继续看上面放的是哪种肉、鱼或蔬菜。",
+          "region": "日本米饭料理",
+          "sources": [
+            "maff-butadon_hokkaido"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shuko",
+      "category": "term",
+      "name": "酒肴",
+      "japanese": "酒肴",
+      "aliases": [
+        "酒の肴",
+        "しゅこう",
+        "下酒菜"
+      ],
+      "summary": "酒肴一般是配酒吃的小菜；在套餐里也可用作一组菜的栏目名。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "日本酒厂的资料列了多种酒肴，具体能是海鲜、腌物或其他小菜。栏目名并不说明每道菜所用了酒。",
+          "region": "日本配酒与菜单栏",
+          "sources": [
+            "sawanotsuru-shuko"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "small-lobster-name",
+      "category": "term",
+      "name": "小青龙（菜单用语）",
+      "japanese": "",
+      "aliases": [
+        "小青龙",
+        "小青龍"
+      ],
+      "summary": "小青龙是中文水产市场上可见的称呼，实际用料要看菜单的产地或鱼虾名称。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "宁波和云浮公开的产地介绍都有「小青龙」的叫法，云浮例子明确是淡水养殖。想确认是哪种，可以向店家问具体虾种。",
+          "region": "中国水产市场称呼",
+          "sources": [
+            "ningbo-lobster-name",
+            "yunfu-lobster-name"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kimi-zu",
+      "category": "ingredient",
+      "name": "蛋黄醋",
+      "japanese": "黄身酢",
+      "aliases": [
+        "黄身酢",
+        "黄身醋",
+        "きみず",
+        "蛋黄醋汁"
+      ],
+      "summary": "用蛋黄与醋调成较稠的酱汁，适合搭海鲜或蔬菜。酸味里带一点蛋黄的厚度。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "黄身酢由蛋黄和醋调配。菜名里「海老黄身酢」的海老是虾，黄身酢说明虾搭配的调味汁。",
+          "sources": [
+            "hyoki-yolk-vinegar"
+          ],
+          "region": "日本餐厅调理例"
+        }
+      ]
+    },
+    {
+      "id": "ramune",
+      "category": "term",
+      "name": "波子汽水",
+      "japanese": "ラムネ",
+      "aliases": [
+        "彈珠汽水",
+        "弹珠汽水",
+        "波子汽水",
+        "ramune"
+      ],
+      "summary": "日本的ラムネ常用玻璃弹珠封口，中文菜单也叫波子汽水或弹珠汽水。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "木村饮料的经典实例用瓶口玻璃珠。点餐看到这个名字，具体口味仍可看菜单的品名和配料。",
+          "sources": [
+            "kimura-ramune"
+          ],
+          "region": "日本饮料品牌示例"
+        }
+      ]
+    },
+    {
+      "id": "green-apple",
+      "category": "ingredient",
+      "name": "青苹果",
+      "japanese": "青りんご",
+      "aliases": [
+        "青蘋果",
+        "青リンゴ",
+        "green apple"
+      ],
+      "summary": "青苹果是以外观称呼的一类苹果。饮品写「青苹果风味」时，可以理解为苹果香和清爽的酸甜方向。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "果皮偏绿的苹果也有甜味明显的品种。青森苹果资料中的王林就是绿色带黄、香气突出而酸味较弱的一例。菜单的风味名无法确定品种或是否用鲜果。",
+          "sources": [
+            "aomori-green-apple"
+          ],
+          "region": "日本青森县品种示例"
+        }
+      ]
+    },
+    {
+      "id": "fig",
+      "category": "ingredient",
+      "name": "无花果",
+      "japanese": "いちじく",
+      "aliases": [
+        "無花果",
+        "イチジク",
+        "fig"
+      ],
+      "summary": "成熟无花果柔软而甜，籽粒细密。日料菜单既可能鲜切入菜，也可能用糖水煮成甘露煮。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "农林水产省记录的宫城甘露煮会用较硬的果实带皮久煮。菜单上只写无花果时，可从菜名判断是鲜果、甜煮果实还是果酱。",
+          "sources": [
+            "maff-fig-kanroni"
+          ],
+          "region": "日本宫城县传统食图鉴"
+        }
+      ]
+    },
+    {
+      "id": "foie-gras",
+      "category": "ingredient",
+      "name": "鹅肝（菜单用语）",
+      "japanese": "フォアグラ",
+      "aliases": [
+        "鹅肝",
+        "鵝肝",
+        "肥肝",
+        "foie gras",
+        "フォワグラ"
+      ],
+      "summary": "中日菜单的「鹅肝／フォアグラ」往往指口感浓厚的肥肝类食材。法语 foie gras 可以由鹅或鸭制成。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "「红酒鹅肝」一类菜名主要交代风味。见到フォアグラ或 foie gras 时，若在意具体是鹅还是鸭，要看是否另标禽种。",
+          "sources": [
+            "france-foie-gras-definition"
+          ],
+          "region": "法国食品名称；中文日料菜单"
+        }
+      ]
+    },
+    {
+      "id": "consomme-gelee",
+      "category": "technique",
+      "name": "高汤啫喱",
+      "japanese": "コンソメジュレ",
+      "aliases": [
+        "高汤嗜喱",
+        "高汤冻",
+        "コンソメのジュレ",
+        "consommé jelly",
+        "consomme jelly"
+      ],
+      "summary": "把有鲜味的高汤做成轻柔的咸味冻，通常冷食。放在鲍鱼或海胆旁时，作用像一小口可用勺舀取的汤汁。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "有的配方用明胶让清汤凝固，再将质地调至半流动。具体汤底随餐厅而异。菜单附有 consommé 时，通常采用西式清汤的语境。",
+          "sources": [
+            "ajinomoto-consomme-gelee"
+          ],
+          "region": "现代日式餐饮的西式技法"
+        }
+      ]
+    },
+    {
+      "id": "vinegar-gelee",
+      "category": "technique",
+      "name": "醋冻",
+      "japanese": "酢のジュレ",
+      "aliases": [
+        "醋啫喱",
+        "柚子醋冻",
+        "ポン酢ジュレ",
+        "ぽん酢ジュレ"
+      ],
+      "summary": "把含醋的调味汁做成小块或柔软的冻，常用在凉菜、海鲜上，入口后带出酸味。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "日本食谱有用柑橘醋汁加明胶制成的版本。菜单写「佐醋冻」时，醋冻属于伴汁，风味和凝固材料取决于配方。",
+          "sources": [
+            "mizkan-ponzu-gelee"
+          ],
+          "region": "日本调味厂商食谱"
+        }
+      ]
+    },
+    {
+      "id": "tartare",
+      "category": "dish",
+      "name": "塔塔",
+      "japanese": "タルタルステーキ",
+      "aliases": [
+        "牛肉塔塔",
+        "和牛塔塔",
+        "牛肉鞑靼",
+        "tartare",
+        "steak tartare"
+      ],
+      "summary": "将牛肉切碎后调味、冷食的一类法式料理。现代日料套餐也会借用这种呈现方式。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "牛肉塔塔通常以生牛肉为基底。个别厨师会在切制前略炙肉块表面；日本菜名中的「タルタルソース」则是调味酱。",
+          "sources": [
+            "koga-beef-tartare"
+          ],
+          "region": "在日法餐厨师料理示例"
+        }
+      ]
+    },
+    {
+      "id": "lobster-menu",
+      "category": "seafood",
+      "name": "龙虾",
+      "japanese": "ロブスター",
+      "aliases": [
+        "龍蝦",
+        "lobster"
+      ],
+      "summary": "「龙虾」在菜单里可指带大螯的螯龙虾，也可指用长触须辨认的刺龙虾。只写「龙虾出汁」通常是在交代汤底的鲜味来源。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "美国龙虾是常见的有螯实例。伊势海老等刺龙虾属于另一类。菜单没有具体产地或物种时，可以按烹调方式理解，也可以问餐厅是哪个品种。",
+          "sources": [
+            "noaa-lobster-groups"
+          ],
+          "region": "海产分类和菜单用语"
+        }
+      ]
+    },
+    {
+      "id": "drink-pairing",
+      "category": "term",
+      "name": "佐餐酒",
+      "japanese": "ペアリング",
+      "aliases": [
+        "餐酒搭配",
+        "佐餐酒配对",
+        "酒水搭配",
+        "ドリンクペアリング",
+        "wine pairing",
+        "sake pairing"
+      ],
+      "summary": "为一道菜或一套菜选配的酒。菜单写「另加」时，酒单属于额外选择，常见安排是随不同道菜分杯上。",
+      "statements": [
+        {
+          "kind": "fact",
+          "text": "清酒搭配可以利用酒与食物的香气、浓淡和温度。套餐也可能混搭起泡酒、清酒或果酒，具体酒款与杯数按菜单。",
+          "sources": [
+            "jss-sake-pairing"
+          ],
+          "region": "日本酒行业配餐资料"
         }
       ]
     }
@@ -45037,6 +46384,367 @@
         "wakayama-summer-fish"
       ],
       "region": "日本和歌山县",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "kakuni",
+      "to": "pork-belly",
+      "type": "ingredient",
+      "basis": "猪五花是猪肉角煮的典型用料。",
+      "sources": [
+        "maff-pork-kakuni"
+      ],
+      "region": "日本料理",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "yawarakani",
+      "to": "tako",
+      "type": "ingredient",
+      "basis": "食谱示例用章鱼。",
+      "sources": [
+        "kikkoman-soft-tako"
+      ],
+      "region": "日本家庭料理",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "gomazuke",
+      "to": "sesame-sardine",
+      "type": "dish",
+      "basis": "千叶酢与芝麻处理沙丁鱼是一种地方做法。",
+      "sources": [
+        "maff-seguro_iwashi_no_gomazuke_chiba"
+      ],
+      "region": "日本地方料理与菜单用语",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "gomazuke",
+      "to": "sesame",
+      "type": "ingredient",
+      "basis": "地方食谱使用芝麻。",
+      "sources": [
+        "maff-seguro_iwashi_no_gomazuke_chiba"
+      ],
+      "region": "日本地方料理与菜单用语",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "zao-marinade",
+      "to": "kasuzuke",
+      "type": "confused",
+      "basis": "日式酒粕渍以清酒酒粕腌制，与糟卤的使用方式有别。",
+      "sources": [
+        "maff-oyama-lees"
+      ],
+      "region": "中日调味语境",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "zao-marinade",
+      "to": "sake-kasu",
+      "type": "group",
+      "basis": "日式酒粕渍的材料包括酒粕。",
+      "sources": [
+        "maff-oyama-lees"
+      ],
+      "region": "中日调味语境",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "shiratama-dango",
+      "to": "shiratamako",
+      "type": "ingredient",
+      "basis": "白玉粉是相应团子的主要材料。",
+      "sources": [
+        "maff-shiratama-flour"
+      ],
+      "region": "日本甜品",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "azuki-dessert-soup",
+      "to": "shiratama-dango",
+      "type": "pairing",
+      "basis": "白玉团子可以作为日式红豆甜品配料。",
+      "sources": [
+        "maff-azuki-sweets"
+      ],
+      "region": "日本甜品",
+      "verified": "2026-12-04",
+      "kind": "inference"
+    },
+    {
+      "from": "southern-bluefin",
+      "to": "maguro",
+      "type": "group",
+      "basis": "水产厅将南方蓝鳍列为金枪鱼的一种。",
+      "sources": [
+        "jfa-bluefin-menu"
+      ],
+      "region": "日本水产及点菜语境",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "southern-bluefin",
+      "to": "otoro",
+      "type": "pairing",
+      "basis": "鱼种和大腹是菜单上两个独立信息。",
+      "sources": [
+        "jfa-tuna-cuts"
+      ],
+      "region": "日本水产及点菜语境",
+      "verified": "2026-12-04",
+      "kind": "inference"
+    },
+    {
+      "from": "yellowtail-menu-name",
+      "to": "yellowtail",
+      "type": "confused",
+      "basis": "日本标准名ブリ对应另一种鰤，中文同类名称可能混用。",
+      "sources": [
+        "caa-fish-menu"
+      ],
+      "region": "中文水产与日本水产标示",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "yellowtail-menu-name",
+      "to": "kanpachi",
+      "type": "confused",
+      "basis": "日本标准名カンパチ是高体鰤，和上述黄尾鰤标本的种类分列。",
+      "sources": [
+        "caa-fish-menu"
+      ],
+      "region": "中文水产与日本水产标示",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "red-shrimp-menu",
+      "to": "amaebi",
+      "type": "confused",
+      "basis": "北海道图鉴也把一种甜虾称作アカエビ。",
+      "sources": [
+        "hokkaido-amaebi"
+      ],
+      "region": "日料水产与中文菜单用语",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "amaebi",
+      "to": "sashimi",
+      "type": "dish",
+      "basis": "北海道图鉴列出刺身吃法。",
+      "sources": [
+        "hokkaido-amaebi"
+      ],
+      "region": "日本北海道水产",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "amaebi",
+      "to": "tempura",
+      "type": "dish",
+      "basis": "图鉴也列天妇罗用途。",
+      "sources": [
+        "hokkaido-amaebi"
+      ],
+      "region": "日本北海道水产",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "engawa",
+      "to": "sashimi",
+      "type": "dish",
+      "basis": "寿司行业资料列鱼裙边可作刺身。",
+      "sources": [
+        "sushi"
+      ],
+      "region": "日本寿司行业",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "atlantic-salmon",
+      "to": "salmon",
+      "type": "group",
+      "basis": "Salmo salar 属于鲑鱼类称呼覆盖的物种。",
+      "sources": [
+        "fao-atlantic-salmon"
+      ],
+      "region": "国际水产名称",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "miso-soup",
+      "to": "dashi",
+      "type": "ingredient",
+      "basis": "日式出汁是味噌汤的汤底之一。",
+      "sources": [
+        "basic-meal"
+      ],
+      "region": "日本家常料理",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "miso-soup",
+      "to": "miso",
+      "type": "ingredient",
+      "basis": "味噌用来调出咸鲜味。",
+      "sources": [
+        "basic-meal"
+      ],
+      "region": "日本家常料理",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "sake-drink",
+      "to": "sake-cooking",
+      "type": "confused",
+      "basis": "清酒既可以作饮用酒，也可以出现在烹调配料栏。",
+      "sources": [
+        "nta-sake-definition"
+      ],
+      "region": "日本酒款与点菜",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "chateaubriand",
+      "to": "beef-tenderloin",
+      "type": "group",
+      "basis": "夏多布里昂来自牛里脊的中段。",
+      "sources": [
+        "jmi-chateaubriand"
+      ],
+      "region": "日式西餐与肉类部位",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "shimofuri",
+      "to": "sashimi",
+      "type": "pairing",
+      "basis": "餐厅可以在切片鱼贝菜上注明表面的处理方法。",
+      "sources": [
+        "tsuji-japanese-s"
+      ],
+      "region": "鱼贝调理语境",
+      "verified": "2026-12-04",
+      "kind": "inference"
+    },
+    {
+      "from": "donburi",
+      "to": "butadon",
+      "type": "group",
+      "basis": "北海道的豚丼是以猪肉盖饭为主的地方实例。",
+      "sources": [
+        "maff-butadon_hokkaido"
+      ],
+      "region": "日本米饭料理",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "shuko",
+      "to": "sakizuke",
+      "type": "group",
+      "basis": "先付可用作最早上桌的少量佐酒小菜。",
+      "sources": [
+        "tsuji-japanese-s"
+      ],
+      "region": "日本配酒与菜单栏",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "kimi-zu",
+      "to": "egg-yolk",
+      "type": "ingredient",
+      "basis": "蛋黄是黄身酢的基础原料。",
+      "sources": [
+        "hyoki-yolk-vinegar"
+      ],
+      "region": "日本餐厅调理例",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "matsuba-crab",
+      "to": "zuwaigani",
+      "type": "group",
+      "basis": "鸟取县将松叶蟹称呼用于雪蟹，食用语境里常指较大的雄蟹。",
+      "sources": [
+        "tottori-matsuba"
+      ],
+      "region": "日本山阴地区",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "caviar",
+      "to": "ikura",
+      "type": "confused",
+      "basis": "鲟鱼卵制的鱼子酱与加工鲑鱼卵是不同类型。",
+      "sources": [
+        "codex-caviar"
+      ],
+      "region": "食品标准与日料语境",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "kichiji",
+      "to": "kinmedai",
+      "type": "confused",
+      "basis": "两种红色鱼在日料中的名称不同，喜知次写キチジ，金目鲷写キンメダイ。",
+      "sources": [
+        "hokkaido-kichiji",
+        "caa-fish-menu"
+      ],
+      "region": "日本水产命名",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "vinegar-gelee",
+      "to": "ponzu",
+      "type": "ingredient",
+      "basis": "有以柑橘醋汁作为醋冻基底的版本。",
+      "sources": [
+        "mizkan-ponzu-gelee"
+      ],
+      "region": "日本调味厂商食谱",
+      "verified": "2026-12-04",
+      "kind": "fact"
+    },
+    {
+      "from": "drink-pairing",
+      "to": "sake-drink",
+      "type": "pairing",
+      "basis": "清酒是一类常见的日料佐餐选择。",
+      "sources": [
+        "jss-sake-pairing"
+      ],
+      "region": "日本酒行业配餐资料",
       "verified": "2026-12-04",
       "kind": "fact"
     }
