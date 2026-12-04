@@ -62,7 +62,10 @@ export function PhotoDialog({image,region,sections,onClose,onAdd}:Props) {
       const {recognizeRegion} = await import('./ocr');
       const lines = await recognizeRegion(image,selection);
       if (!mounted.current) return;
-      const found = lines.flatMap(line => readDishLine(line.text,'',line.region ?? selection) ?? []);
+      const found = lines.flatMap(line=>{
+        const dish = readDishLine(line.text,'',line.region ?? selection);
+        return dish ? [{...dish,portion:line.portion}] : [];
+      });
       setPreview(found);
       setMessage(found.length ? '' : '这个区域没读到菜名，可以调整框选范围。');
     } catch {

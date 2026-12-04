@@ -4,7 +4,7 @@ import type { MenuRecord } from './menus';
 import { applySuggestion, suggestProofreading } from './proofreading';
 
 export type Region = { x: number; y: number; width: number; height: number };
-export type SourceLine = { text: string; region?: Region; portion?: string; offerPrice?: MenuPrice };
+export type SourceLine = { text: string; region?: Region; portion?: string; offerPrice?: MenuPrice; setHeading?: true };
 export type Dish = { id: string; name: string; group: string; price: MenuPrice | null; period?: string; condition?: string; region?: Region; portion?: string };
 export type Section = { id: string; kind: 'set' | 'items' | 'extras'; title: string; price: MenuPrice | null; offerPrice?: MenuPrice | null; dishes: Dish[] };
 export type MenuDocument = {
@@ -75,7 +75,7 @@ export function parseDocument(lines: SourceLine[], options: Parameters<typeof ne
   const menu = newMenu(options);
   let section: Section | undefined;
   let group = '';
-  for (const {text:original,region,portion,offerPrice} of lines) {
+  for (const {text:original,region,portion,offerPrice,setHeading} of lines) {
     const text = original.normalize('NFKC').trim();
     if (!text) continue;
     const named = /^(店名|餐厅|店舗|分店|菜单名|菜单名称|菜单日期|日付)\s*:\s*(.+)$/u.exec(text);
@@ -111,7 +111,7 @@ export function parseDocument(lines: SourceLine[], options: Parameters<typeof ne
     const quotedPrice = findPrice(clean);
     const withoutPrice = quotedPrice ? trimName(clean.slice(0,quotedPrice.start) + clean.slice(quotedPrice.end)) : clean;
     const packageLabel = setTitle.test(withoutPrice) || /^(?:午间|午市|晚间|晚市|ランチ|ディナー|主厨菜单|厨师发办)$/u.test(withoutPrice);
-    if (packageLabel && (!findConcepts(withoutPrice).length || /^(?:午间|晚间|主厨|おまかせ|omakase)/iu.test(withoutPrice))) {
+    if (setHeading || packageLabel && (!findConcepts(withoutPrice).length || /^(?:午间|晚间|主厨|おまかせ|omakase)/iu.test(withoutPrice))) {
       section = makeSection('set', withoutPrice || '套餐', quotedPrice?.price ?? null);
       if (offerPrice) section.offerPrice = offerPrice;
       menu.sections.push(section);

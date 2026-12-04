@@ -7,6 +7,7 @@ const vite = await createServer({ server: { middlewareMode: true }, appType: 'cu
 try {
   const { joinRows, posterLines } = await vite.ssrLoadModule('/src/posterLayout.ts');
   const { findPriceColumn, layoutPriceColumn } = await vite.ssrLoadModule('/src/tableLayout.ts');
+  const { horizontalMenuLines } = await vite.ssrLoadModule('/src/horizontalLayout.ts');
   const { dealMenuLines } = await vite.ssrLoadModule('/src/dealLayout.ts');
   const { findVerticalFrame, verticalMenuLines } = await vite.ssrLoadModule('/src/verticalLayout.ts');
   const { formatPrice } = await vite.ssrLoadModule('/src/money.ts');
@@ -136,6 +137,59 @@ try {
       ['柚子豆腐','先付','1贯',0],['味噌茄子','酒肴','1贯',0],
       ['比目鱼','鮨','1贯',0],['时令鱼','鮨','1贯',0],['时令鱼','鮨','1贯',undefined],
     ]);
+  });
+
+
+  await test('repeated price pairs keep two neighboring menus independent', () => {
+    const rows = [
+      box('前菜',.08,.13,.12,.035),box('飲品',.56,.13,.10,.035),
+      box('清酒蒸贝',.08,.23,.21,.032),box('¥46',.36,.23,.07,.03),
+      box('青梅气泡茶',.56,.23,.25,.032),box('¥26',.88,.23,.07,.030),
+      box('醋拌裙带菜',.08,.33,.24,.033),box('¥29',.36,.33,.07,.03),
+      box('烤米拿铁',.56,.334,.19,.028),box('¥31',.88,.334,.07,.028),
+      box('云岭小盏',.08,.43,.16,.031),box('扫码查看点单详情',.56,.50,.29,.03),
+    ];
+    const [section] = parseDocument(horizontalMenuLines(rows)).sections;
+    assert.deepEqual(section.dishes.map(({name,group,price})=>[name,group,price?.amount]),[
+      ['清酒蒸贝','前菜',46],['醋拌裙带菜','前菜',29],['云岭小盏','前菜',undefined],
+      ['青梅气泡茶','饮品',26],['烤米拿铁','饮品',31],
+    ]);
+  });
+
+  await test('isolated package prices and quantities survive filtering of platform and promotional copy', () => {
+    const rows = [
+      box('19:08',.08,.08,.08,.022),box('品牌故事',.56,.14,.14,.03),
+      box('秋月双人套餐',.08,.21,.25,.035),box('128 元／位',.08,.27,.14,.025),
+      box('先付',.08,.34,.07,.025),box('盐渍山药',.08,.40,.20,.025),box('(2份)',.72,.40,.06,.024),
+      box('炙烧鳗鱼',.08,.48,.20,.025),box('>',.29,.48,.02,.024),box('人气菜 NO.2',.33,.48,.17,.024),
+      box('温馨提示',.07,.80,.18,.022),box('扫码查看时令寿司',.36,.84,.24,.022),box('立即下单',.62,.90,.18,.026),
+    ];
+    const [set] = parseDocument(horizontalMenuLines(rows)).sections;
+    assert.equal(set.price.amount,128);
+    assert.equal(set.price.unit,'位');
+    assert.deepEqual(set.dishes.map(dish=>[dish.name,dish.portion]),[['盐渍山药','2份'],['炙烧鳗鱼',undefined]]);
+  });
+
+  await test('checkout amounts may be in separate boxes and ambiguous offers stay unset', () => {
+    const rows = [
+      box('晚间会席套餐',.08,.24,.30,.032),box('¥500',.88,.24,.08,.030),
+      box('先付',.06,.31,.08,.026),
+      ...['山药豆腐','萝卜味噌','银叶小卷'].flatMap((name,index)=>{
+        const y=.35+.075*index;
+        return [box(name,.08,y,.20,.028),box('2份',.65,y,.06,.026),box('套餐內',.80,y,.12,.026)];
+      }),
+      box('马上购买',.68,.86,.20,.030),box('券后价',.68,.91,.11,.023),box('¥399',.82,.91,.10,.026),
+    ];
+    const [set] = parseDocument(dealMenuLines(rows)).sections;
+    assert.equal(set.price.amount,500);
+    assert.equal(set.offerPrice.amount,399);
+    assert(set.dishes.every(dish=>dish.price===null && dish.portion==='2份'));
+    const [conflict] = parseDocument(dealMenuLines([...rows,box('到手价 ¥410',.71,.951,.19,.024)])).sections;
+    assert.equal(conflict.offerPrice,undefined);
+    const [cropped] = parseDocument(dealMenuLines(rows.slice(0,-3))).sections;
+    assert.equal(cropped.price.amount,500);
+    assert.equal(cropped.offerPrice,undefined);
+    assert.equal(cropped.dishes.length,3);
   });
 
   await test('vertical menu layout follows the heading row and attaches the wine price to extras', () => {
